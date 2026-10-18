@@ -47,6 +47,7 @@ import {
   toggleNotifications,
   sendRandomMotivationalNotification
 } from './utils/notifications';
+import { trackPageView, trackEvent } from './utils/analytics';
 import { LESSON_1_SVT_6EME, LESSON_2_SVT_6EME, LESSON_3_SVT_6EME, LESSON_4_SVT_6EME, LESSON_5_SVT_6EME, LESSON_6_SVT_6EME, LESSON_7_SVT_6EME, LESSON_8_SVT_6EME, LESSON_9_SVT_6EME, LESSON_10_SVT_6EME, LESSON_11_SVT_6EME, LESSON_1_FRANCAIS_6EME, LESSON_2_FRANCAIS_6EME, LESSON_3_FRANCAIS_6EME, LESSON_4_FRANCAIS_6EME, LESSON_5_FRANCAIS_6EME, LESSON_6_FRANCAIS_6EME, LESSON_7_FRANCAIS_6EME, LESSON_8_FRANCAIS_6EME, LESSON_9_FRANCAIS_6EME, LESSON_10_FRANCAIS_6EME, LessonContent } from './data/courses';
 import { COURSES_FRANCAIS_5EME } from './data/courses_5eme_francais_index';
 import { COURSES_FRANCAIS_4EME } from './data/courses_4eme_francais_index';
@@ -431,6 +432,37 @@ export default function App() {
     }
   }, [screen, savedClass]);
 
+  // Suivi automatique des écrans et pages vues dans Google Analytics (G-TQHDVWGMVF)
+  useEffect(() => {
+    let title = 'Kaay Jang';
+    let path = '/';
+
+    switch (screen) {
+      case 'welcome':
+        title = 'Accueil — Kaay Jang';
+        path = '/accueil';
+        break;
+      case 'choose-class':
+        title = 'Choix du cycle & classe — Kaay Jang';
+        path = '/choix-classe';
+        break;
+      case 'subject':
+        title = `Matières ${selectedClass}${selectedSeries ? ' ' + selectedSeries : ''} (${selectedCategory}) — Kaay Jang`;
+        path = `/classes/${selectedCategory.toLowerCase()}/${encodeURIComponent(selectedClass)}`;
+        break;
+      case 'content':
+        title = `Cours ${selectedSubject} - ${selectedClass}${selectedSeries ? ' ' + selectedSeries : ''} — Kaay Jang`;
+        path = `/classes/${selectedCategory.toLowerCase()}/${encodeURIComponent(selectedClass)}/${encodeURIComponent(selectedSubject)}`;
+        break;
+      case 'lesson-reader':
+        title = `${activeLesson?.title || 'Leçon'} — Kaay Jang`;
+        path = `/lecon/${activeLesson?.id || 'cours'}`;
+        break;
+    }
+
+    trackPageView(title, path);
+  }, [screen, selectedCategory, selectedClass, selectedSeries, selectedSubject, activeLesson]);
+
   // Filtrage des matières selon les directives officielles sénégalaises :
   // - Pas de Philosophie au Collège (6e à 3e) ni en classe de Seconde (L ou S)
   // - Pas de Physique-Chimie en classes de 6ème et 5ème (débute en 4ème)
@@ -524,11 +556,21 @@ export default function App() {
     }
 
     showToast(`Classe enregistrée : ${className} (${category}${series ? ` Série ${series}` : ''})`);
+    trackEvent('select_class', {
+      category,
+      class_name: className,
+      series: series || 'standard'
+    });
     setScreen('subject');
   };
 
   const handleSelectSubject = (subjectName: string) => {
     setSelectedSubject(subjectName);
+    trackEvent('select_subject', {
+      subject: subjectName,
+      class_name: selectedClass,
+      category: selectedCategory
+    });
     setSelectedHistoirePart('all');
     setSelectedHistoire5emePart('all');
     setSelectedHistoire4emePart('all');
@@ -575,6 +617,12 @@ export default function App() {
 
   const handleOpenLesson = (lesson: LessonContent) => {
     setActiveLesson(lesson);
+    trackEvent('open_lesson', {
+      lesson_id: lesson.id,
+      lesson_title: lesson.title,
+      subject: selectedSubject,
+      class_name: selectedClass
+    });
     setScreen('lesson-reader');
   };
 
