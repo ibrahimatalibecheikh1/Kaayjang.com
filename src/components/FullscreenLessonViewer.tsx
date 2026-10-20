@@ -776,7 +776,14 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
 }) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fontSize, setFontSize] = useState<'normal' | 'large' | 'xlarge'>('normal');
-  const [theme, setTheme] = useState<'light' | 'sepia' | 'dark'>('light');
+  const [theme, setTheme] = useState<'light' | 'sepia' | 'dark'>(() => {
+    try {
+      if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) return 'dark';
+      const saved = localStorage.getItem('kaay_jang_theme');
+      if (saved === 'dark') return 'dark';
+    } catch {}
+    return 'light';
+  });
   const [lessonTab, setLessonTab] = useState<'structured' | 'diagram' | 'exercises' | 'raw'>('structured');
   const [rawCopied, setRawCopied] = useState(false);
   const [rawFontSize, setRawFontSize] = useState<'normal' | 'large'>('normal');

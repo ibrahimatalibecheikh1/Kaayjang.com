@@ -30,7 +30,10 @@ import {
   Globe,
   Award,
   Filter,
-  Check
+  Check,
+  Sun,
+  Moon,
+  TrendingUp
 } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 import { OfflineIndicator } from './OfflineIndicator';
@@ -163,6 +166,14 @@ import {
   COURSES_PC_1ERE_S,
   PC_1ERE_S_PARTS
 } from './data/courses_1ere_pc_s_index';
+import {
+  COURSES_ECONOMIE_1ERE,
+  ECONOMIE_1ERE_PARTS
+} from './data/courses_1ere_economie';
+import {
+  COURSES_ECONOMIE_TLE,
+  ECONOMIE_TLE_PARTS
+} from './data/courses_tle_economie';
 
 type Screen = 'welcome' | 'choose-class' | 'subject' | 'content' | 'lesson-reader';
 type Category = 'Collège' | 'Lycée';
@@ -215,7 +226,8 @@ const DATA = {
     { name: 'Éducation civique', icon: '⚖️', color: 'bg-teal-50 text-teal-700 border-teal-200' },
     { name: 'Physique-Chimie', icon: '⚗️', color: 'bg-purple-50 text-purple-700 border-purple-200' },
     { name: 'Anglais', icon: '🗣️', color: 'bg-sky-50 text-sky-700 border-sky-200' },
-    { name: 'Philosophie', icon: '💡', color: 'bg-rose-50 text-rose-700 border-rose-200' }
+    { name: 'Philosophie', icon: '💡', color: 'bg-rose-50 text-rose-700 border-rose-200' },
+    { name: 'Économie', icon: '📈', color: 'bg-emerald-50 text-emerald-800 border-emerald-200' }
   ]
 };
 
@@ -384,6 +396,34 @@ export default function App() {
   const [selectedGeographie1erePart, setSelectedGeographie1erePart] = useState<string>('all');
   const [selectedPc1ereLPart, setSelectedPc1ereLPart] = useState<string>('all');
   const [selectedPc1ereSPart, setSelectedPc1ereSPart] = useState<string>('all');
+  const [selectedEconomie1erePart, setSelectedEconomie1erePart] = useState<string>('all');
+  const [selectedEconomieTlePart, setSelectedEconomieTlePart] = useState<string>('all');
+
+  // État du mode sombre (synchronisé avec localStorage et la balise html class="dark")
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('kaay_jang_theme');
+      if (saved) return saved === 'dark';
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+      try { localStorage.setItem('kaay_jang_theme', 'dark'); } catch {}
+    } else {
+      document.documentElement.classList.remove('dark');
+      try { localStorage.setItem('kaay_jang_theme', 'light'); } catch {}
+    }
+  }, [isDarkMode]);
+
+  const handleToggleDarkMode = (forceDark?: boolean) => {
+    setIsDarkMode(prev => (typeof forceDark === 'boolean' ? forceDark : !prev));
+  };
+
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -484,6 +524,16 @@ export default function App() {
       // Éducation civique pour tout le cycle Collège (6ème, 5ème, 4ème et 3ème / BFEM)
       if (subject.name === 'Éducation civique') {
         if (className !== '6ème' && className !== '5ème' && className !== '4ème' && className !== '3ème') {
+          return false;
+        }
+      }
+      // Économie : réservée exclusivement aux classes de Première et Terminale de la Série Littéraire (L, L1, L2, L')
+      if (subject.name === 'Économie') {
+        const is1ereOrTle = (className === 'Première' || className === '1ère' || className === 'Terminale' || className === 'Tle');
+        if (category !== 'Lycée' || !is1ereOrTle) {
+          return false;
+        }
+        if (selectedSeries === 'S' || selectedSeries === 'S1' || selectedSeries === 'S2') {
           return false;
         }
       }
@@ -612,6 +662,8 @@ export default function App() {
     setSelectedPcTleLPart('all');
     setSelectedMath1ereLPart('all');
     setSelectedMath1ereSPart('all');
+    setSelectedEconomie1erePart('all');
+    setSelectedEconomieTlePart('all');
     setScreen('content');
   };
 
@@ -1381,6 +1433,17 @@ export default function App() {
       return COURSES_PHILOSOPHIE_1ERE;
     }
 
+    // Matière Économie pour la classe de Première L et Terminale L (Série L1, L2, L' - Programme officiel complet sans résumé)
+    if (selectedSubject === 'Économie') {
+      if (selectedClass === 'Première' || selectedClass === '1ère') {
+        return COURSES_ECONOMIE_1ERE;
+      }
+      if (selectedClass === 'Terminale' || selectedClass === 'Tle') {
+        return COURSES_ECONOMIE_TLE;
+      }
+      return COURSES_ECONOMIE_1ERE;
+    }
+
     // Autres matières
     return [
       {
@@ -1893,7 +1956,23 @@ export default function App() {
       selectedPc1ereSPart === 'all' ||
       (selectedPc1ereSPart === 'physique' && item.badge?.includes('Physique S')) ||
       (selectedPc1ereSPart === 'chimie' && item.badge?.includes('Chimie S'));
-    return matchesTab && matchesSearch && matchesCiviqueChapter && matchesHistoirePart && matchesHistoire5emePart && matchesHistoire4emePart && matchesHistoire3emePart && matchesGeographiePart && matchesGeographie5emePart && matchesGeographie4emePart && matchesGeographie3emePart && matchesAnglaisPart && matchesAnglais4emePart && matchesMathChapter && matchesSvt5emeTheme && matchesSvt4emeTheme && matchesSvt3emeTheme && matchesCivique4emePart && matchesCivique3emePart && matchesFrancais3emePart && matchesMath4emePart && matchesMath5emePart && matchesMath3emeTheme && matchesPc4emeTheme && matchesPc3emeTheme && matchesSvt2ndeTheme && matchesHistoire1erePart && matchesFrancais2ndeModule && matchesHistoire2ndePart && matchesGeographie2ndePart && matchesPc2ndeSPart && matchesPc2ndeLPart && matchesMath2ndeLPart && matchesAnglais2ndePart && matchesAnglais1erePart && matchesAnglaisTlePart && matchesFrancaisTlePart && matchesHistoireTlePart && matchesGeographieTlePart && matchesSvtTleSPart && matchesSvtTleLPart && matchesMathTleSPart && matchesMathTleLPart && matchesPcTleSPart && matchesPcTleLPart && matchesFrancais1erePart && matchesPhilo1erePart && matchesSvt1ereS2Part && matchesMath1ereLPart && matchesMath1ereSPart && matchesGeographie1erePart && matchesPc1ereLPart && matchesPc1ereSPart;
+    const matchesEconomie1erePart =
+      selectedSubject !== 'Économie' ||
+      (selectedClass !== 'Première' && selectedClass !== '1ère') ||
+      activeTab !== 'cours' ||
+      selectedEconomie1erePart === 'all' ||
+      (selectedEconomie1erePart === 'part-1' && item.badge?.includes('Partie 1')) ||
+      (selectedEconomie1erePart === 'part-2' && item.badge?.includes('Partie 2')) ||
+      (selectedEconomie1erePart === 'part-3' && item.badge?.includes('Partie 3'));
+    const matchesEconomieTlePart =
+      selectedSubject !== 'Économie' ||
+      (selectedClass !== 'Terminale' && selectedClass !== 'Tle') ||
+      activeTab !== 'cours' ||
+      selectedEconomieTlePart === 'all' ||
+      (selectedEconomieTlePart === 'part-1' && item.badge?.includes('Partie 1')) ||
+      (selectedEconomieTlePart === 'part-2' && item.badge?.includes('Partie 2')) ||
+      (selectedEconomieTlePart === 'part-3' && item.badge?.includes('Partie 3'));
+    return matchesTab && matchesSearch && matchesCiviqueChapter && matchesHistoirePart && matchesHistoire5emePart && matchesHistoire4emePart && matchesHistoire3emePart && matchesGeographiePart && matchesGeographie5emePart && matchesGeographie4emePart && matchesGeographie3emePart && matchesAnglaisPart && matchesAnglais4emePart && matchesMathChapter && matchesSvt5emeTheme && matchesSvt4emeTheme && matchesSvt3emeTheme && matchesCivique4emePart && matchesCivique3emePart && matchesFrancais3emePart && matchesMath4emePart && matchesMath5emePart && matchesMath3emeTheme && matchesPc4emeTheme && matchesPc3emeTheme && matchesSvt2ndeTheme && matchesHistoire1erePart && matchesFrancais2ndeModule && matchesHistoire2ndePart && matchesGeographie2ndePart && matchesPc2ndeSPart && matchesPc2ndeLPart && matchesMath2ndeLPart && matchesAnglais2ndePart && matchesAnglais1erePart && matchesAnglaisTlePart && matchesFrancaisTlePart && matchesHistoireTlePart && matchesGeographieTlePart && matchesSvtTleSPart && matchesSvtTleLPart && matchesMathTleSPart && matchesMathTleLPart && matchesPcTleSPart && matchesPcTleLPart && matchesFrancais1erePart && matchesPhilo1erePart && matchesSvt1ereS2Part && matchesMath1ereLPart && matchesMath1ereSPart && matchesGeographie1erePart && matchesPc1ereLPart && matchesPc1ereSPart && matchesEconomie1erePart && matchesEconomieTlePart;
   });
 
   // ÉCRAN 1 : ACCUEIL PLEIN ÉCRAN AVEC EMOJIS FLOTTANTS (STYLE ÉCOLE ET CAHIER)
@@ -2022,10 +2101,10 @@ export default function App() {
       { category: 'Lycée' as Category, name: 'Seconde', series: 'L' as Series, title: '2nde L (Littéraire)', cycle: 'Lycée', badge: 'Tronc commun L', tags: ['Français renforcé', 'Histoire-Géo', 'Anglais', 'Maths L', 'SVT L'], desc: 'Excellence en expression écrite, analyse littéraire, langues vivantes et sciences humaines.' },
       { category: 'Lycée' as Category, name: 'Première', series: 'S2' as Series, title: '1ère S2 (Sciences Expérimentales)', cycle: 'Lycée', badge: 'Sciences Biologiques & PC', tags: ['SVT (28 leçons complètes)', 'Physique-Chimie', 'Mathématiques'], desc: 'Programme intégral SVT (Biologie & Géologie sénégalaise), Physique-Chimie et Maths.' },
       { category: 'Lycée' as Category, name: 'Première', series: 'S1' as Series, title: '1ère S1 (Sciences Exactes)', cycle: 'Lycée', badge: 'Maths & Physique avancées', tags: ['Mathématiques approfondies', 'Sciences Physiques', 'SVT'], desc: 'Haut niveau d’abstraction mathématique et mécanique physique rigoureuse.' },
-      { category: 'Lycée' as Category, name: 'Première', series: 'L1' as Series, title: '1ère L1 (Langues & Littérature)', cycle: 'Lycée', badge: 'Lettres & Langues', tags: ['Français approfondi', 'Littérature', 'Langues vivantes', 'Philosophie'], desc: 'Culture classique, critique littéraire et renforcement des compétences polyglottes.' },
-      { category: 'Lycée' as Category, name: 'Première', series: 'L2' as Series, title: '1ère L2 (Sciences Humaines)', cycle: 'Lycée', badge: 'Sciences Sociales & Histoire', tags: ['Histoire-Géographie', 'Sciences Humaines', 'Philosophie', 'Lettres'], desc: 'Étude approfondie des dynamiques historiques, spatiales, sociologiques et littéraires.' },
+      { category: 'Lycée' as Category, name: 'Première', series: 'L1' as Series, title: '1ère L1 (Langues, Lettres & Éco)', cycle: 'Lycée', badge: 'Lettres, Langues & Économie', tags: ['Français approfondi', 'Économie (7 leçons)', 'Littérature', 'Langues vivantes', 'Philosophie'], desc: 'Culture classique, sciences économiques, critique littéraire et renforcement polyglotte.' },
+      { category: 'Lycée' as Category, name: 'Première', series: 'L2' as Series, title: '1ère L2 (Sciences Humaines & Éco)', cycle: 'Lycée', badge: 'Sciences Sociales, Histoire & Éco', tags: ['Histoire-Géographie', 'Économie (7 leçons)', 'Sciences Humaines', 'Philosophie', 'Lettres'], desc: 'Étude des dynamiques économiques, historiques, spatiales, sociologiques et littéraires.' },
       { category: 'Lycée' as Category, name: 'Terminale', series: 'S' as Series, title: 'Terminale S (Baccalauréat Scientifique)', cycle: 'Lycée', badge: '🎓 Examen du Bac S (S1/S2)', isExam: true, tags: ['Baccalauréat Scientifique', 'Maths S', 'PC', 'SVT S', 'Philo'], desc: 'Objectif Bac S : Maîtrise des programmes officiels complets avec sujets et corrigés.' },
-      { category: 'Lycée' as Category, name: 'Terminale', series: 'L' as Series, title: 'Terminale L (Baccalauréat Littéraire)', cycle: 'Lycée', badge: '🎓 Examen du Bac L (L1/L2)', isExam: true, tags: ['Baccalauréat Littéraire', 'Philosophie', 'Littérature', 'Histoire-Géo'], desc: 'Objectif Bac L : Dissertation philosophique, commentaire littéraire et grand oral.' }
+      { category: 'Lycée' as Category, name: 'Terminale', series: 'L' as Series, title: 'Terminale L (Baccalauréat Littéraire & Éco)', cycle: 'Lycée', badge: '🎓 Examen du Bac L (L1/L2)', isExam: true, tags: ['Baccalauréat Littéraire', 'Économie (8 leçons Bac)', 'Philosophie', 'Littérature', 'Histoire-Géo'], desc: 'Objectif Bac L : Philosophie, Économie, dissertation, commentaire littéraire et grand oral.' }
     ];
 
     const isSearching = classSearchQuery.trim().length > 0;
@@ -2793,14 +2872,14 @@ export default function App() {
                                   )}
                                 </div>
                                 <h4 className="text-lg font-black text-gray-900 group-hover:text-amber-600">
-                                  Langues &amp; Lettres (L1)
+                                  Langues, Lettres &amp; Économie (L1)
                                 </h4>
                                 <p className="text-xs text-gray-500 mt-1">
-                                  Français approfondi, Langues Vivantes, Philosophie &amp; Littérature
+                                  Français approfondi, Économie générale, Langues Vivantes, Philosophie &amp; Littérature
                                 </p>
                               </div>
                               <div className="mt-4 pt-2 text-xs font-black text-amber-600 flex items-center justify-between">
-                                <span>Littérature &amp; Langues</span>
+                                <span>Lettres &amp; Économie</span>
                                 <ChevronRight className="w-4 h-4 stroke-[3]" />
                               </div>
                             </button>
@@ -2823,14 +2902,14 @@ export default function App() {
                                   )}
                                 </div>
                                 <h4 className="text-lg font-black text-gray-900 group-hover:text-purple-600">
-                                  Sciences Humaines (L2)
+                                  Sciences Humaines &amp; Économie (L2)
                                 </h4>
                                 <p className="text-xs text-gray-500 mt-1">
-                                  Histoire-Géo, Sciences Sociales, Philosophie &amp; Littérature
+                                  Histoire-Géo, Économie, Sciences Sociales, Philosophie &amp; Littérature
                                 </p>
                               </div>
                               <div className="mt-4 pt-2 text-xs font-black text-purple-600 flex items-center justify-between">
-                                <span>Sciences Sociales</span>
+                                <span>Sciences Sociales &amp; Éco</span>
                                 <ChevronRight className="w-4 h-4 stroke-[3]" />
                               </div>
                             </button>
@@ -2903,7 +2982,7 @@ export default function App() {
                             <div>
                               <div className="flex items-center justify-between mb-2">
                                 <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-300">
-                                  🎓 Baccalauréat Littéraire (L1 / L2)
+                                  🎓 Baccalauréat Littéraire &amp; Économie (L1 / L2)
                                 </span>
                                 {savedClass?.className === 'Terminale' && savedClass?.series === 'L' && savedClass?.category === 'Lycée' && (
                                   <span className="text-[10px] font-extrabold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full flex items-center gap-1">
@@ -2915,14 +2994,14 @@ export default function App() {
                                 Terminale L
                               </h4>
                               <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
-                                Programme officiel du Bac L : Philosophie renforcée, Littérature, Histoire-Géo, Anglais, Mathématiques L &amp; SVT L.
+                                Programme officiel du Bac L : Philosophie, Économie (8 leçons Bac), Littérature, Histoire-Géo, Anglais, Mathématiques L &amp; SVT L.
                               </p>
                               <div className="mt-3 p-2 rounded-xl bg-purple-100/40 text-[11px] font-bold text-purple-900 border border-purple-200/60">
-                                ✓ Méthodologie dissertation &amp; sujets types Bac L
+                                ✓ Économie approfondie, dissertation &amp; sujets types Bac L
                               </div>
                             </div>
                             <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-black text-purple-700">
-                              <span>Candidats Bac Littéraire</span>
+                              <span>Candidats Bac Littéraire &amp; Économie</span>
                               <span className="flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                                 <span>Accéder aux cours</span>
                                 <ChevronRight className="w-4 h-4 stroke-[3]" />
@@ -5014,6 +5093,98 @@ export default function App() {
         </div>
       )}
 
+      {/* Organisation officielle pour l'Économie Première (Série L) */}
+      {selectedSubject === 'Économie' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && (
+        <div className="mb-5 bg-gradient-to-r from-emerald-50 via-teal-50 to-green-50 dark:from-emerald-950/40 dark:via-teal-950/40 dark:to-green-950/40 border border-emerald-200/80 dark:border-emerald-800/70 rounded-2xl p-3.5 sm:p-4 shadow-xs transition-colors">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <span className="text-xs font-black text-emerald-950 dark:text-emerald-200 uppercase tracking-wider flex items-center gap-1.5">
+                <TrendingUp className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                Programme officiel sénégalais : 7 leçons complètes d'Économie Première L (Série L1 &amp; L2)
+              </span>
+              <p className="text-[11px] text-emerald-800/90 dark:text-emerald-300/80 mt-0.5">
+                Cours exhaustifs sans résumé : Fondements &amp; Rareté, Agents &amp; Circuit économique, Production &amp; Facteurs, Répartition des Revenus &amp; Lorenz, Consommation (Engel &amp; Keynes), Marchés &amp; Système Monétaire (BCEAO).
+              </p>
+            </div>
+            <span className="self-start sm:self-auto text-[11px] font-bold text-emerald-900 dark:text-emerald-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-700 shadow-2xs">
+              Classe de Première (Série L)
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {ECONOMIE_1ERE_PARTS.map(part => {
+              const isSelected = selectedEconomie1erePart === part.id;
+              return (
+                <button
+                  key={part.id}
+                  onClick={() => setSelectedEconomie1erePart(part.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                    isSelected
+                      ? 'bg-emerald-700 text-white shadow-sm ring-2 ring-emerald-700/20'
+                      : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-emerald-100/70 dark:hover:bg-slate-700 border border-emerald-200/70 dark:border-slate-700'
+                  }`}
+                >
+                  <span>{part.label}</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold ${
+                      isSelected ? 'bg-white/20 text-white' : 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200'
+                    }`}
+                  >
+                    {part.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Organisation officielle pour l'Économie Terminale (Série L - Examen du Baccalauréat) */}
+      {selectedSubject === 'Économie' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && (
+        <div className="mb-5 bg-gradient-to-r from-teal-50 via-emerald-50 to-cyan-50 dark:from-teal-950/40 dark:via-emerald-950/40 dark:to-cyan-950/40 border border-teal-200/80 dark:border-teal-800/70 rounded-2xl p-3.5 sm:p-4 shadow-xs transition-colors">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <span className="text-xs font-black text-teal-950 dark:text-teal-200 uppercase tracking-wider flex items-center gap-1.5">
+                <TrendingUp className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+                Programme officiel Baccalauréat Sénégal : 8 grands chapitres d'Économie Terminale L (Série L1 &amp; L2)
+              </span>
+              <p className="text-[11px] text-teal-800/90 dark:text-teal-300/80 mt-0.5">
+                Programme intégral de l'Office du Bac : Croissance (PIB réel), Développement (IDH, PSE), Crises (1929, subprimes), Inflation &amp; Chômage (BIT, secteur informel), Politiques (Carré de Kaldor), Commerce international &amp; ZLECAf / UEMOA.
+              </p>
+            </div>
+            <span className="self-start sm:self-auto text-[11px] font-bold text-teal-900 dark:text-teal-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-teal-200 dark:border-teal-700 shadow-2xs">
+              Terminale L • Examen du Bac
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {ECONOMIE_TLE_PARTS.map(part => {
+              const isSelected = selectedEconomieTlePart === part.id;
+              return (
+                <button
+                  key={part.id}
+                  onClick={() => setSelectedEconomieTlePart(part.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                    isSelected
+                      ? 'bg-teal-700 text-white shadow-sm ring-2 ring-teal-700/20'
+                      : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-teal-100/70 dark:hover:bg-slate-700 border border-teal-200/70 dark:border-slate-700'
+                  }`}
+                >
+                  <span>{part.label}</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold ${
+                      isSelected ? 'bg-white/20 text-white' : 'bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-200'
+                    }`}
+                  >
+                    {part.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Organisation officielle par parties pour l'Histoire Seconde (Séries L & S) */}
       {selectedSubject === 'Histoire' && (selectedClass === 'Seconde' || selectedClass === '2nde') && activeTab === 'cours' && (
         <div className="mb-5 bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50 border border-amber-200/80 rounded-2xl p-3.5 sm:p-4 shadow-xs">
@@ -6687,6 +6858,58 @@ export default function App() {
               </div>
             )}
 
+            {/* Séparateurs thématiques pour Économie Première L (Série L1 & L2) */}
+            {selectedSubject === 'Économie' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEconomie1erePart === 'all' && item.id === 'eco-1ere-cours-1' && (
+              <div className="pt-2 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-100/80 dark:bg-emerald-950/70 rounded-xl border border-emerald-300/80 dark:border-emerald-800/70 text-emerald-950 dark:text-emerald-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
+                  <span>PARTIE 1 : LES FONDEMENTS DE L'ÉCONOMIE ET LES FACTEURS DE PRODUCTION (Leçons 1 à 3)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Économie' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEconomie1erePart === 'all' && item.id === 'eco-1ere-cours-4' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-100/80 dark:bg-emerald-950/70 rounded-xl border border-emerald-300/80 dark:border-emerald-800/70 text-emerald-950 dark:text-emerald-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
+                  <span>PARTIE 2 : REVENUS, CONSOMMATION DES MÉNAGES ET ÉPARGNE (Leçons 4 et 5)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Économie' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEconomie1erePart === 'all' && item.id === 'eco-1ere-cours-6' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-100/80 dark:bg-emerald-950/70 rounded-xl border border-emerald-300/80 dark:border-emerald-800/70 text-emerald-950 dark:text-emerald-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
+                  <span>PARTIE 3 : LES MÉCANISMES DU MARCHÉ ET LE SYSTÈME BANCAIRE (Leçons 6 et 7)</span>
+                </div>
+              </div>
+            )}
+
+            {/* Séparateurs thématiques pour Économie Terminale L (Série L1 & L2 - Examen du Baccalauréat) */}
+            {selectedSubject === 'Économie' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEconomieTlePart === 'all' && item.id === 'eco-tle-cours-1' && (
+              <div className="pt-2 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-teal-100/80 dark:bg-teal-950/70 rounded-xl border border-teal-300/80 dark:border-teal-800/70 text-teal-950 dark:text-teal-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-teal-600"></span>
+                  <span>PREMIÈRE PARTIE : CROISSANCE ÉCONOMIQUE, CRISES ET DÉVELOPPEMENT AU SÉNÉGAL (Leçons 1 à 3)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Économie' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEconomieTlePart === 'all' && item.id === 'eco-tle-cours-4' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-teal-100/80 dark:bg-teal-950/70 rounded-xl border border-teal-300/80 dark:border-teal-800/70 text-teal-950 dark:text-teal-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-teal-600"></span>
+                  <span>DEUXIÈME PARTIE : DÉSÉQUILIBRES MACROÉCONOMIQUES ET POLITIQUES DE RÉGULATION (Leçons 4 à 6)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Économie' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEconomieTlePart === 'all' && item.id === 'eco-tle-cours-7' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-teal-100/80 dark:bg-teal-950/70 rounded-xl border border-teal-300/80 dark:border-teal-800/70 text-teal-950 dark:text-teal-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-teal-600"></span>
+                  <span>TROISIÈME PARTIE : COMMERCE INTERNATIONAL, MONDIALISATION ET INTÉGRATION AFRICAINE (Leçons 7 et 8)</span>
+                </div>
+              </div>
+            )}
+
             {/* Séparateurs thématiques pour Histoire Première (Séries L & S) */}
             {selectedSubject === 'Histoire' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedHistoire1erePart === 'all' && item.id === 'histoire-1ere-lecon-1' && (
               <div className="pt-2 pb-1">
@@ -7701,7 +7924,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] font-sans selection:bg-transparent">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B0F19] text-gray-900 dark:text-slate-100 font-sans selection:bg-transparent transition-colors duration-200">
       {/* Indicateur de Mode Hors Ligne */}
       <OfflineIndicator />
 
@@ -7711,12 +7934,12 @@ export default function App() {
       {/* Modal Carte Interactive du Sénégal */}
       {isMapModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-          <div className="relative w-full max-w-5xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200 my-auto animate-fade-in">
+          <div className="relative w-full max-w-5xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden border border-gray-200 dark:border-slate-800 my-auto animate-fade-in">
             <div className="bg-amber-800 text-white px-4 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-amber-300" />
                 <h3 className="font-extrabold text-sm sm:text-base">
-                  Carte interactive du Sénégal — Programme officiel (Géographie & SVT)
+                  Carte interactive du Sénégal — Programme officiel (Géographie &amp; SVT)
                 </h3>
               </div>
               <button
@@ -7735,7 +7958,7 @@ export default function App() {
 
       {/* Header / Barre de navigation FIXE SUR L'ÉCRAN EN HAUT */}
       {screen !== 'welcome' && screen !== 'lesson-reader' && (
-        <header className="bg-white/95 backdrop-blur-md border-b border-gray-200 sticky top-0 z-40 shadow-xs">
+        <header className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-gray-200 dark:border-slate-800 sticky top-0 z-40 shadow-xs transition-colors">
           {/* Ruban tricolore officiel du Sénégal au sommet de l'écran */}
           <div className="h-1 w-full flex">
             <div className="flex-1 bg-emerald-500" />
@@ -7767,14 +7990,14 @@ export default function App() {
                 onClick={() => setScreen('welcome')}
                 title="Page d'accueil Kaay Jang"
               >
-                <div className="w-8 h-8 rounded-xl shadow-xs overflow-hidden shrink-0 border border-blue-900/10">
+                <div className="w-8 h-8 rounded-xl shadow-xs overflow-hidden shrink-0 border border-blue-900/10 dark:border-white/10">
                   <AppIcon className="w-full h-full" />
                 </div>
                 <div>
-                  <span className="font-black text-base sm:text-xl text-gray-900 tracking-tight block leading-none">
+                  <span className="font-black text-base sm:text-xl text-gray-900 dark:text-white tracking-tight block leading-none">
                     Kaay Jang
                   </span>
-                  <span className="text-[10px] text-emerald-700 font-extrabold hidden xs:inline">
+                  <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-extrabold hidden xs:inline">
                     🇸🇳 Sénégal
                   </span>
                 </div>
@@ -7785,12 +8008,12 @@ export default function App() {
             {screen !== 'choose-class' && (
               <button
                 onClick={() => setScreen('choose-class')}
-                className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50/90 hover:bg-blue-100 text-blue-950 border border-blue-200/80 transition text-xs font-bold cursor-pointer active:scale-95 shadow-2xs"
+                className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50/90 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-blue-950 dark:text-blue-200 border border-blue-200/80 dark:border-slate-700 transition text-xs font-bold cursor-pointer active:scale-95 shadow-2xs"
                 title="Cliquer pour changer de classe ou de cycle"
               >
-                <GraduationCap className="w-4 h-4 text-blue-600 shrink-0" />
+                <GraduationCap className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                 <span>{selectedCategory} • Classe de {selectedClass} {selectedSeries ? `(${selectedSeries})` : ''}</span>
-                <span className="text-[10px] text-blue-600 font-extrabold bg-white px-1.5 py-0.5 rounded-md border border-blue-200">
+                <span className="text-[10px] text-blue-600 dark:text-blue-400 font-extrabold bg-white dark:bg-slate-900 px-1.5 py-0.5 rounded-md border border-blue-200 dark:border-slate-700">
                   Changer
                 </span>
               </button>
@@ -7824,21 +8047,36 @@ export default function App() {
               {/* Bouton Partager / Lien de partage */}
               <button
                 onClick={() => setIsShareModalOpen(true)}
-                className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-800 border border-gray-200 font-bold text-xs sm:text-sm transition cursor-pointer shrink-0 active:scale-95"
+                className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:bg-gray-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-800 dark:text-slate-200 border border-gray-200 dark:border-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer shrink-0 active:scale-95"
                 title="Partager l'application (Lien de partage officiel)"
               >
-                <Share2 className="w-4 h-4 text-blue-600 shrink-0" />
+                <Share2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                 <span className="hidden md:inline">Partager</span>
+              </button>
+
+              {/* Bouton Bascule Mode Clair / Mode Sombre rapide */}
+              <button
+                onClick={() => handleToggleDarkMode()}
+                className="p-2 sm:px-2.5 sm:py-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:bg-gray-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 transition text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer border border-gray-200 dark:border-slate-700 active:scale-95"
+                title={isDarkMode ? 'Passer en Mode Clair' : 'Passer en Mode Sombre'}
+                aria-label="Basculer entre le mode clair et le mode sombre"
+              >
+                {isDarkMode ? (
+                  <Sun className="w-4 h-4 text-amber-400 fill-amber-400 shrink-0" />
+                ) : (
+                  <Moon className="w-4 h-4 text-indigo-600 fill-indigo-600 shrink-0" />
+                )}
+                <span className="hidden xl:inline">{isDarkMode ? 'Clair' : 'Sombre'}</span>
               </button>
 
               {/* Bouton Paramètres */}
               <button
                 onClick={() => setIsSettingsOpen(true)}
-                className="p-2 sm:px-2.5 sm:py-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-700 transition text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer border border-gray-200 active:scale-95"
+                className="p-2 sm:px-2.5 sm:py-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:bg-gray-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 transition text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer border border-gray-200 dark:border-slate-700 active:scale-95"
                 title="Paramètres de l'application"
                 aria-label="Paramètres"
               >
-                <Settings className="w-4 h-4 text-gray-600 shrink-0" />
+                <Settings className="w-4 h-4 text-gray-600 dark:text-slate-400 shrink-0" />
               </button>
             </div>
           </div>
@@ -7892,6 +8130,8 @@ export default function App() {
         onOpenInstallModal={() => setIsInstallModalOpen(true)}
         currentLanguage={currentLanguage}
         onChangeLanguage={handleChangeLanguage}
+        isDarkMode={isDarkMode}
+        onToggleDarkMode={handleToggleDarkMode}
       />
 
       <InstallAppModal
