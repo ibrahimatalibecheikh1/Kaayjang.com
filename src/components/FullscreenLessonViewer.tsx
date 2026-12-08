@@ -23,7 +23,7 @@ import {
   ShieldCheck,
   MessageCircle
 } from 'lucide-react';
-import { LessonContent, LESSON_1_SVT_6EME } from '../data/courses';
+import type { LessonContent } from '../data/courses';
 import { SenegalMap } from './SenegalMap';
 
 const isSvt6eme = (id: string): boolean => {
@@ -761,14 +761,14 @@ export const RichContentRenderer: React.FC<{ content: string | string[] }> = ({ 
 };
 
 interface FullscreenLessonViewerProps {
-  lesson?: LessonContent;
+  lesson: LessonContent;
   onBack?: () => void;
   isFavorite?: boolean;
   onToggleFavorite?: () => void;
 }
 
 export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
-  lesson = LESSON_1_SVT_6EME,
+  lesson,
   onBack,
   isFavorite = false,
   onToggleFavorite
@@ -910,14 +910,14 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
     <div
       className={`w-full min-h-screen transition-all duration-300 ${
         isFullscreen
-          ? 'fixed inset-0 z-50 overflow-y-auto px-2 sm:px-4 py-3 sm:py-6 touch-pan-y'
-          : 'w-full px-1 sm:px-3 md:px-4 py-2 pb-16 touch-pan-y'
+          ? 'fixed inset-0 z-50 overflow-y-auto px-2 sm:px-4 py-2 sm:py-5'
+          : 'w-full px-1.5 sm:px-3 md:px-4 py-2 pb-20'
       } ${themeClasses[theme]}`}
     >
       <div className="w-full max-w-5xl mx-auto">
-        {/* Top Control Bar for Mobile & Desktop - Fixé en haut */}
+        {/* Top Control Bar for Mobile & Desktop - Fixé en haut sans débordement */}
         <div
-          className={`sticky top-0 z-50 mb-3 sm:mb-4 px-3 py-2.5 rounded-2xl backdrop-blur-md shadow-md flex items-center justify-between border ${
+          className={`sticky top-0 z-50 mb-3 sm:mb-4 px-2 sm:px-3 py-1.5 sm:py-2 rounded-2xl backdrop-blur-md shadow-md flex items-center justify-between gap-1.5 border ${
             theme === 'dark'
               ? 'bg-gray-900/95 border-gray-800 text-white'
               : theme === 'sepia'
@@ -925,30 +925,31 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
               : 'bg-white/95 border-gray-200 text-gray-900'
           }`}
         >
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
             {onBack && (
               <button
                 onClick={onBack}
-                className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-extrabold text-xs sm:text-sm shadow-xs transition cursor-pointer shrink-0"
+                className="min-h-[40px] flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-extrabold text-xs sm:text-sm shadow-xs transition cursor-pointer shrink-0 active:scale-95"
                 aria-label="Retour à la liste des cours"
                 title="Retour à la liste des cours"
               >
-                <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
-                <span>Retour aux cours</span>
+                <ChevronLeft className="w-4 h-4 stroke-[2.5] shrink-0" />
+                <span className="sm:hidden">Cours</span>
+                <span className="hidden sm:inline">Retour aux cours</span>
               </button>
             )}
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-600 text-white tracking-wide uppercase hidden sm:inline">
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-600 text-white tracking-wide uppercase hidden md:inline truncate">
               {lesson.number}
             </span>
           </div>
 
-          {/* Reading tools */}
-          <div className="flex items-center gap-1 sm:gap-2">
-            {/* Bouton Favori pour la leçon */}
+          {/* Reading tools — compacts sur téléphone pour zéro débordement */}
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            {/* Bouton Favori */}
             {onToggleFavorite && (
               <button
                 onClick={onToggleFavorite}
-                className={`p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg transition flex items-center gap-1 text-xs font-bold cursor-pointer ${
+                className={`min-h-[40px] min-w-[40px] sm:min-w-0 px-2 sm:px-2.5 py-1.5 rounded-xl transition flex items-center justify-center gap-1 text-xs font-bold cursor-pointer ${
                   isFavorite
                     ? 'bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-950 dark:text-amber-200'
                     : 'hover:bg-black/5 dark:hover:bg-white/10'
@@ -956,8 +957,8 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                 title={isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
                 aria-label="Favori"
               >
-                <Bookmark className={`w-3.5 h-3.5 ${isFavorite ? 'fill-amber-500 text-amber-500' : ''}`} />
-                <span className="hidden sm:inline">{isFavorite ? 'Favori ⭐' : 'Favori'}</span>
+                <Bookmark className={`w-4 h-4 shrink-0 ${isFavorite ? 'fill-amber-500 text-amber-500' : ''}`} />
+                <span className="hidden lg:inline">{isFavorite ? 'Favori ⭐' : 'Favori'}</span>
               </button>
             )}
 
@@ -966,21 +967,23 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
               href={`https://wa.me/221707753776?text=${encodeURIComponent(`Bonjour, j'ai besoin d'aide pour comprendre la leçon : "${lesson.title}" (${lesson.number || ''}). Pouvez-vous m'expliquer ?`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs transition flex items-center gap-1.5 shadow-xs shrink-0 cursor-pointer"
+              className="min-h-[40px] px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs transition flex items-center justify-center gap-1 shadow-xs shrink-0 cursor-pointer"
               title="Aide pédagogique sur WhatsApp : 70 775 37 76"
+              aria-label="Aide WhatsApp"
             >
-              <MessageCircle className="w-3.5 h-3.5" />
-              <span className="hidden xs:inline">Aide WhatsApp</span>
+              <MessageCircle className="w-4 h-4 shrink-0" />
+              <span className="hidden sm:inline">Aide WhatsApp</span>
             </a>
 
             {/* View Mode Toggle */}
             <button
               onClick={() => setLessonTab(lessonTab === 'structured' ? 'raw' : 'structured')}
-              className="px-2 py-1 text-xs rounded-lg border border-current opacity-80 hover:opacity-100 transition flex items-center gap-1"
-              title="Changer d'onglet"
+              className="min-h-[40px] min-w-[40px] sm:min-w-0 px-2 py-1.5 text-xs rounded-xl border border-current/25 opacity-85 hover:opacity-100 transition flex items-center justify-center gap-1 cursor-pointer"
+              title="Changer de vue (Structurée / Texte brut)"
+              aria-label="Changer de vue"
             >
-              <Eye className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">
+              <Eye className="w-4 h-4 shrink-0" />
+              <span className="hidden lg:inline">
                 {lessonTab === 'structured' ? 'Texte brut' : 'Vue enrichie'}
               </span>
             </button>
@@ -988,7 +991,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
             {/* Font Size Toggle */}
             <button
               onClick={cycleFontSize}
-              className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition"
+              className="min-h-[40px] min-w-[40px] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition flex items-center justify-center cursor-pointer"
               title={`Taille du texte : ${fontSize}`}
               aria-label="Changer la taille du texte"
             >
@@ -998,7 +1001,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
             {/* Theme Toggle */}
             <button
               onClick={cycleTheme}
-              className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition"
+              className="min-h-[40px] min-w-[40px] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition flex items-center justify-center cursor-pointer"
               title={`Mode : ${theme}`}
               aria-label="Changer le thème"
             >
@@ -1008,8 +1011,9 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
             {/* Print / Save */}
             <button
               onClick={handlePrint}
-              className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition hidden sm:block"
+              className="min-h-[40px] min-w-[40px] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition hidden sm:flex items-center justify-center cursor-pointer"
               title="Imprimer ou enregistrer"
+              aria-label="Imprimer"
             >
               <Printer className="w-4 h-4" />
             </button>
@@ -1017,22 +1021,23 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
             {/* Fullscreen Full Width Toggle */}
             <button
               onClick={toggleFullscreen}
-              className={`p-1.5 rounded-lg transition flex items-center gap-1 text-xs font-semibold ${
+              className={`min-h-[40px] min-w-[40px] sm:min-w-0 px-2 sm:px-2.5 py-1.5 rounded-xl transition flex items-center justify-center gap-1 text-xs font-semibold cursor-pointer ${
                 isFullscreen
                   ? 'bg-blue-600 text-white hover:bg-blue-700'
                   : 'bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-300'
               }`}
-              title={isFullscreen ? 'Quitter le plein écran' : 'Lire en plein écran (toute la largeur)'}
+              title={isFullscreen ? 'Quitter le plein écran' : 'Lire en plein écran'}
+              aria-label={isFullscreen ? 'Réduire' : 'Plein écran'}
             >
               {isFullscreen ? (
                 <>
-                  <Minimize2 className="w-4 h-4" />
-                  <span className="hidden sm:inline">Réduire</span>
+                  <Minimize2 className="w-4 h-4 shrink-0" />
+                  <span className="hidden md:inline">Réduire</span>
                 </>
               ) : (
                 <>
-                  <Maximize2 className="w-4 h-4" />
-                  <span className="hidden xs:inline">Plein Écran</span>
+                  <Maximize2 className="w-4 h-4 shrink-0" />
+                  <span className="hidden md:inline">Plein écran</span>
                 </>
               )}
             </button>
@@ -1042,11 +1047,11 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
         {/* Content Container - Takes 100% of phone width */}
         <article className={`w-full rounded-2xl p-3 sm:p-6 md:p-8 ${cardClasses[theme]} ${fontClasses[fontSize]}`}>
           {/* Main Title Header */}
-          <div className="pb-5 mb-6 border-b border-current/15 text-center sm:text-left">
+          <div className="pb-4 sm:pb-5 mb-5 sm:mb-6 border-b border-current/15 text-center sm:text-left">
             <div className="inline-block text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
               Programme de {lesson.subject} • Classe de {lesson.classLevel}
             </div>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight mt-1">
+            <h1 className="text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight mt-1">
               {lesson.number} : {lesson.title}
             </h1>
             <p className="text-xs sm:text-sm opacity-75 mt-1 font-medium">
@@ -1054,10 +1059,10 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
             </p>
           </div>
 
-          {/* Onglets de la leçon — barre segmentée épurée et tactile */}
-          <div className="mb-6">
+          {/* Onglets de la leçon — barre horizontale défilante sur 1 ligne */}
+          <div className="mb-5 sm:mb-6">
             <div
-              className={`inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl border w-full sm:w-auto ${
+              className={`flex items-center gap-1.5 p-1.5 rounded-2xl border w-full sm:w-fit max-w-full overflow-x-auto no-scrollbar ${
                 theme === 'dark'
                   ? 'bg-slate-800/90 border-slate-700/80'
                   : theme === 'sepia'
@@ -1072,7 +1077,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                 role="tab"
                 aria-selected={lessonTab === 'structured'}
                 onClick={() => setLessonTab('structured')}
-                className={`flex-1 sm:flex-initial min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
+                className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
                   lessonTab === 'structured'
                     ? theme === 'dark'
                       ? 'bg-blue-600 text-white shadow-sm'
@@ -1083,7 +1088,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                 }`}
               >
                 <BookOpen className="w-4 h-4 shrink-0" />
-                <span>Cours Structuré</span>
+                <span>Cours</span>
               </button>
 
               {(lesson.diagram || lesson.image) && (
@@ -1092,7 +1097,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                   role="tab"
                   aria-selected={lessonTab === 'diagram'}
                   onClick={() => setLessonTab('diagram')}
-                  className={`flex-1 sm:flex-initial min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
                     lessonTab === 'diagram'
                       ? theme === 'dark'
                         ? 'bg-indigo-600 text-white shadow-sm'
@@ -1103,7 +1108,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                   }`}
                 >
                   <Network className="w-4 h-4 shrink-0" />
-                  <span>Figure &amp; Schéma</span>
+                  <span>Schéma</span>
                 </button>
               )}
 
@@ -1113,7 +1118,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                   role="tab"
                   aria-selected={lessonTab === 'exercises'}
                   onClick={() => setLessonTab('exercises')}
-                  className={`flex-1 sm:flex-initial min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
                     lessonTab === 'exercises'
                       ? theme === 'dark'
                         ? 'bg-emerald-600 text-white shadow-sm'
@@ -1124,7 +1129,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                   }`}
                 >
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>Exercices &amp; Corrigés</span>
+                  <span>Exercices</span>
                 </button>
               )}
 
@@ -1133,7 +1138,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                 role="tab"
                 aria-selected={lessonTab === 'raw'}
                 onClick={() => setLessonTab('raw')}
-                className={`flex-1 sm:flex-initial min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
+                className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
                   lessonTab === 'raw'
                     ? theme === 'dark'
                       ? 'bg-slate-700 text-white shadow-sm'
@@ -1144,7 +1149,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                 }`}
               >
                 <FileText className="w-4 h-4 shrink-0" />
-                <span>Texte Brut</span>
+                <span>Texte</span>
               </button>
             </div>
           </div>

@@ -32,7 +32,8 @@ import {
   Check,
   Sun,
   Moon,
-  TrendingUp
+  TrendingUp,
+  X
 } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 import { OfflineIndicator } from './OfflineIndicator';
@@ -50,143 +51,14 @@ import {
   sendRandomMotivationalNotification
 } from './utils/notifications';
 import { trackPageView, trackEvent } from './utils/analytics';
-import { LESSON_1_SVT_6EME, LESSON_2_SVT_6EME, LESSON_3_SVT_6EME, LESSON_4_SVT_6EME, LESSON_5_SVT_6EME, LESSON_6_SVT_6EME, LESSON_7_SVT_6EME, LESSON_8_SVT_6EME, LESSON_9_SVT_6EME, LESSON_10_SVT_6EME, LESSON_11_SVT_6EME, LESSON_1_FRANCAIS_6EME, LESSON_2_FRANCAIS_6EME, LESSON_3_FRANCAIS_6EME, LESSON_4_FRANCAIS_6EME, LESSON_5_FRANCAIS_6EME, LESSON_6_FRANCAIS_6EME, LESSON_7_FRANCAIS_6EME, LESSON_8_FRANCAIS_6EME, LESSON_9_FRANCAIS_6EME, LESSON_10_FRANCAIS_6EME, LessonContent } from './data/courses';
-import { COURSES_FRANCAIS_5EME } from './data/courses_5eme_francais_index';
-import { COURSES_FRANCAIS_4EME } from './data/courses_4eme_francais_index';
-import { COURSES_SVT_5EME, SVT_5EME_FILTER_THEMES } from './data/courses_5eme_svt_index';
-import { COURSES_SVT_4EME, SVT_4EME_FILTER_THEMES } from './data/courses_4eme_svt_index';
-import { COURSES_ANGLAIS_6EME } from './data/courses_6eme_anglais';
-import { COURSES_EDUCATION_CIVIQUE_6EME, CIVIQUE_6EME_CHAPTERS } from './data/courses_6eme_education_civique';
-import { COURSES_EDUCATION_CIVIQUE_5EME, CIVIQUE_5EME_PARTS } from './data/courses_5eme_education_civique';
-import { LESSON_1_CIVIQUE_6EME } from './data/courses_6eme_education_civique_part1';
-import { COURSES_HISTOIRE_6EME, HISTOIRE_6EME_PARTS } from './data/courses_6eme_histoire';
-import { COURSES_HISTOIRE_5EME, HISTOIRE_5EME_PARTS } from './data/courses_5eme_histoire';
-import { COURSES_HISTOIRE_4EME, HISTOIRE_4EME_PARTS } from './data/courses_4eme_histoire_index';
-import { COURSES_GEOGRAPHIE_6EME, GEOGRAPHIE_6EME_FILTER_PARTS } from './data/courses_6eme_geographie';
-import { COURSES_GEOGRAPHIE_5EME, GEOGRAPHIE_5EME_FILTER_PARTS } from './data/courses_5eme_geographie';
-import { COURSES_GEOGRAPHIE_4EME, GEOGRAPHIE_4EME_FILTER_PARTS } from './data/courses_4eme_geographie';
-import { COURSES_ANGLAIS_5EME, ANGLAIS_5EME_FILTER_PARTS } from './data/courses_5eme_anglais';
-import { COURSES_ANGLAIS_4EME, ANGLAIS_4EME_FILTER_PARTS } from './data/courses_4eme_anglais';
-import { COURSES_ANGLAIS_3EME } from './data/courses_3eme_anglais_index';
-import { COURSES_MATH_6EME, MATH_6EME_FILTER_CHAPTERS } from './data/courses_6eme_math';
-import { COURSES_MATH_4EME, MATH_4EME_FILTER_THEMES } from './data/courses_4eme_math_index';
-import { COURSES_MATH_5EME, MATH_5EME_FILTER_THEMES } from './data/courses_5eme_math_index';
-import { COURSES_MATH_3EME, MATH_3EME_FILTER_THEMES } from './data/courses_3eme_math_index';
-import { COURSES_PC_4EME, PC_4EME_FILTER_THEMES } from './data/courses_4eme_pc_index';
-import { COURSES_PC_3EME, PC_3EME_FILTER_THEMES } from './data/courses_3eme_pc_index';
-import { COURSES_SVT_3EME, SVT_3EME_FILTER_THEMES } from './data/courses_3eme_svt_index';
-import { COURSES_EDUCATION_CIVIQUE_4EME, CIVIQUE_4EME_PARTS } from './data/courses_4eme_education_civique';
-import { COURSES_EDUCATION_CIVIQUE_3EME, CIVIQUE_3EME_PARTS } from './data/courses_3eme_education_civique';
-import { COURSES_FRANCAIS_3EME, FRANCAIS_3EME_PARTS } from './data/courses_3eme_francais_index';
-import { COURSES_HISTOIRE_3EME, HISTOIRE_3EME_PARTS } from './data/courses_3eme_histoire_index';
-import { COURSES_3EME_GEOGRAPHIE, GEOGRAPHIE_3EME_PARTS } from './data/courses_3eme_geographie_index';
-import { COURSES_SVT_2NDE, SVT_2NDE_FILTER_THEMES } from './data/courses_2nde_svt_index';
-import { COURSES_HISTOIRE_1ERE, HISTOIRE_1ERE_PARTS } from './data/courses_1ere_histoire_index';
-import { COURSES_FRANCAIS_2NDE, FRANCAIS_2NDE_MODULES } from './data/courses_2nde_francais_index';
-import { COURSES_HISTOIRE_2NDE, HISTOIRE_2NDE_PARTS } from './data/courses_2nde_histoire_index';
-import { COURSES_GEOGRAPHIE_2NDE, GEOGRAPHIE_2NDE_PARTS } from './data/courses_2nde_geographie_index';
-import { COURSES_PC_2NDE_L, PC_2NDE_L_PARTS } from './data/courses_2nde_pc_l_index';
-import { COURSES_PC_2NDE_S, PC_2NDE_S_PARTS } from './data/courses_2nde_pc_s_index';
-import { COURSES_FRANCAIS_1ERE, FRANCAIS_1ERE_PARTS } from './data/courses_1ere_francais_index';
-import { COURSES_PHILOSOPHIE_1ERE, PHILOSOPHIE_1ERE_PARTS } from './data/courses_1ere_philo_index';
-import { COURSES_MATH_2NDE_L, MATH_2NDE_L_PARTS } from './data/courses_2nde_math_l_index';
-import { COURSES_ANGLAIS_2NDE, ANGLAIS_2NDE_PARTS } from './data/courses_2nde_anglais_index';
-import {
-  COURSES_ANGLAIS_1ERE,
-  ANGLAIS_1ERE_PARTS
-} from './data/courses_1ere_anglais_index';
-import {
-  COURSES_ANGLAIS_TLE,
-  ANGLAIS_TLE_PARTS
-} from './data/courses_tle_anglais_index';
-import {
-  COURSES_FRANCAIS_TLE,
-  FRANCAIS_TLE_PARTS
-} from './data/courses_tle_francais_index';
-import {
-  COURSES_HISTOIRE_TLE,
-  HISTOIRE_TLE_PARTS
-} from './data/courses_tle_histoire_index';
-import {
-  COURSES_GEOGRAPHIE_TLE,
-  GEOGRAPHIE_TLE_PARTS
-} from './data/courses_tle_geographie_index';
-import {
-  COURSES_SVT_TLE_S,
-  COURSES_SVT_TLE_L,
-  SVT_TLE_TABS,
-  SVT_TLE_S_PARTS,
-  SVT_TLE_L_PARTS,
-  SvtTleSeriesTab
-} from './data/courses_tle_svt_index';
-import {
-  COURSES_MATH_TLE_S,
-  COURSES_MATH_TLE_L,
-  MATH_TLE_TABS,
-  MATH_TLE_S_PARTS,
-  MATH_TLE_L_PARTS,
-  MathTleSeriesTab
-} from './data/courses_tle_math_index';
-import {
-  COURSES_PC_TLE_S,
-  COURSES_PC_TLE_L,
-  PC_TLE_TABS,
-  PC_TLE_S_PARTS,
-  PC_TLE_L_PARTS,
-  PcTleSeriesTab
-} from './data/courses_tle_pc_index';
-import {
-  COURSES_SVT_1ERE_ALL,
-  COURSES_SVT_1ERE_S2,
-  COURSES_SVT_1ERE_S1,
-  COURSES_SVT_1ERE_L1,
-  COURSES_SVT_1ERE_L2,
-  SVT_1ERE_TABS,
-  SVT_1ERE_S2_PARTS,
-  Svt1ereSeriesTab
-} from './data/courses_1ere_svt_index';
-import {
-  COURSES_MATH_1ERE_L_LIST,
-  COURSES_MATH_1ERE_S_LIST,
-  MATH_1ERE_TABS,
-  MATH_1ERE_L_PARTS,
-  MATH_1ERE_S_PARTS,
-  Math1ereSeriesTab
-} from './data/courses_1ere_math_index';
-import {
-  COURSES_GEOGRAPHIE_1ERE,
-  GEOGRAPHIE_1ERE_FILTER_PARTS
-} from './data/courses_1ere_geographie_index';
-import {
-  COURSES_PC_1ERE_L,
-  PC_1ERE_L_PARTS
-} from './data/courses_1ere_pc_l_index';
-import {
-  COURSES_PC_1ERE_S,
-  PC_1ERE_S_PARTS
-} from './data/courses_1ere_pc_s_index';
-import {
-  COURSES_ECONOMIE_1ERE,
-  ECONOMIE_1ERE_PARTS
-} from './data/courses_1ere_economie';
-import {
-  COURSES_ECONOMIE_TLE,
-  ECONOMIE_TLE_PARTS
-} from './data/courses_tle_economie';
-import {
-  COURSES_ESPAGNOL_4EME,
-  ESPAGNOL_4EME_PARTS,
-  COURSES_ESPAGNOL_3EME,
-  ESPAGNOL_3EME_PARTS
-} from './data/courses_espagnol_college';
-import {
-  COURSES_ESPAGNOL_2NDE,
-  ESPAGNOL_2NDE_PARTS,
-  COURSES_ESPAGNOL_1ERE,
-  ESPAGNOL_1ERE_PARTS,
-  COURSES_ESPAGNOL_TLE,
-  ESPAGNOL_TLE_PARTS
-} from './data/courses_espagnol_lycee';
+import type { LessonContent } from './data/courses';
+import { loadCoursesForSelection, ContentData, CourseLoadMeta } from './data/courseLoader';
+
+type SvtTleSeriesTab = 'S' | 'L';
+type MathTleSeriesTab = 'S' | 'L';
+type PcTleSeriesTab = 'S' | 'L';
+type Svt1ereSeriesTab = 'S1' | 'S2' | 'L1' | 'L2';
+type Math1ereSeriesTab = 'L' | 'S';
 
 type Screen = 'welcome' | 'choose-class' | 'subject' | 'content' | 'lesson-reader';
 type Category = 'Collège' | 'Lycée';
@@ -198,22 +70,6 @@ interface SavedClassChoice {
   series: Series;
 }
 
-interface ContentData {
-  id: string;
-  title: string;
-  type: 'cours' | 'ressource';
-  description?: string;
-  badge?: string;
-  link?: string;
-  content?: string;
-  lessonData?: LessonContent;
-  series?: string;
-  subject?: string;
-  class?: string;
-  partId?: string;
-  duration?: string;
-  diagram?: any;
-}
 
 const DATA = {
   categories: ['Collège', 'Lycée'] as Category[],
@@ -313,7 +169,10 @@ export default function App() {
     }
   });
   const [isMapModalOpen, setIsMapModalOpen] = useState(false);
-  const [activeLesson, setActiveLesson] = useState<LessonContent>(LESSON_1_SVT_6EME);
+  const [activeLesson, setActiveLesson] = useState<LessonContent | null>(null);
+  const [loadedCourses, setLoadedCourses] = useState<ContentData[]>([]);
+  const [loadedMeta, setLoadedMeta] = useState<CourseLoadMeta>({});
+  const [isLoadingCourses, setIsLoadingCourses] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCiviqueChapter, setSelectedCiviqueChapter] = useState<string>('all');
   const [selectedHistoirePart, setSelectedHistoirePart] = useState<string>('all');
@@ -456,9 +315,51 @@ export default function App() {
     }
   };
 
-  // Redirection automatique fluide depuis l'écran d'accueil après 2.5s (ou clic immédiat)
+  // Chargement dynamique à la demande des modules de cours pour la rapidité sur téléphone
   useEffect(() => {
-    if (screen === 'welcome') {
+    if (screen !== 'content' && screen !== 'lesson-reader') return;
+    let cancelled = false;
+    setIsLoadingCourses(true);
+    setLoadedCourses([]);
+    setLoadedMeta({});
+    loadCoursesForSelection(selectedSubject, selectedClass, selectedSeries, {
+      svt1ereTab: selectedSvt1ereTab,
+      svtTleTab: selectedSvtTleTab,
+      math1ereTab: selectedMath1ereTab,
+      mathTleTab: selectedMathTleTab,
+      pcTleTab: selectedPcTleTab,
+    })
+      .then((res) => {
+        if (!cancelled) {
+          setLoadedCourses(res.items);
+          setLoadedMeta(res.meta);
+          setIsLoadingCourses(false);
+        }
+      })
+      .catch((err) => {
+        console.error('Erreur chargement des cours:', err);
+        if (!cancelled) {
+          setIsLoadingCourses(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    screen,
+    selectedSubject,
+    selectedClass,
+    selectedSeries,
+    selectedSvt1ereTab,
+    selectedSvtTleTab,
+    selectedMath1ereTab,
+    selectedMathTleTab,
+    selectedPcTleTab,
+  ]);
+
+  // Redirection automatique fluide depuis l'écran d'accueil après 2.5s (en pause si un modal est ouvert)
+  useEffect(() => {
+    if (screen === 'welcome' && !isInstallModalOpen && !isShareModalOpen && !isSettingsOpen && !isSupportOpen) {
       const timer = setTimeout(() => {
         if (savedClass) {
           setScreen('subject');
@@ -468,7 +369,7 @@ export default function App() {
       }, 2500);
       return () => clearTimeout(timer);
     }
-  }, [screen, savedClass]);
+  }, [screen, savedClass, isInstallModalOpen, isShareModalOpen, isSettingsOpen, isSupportOpen]);
 
   // Suivi automatique des écrans et pages vues dans Google Analytics (G-TQHDVWGMVF)
   useEffect(() => {
@@ -710,792 +611,7 @@ export default function App() {
     }
   };
 
-  // Liste des cours et ressources organisés par classe et matière
-  const getContentList = (): ContentData[] => {
-    // Leçon 1, 2, 3, 4, 5 et 6 uniquement pour la classe de 6ème en SVT
-    if (selectedSubject === 'SVT' && selectedClass === '6ème') {
-      return [
-        {
-          id: 'lecon-1',
-          title: 'LEÇON 1 : LES COMPOSANTES DE NOTRE CADRE DE VIE',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Introduction aux milieux de vie (rural et urbain), analyse des composantes biologique (biocénose) et physique (biotope), schéma structural et outils d\'observation.',
-          lessonData: LESSON_1_SVT_6EME
-        },
-        {
-          id: 'lecon-2',
-          title: 'LEÇON 2 : LES RELATIONS ENTRE LES ÊTRES VIVANTS ET LEUR MILIEU',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Relations alimentaires (chaînes et réseaux trophiques), symbiose (arachide-rhizobium), commensalisme, parasitisme et adaptations au climat du Sénégal (baobab, palétuvier).',
-          lessonData: LESSON_2_SVT_6EME
-        },
-        {
-          id: 'lecon-3',
-          title: 'LEÇON 3 : LA PROTECTION DE NOTRE CADRE DE VIE',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Ce qui abîme notre cadre de vie (déchets abandonnés, pollutions de l\'air et de l\'eau, nuisances sonores), les gestes de l\'élève éco-citoyen, le rôle des communes et de l\'État, et l\'importance pour la santé et le bien-être.',
-          lessonData: LESSON_3_SVT_6EME
-        },
-        {
-          id: 'lecon-4',
-          title: 'LEÇON 4 : LES RELATIONS ENTRE LES ÊTRES VIVANTS ET LEUR MILIEU DE VIE',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Composantes d\'un milieu (biocénose et biotope), relations biotiques (nutrition avec producteurs, consommateurs et décomposeurs, support/habitat, transport de pollen/graines), et influences physiques (eau, lumière, racines anti-érosion).',
-          lessonData: LESSON_4_SVT_6EME
-        },
-        {
-          id: 'lecon-5',
-          title: 'LEÇON 5 : LE PEUPLEMENT D\'UN MILIEU AU COURS DES SAISONS',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Comportement des animaux (migration, hibernation, formes de résistance et métamorphoses), comportement des végétaux (plantes vivaces avec perte des feuilles et organes souterrains, plantes annuelles survivant par graines).',
-          lessonData: LESSON_5_SVT_6EME
-        },
-        {
-          id: 'lecon-6',
-          title: 'LEÇON 6 : L\'ORIGINE DE LA MATIÈRE VIVANTE DES ÊTRES VIVANTS',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Producteurs primaires autotrophes (photosynthèse, eau, sels minéraux, CO₂ et soleil), producteurs secondaires hétérotrophes (phytophages, zoophages), et rôle du recyclage de la matière par les décomposeurs du sol.',
-          lessonData: LESSON_6_SVT_6EME
-        },
-        {
-          id: 'lecon-7',
-          title: 'LEÇON 7 : LES COMPOSANTS DES ÊTRES VIVANTS',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Composants chimiques (minéraux : eau et sels ; organiques : glucides, lipides, protides, acides nucléiques), structure cellulaire (procaryotes et eucaryotes), niveaux d\'organisation (cellule, tissu, organe, système, organisme) et spécificités des règnes.',
-          lessonData: LESSON_7_SVT_6EME
-        },
-        {
-          id: 'lecon-8',
-          title: 'LEÇON 8 : LA NUTRITION CHEZ LES ANIMAUX',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Modes d’alimentation (herbivores, carnivores, omnivores, détritivores, parasites), étapes de la nutrition (ingestion, digestion mécanique/chimique, absorption, assimilation, égestion) et adaptations de l’appareil digestif.',
-          lessonData: LESSON_8_SVT_6EME
-        },
-        {
-          id: 'lecon-9',
-          title: 'LEÇON 9 : LA NUTRITION CHEZ LES PLANTES',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Nutrition autotrophe, éléments minéraux (poils absorbants) et CO₂ (stomates), photosynthèse (chloroplastes), circulation des sèves (xylème et phloème), réserves d’amidon et modes particuliers (parasites, carnivores).',
-          lessonData: LESSON_9_SVT_6EME
-        },
-        {
-          id: 'lecon-10',
-          title: 'LEÇON 10 : LA REPRODUCTION CHEZ LES ÊTRES VIVANTS',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Reproduction asexuée (scissiparité, bourgeonnement, fragmentation, sporulation, multiplication végétative) et reproduction sexuée (gamétogenèse, fécondation interne/externe, oviparité, viviparité, pollinisation) avec tableau comparatif.',
-          lessonData: LESSON_10_SVT_6EME
-        },
-        {
-          id: 'lecon-11',
-          title: 'LEÇON 11 : LA CLASSIFICATION DES ÊTRES VIVANTS',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Nomenclature binomiale de Linné, les 5 grands règnes (Monères, Protistes, Champignons, Végétaux, Animaux), les 7 niveaux hiérarchiques et critères distinctifs animaux vs végétaux.',
-          lessonData: LESSON_11_SVT_6EME
-        },
-        {
-          id: 'pdf-lecon-1',
-          title: 'Fiche de cours PDF : Leçon 1 - Cadre de vie',
-          type: 'ressource',
-          badge: 'Format PDF imprimable',
-          description: 'Support de cours complet à emporter hors-ligne pour réviser sans connexion.',
-          link: '#'
-        },
-        {
-          id: 'pdf-lecon-2',
-          title: 'Fiche de cours PDF : Leçon 2 - Relations & Milieu',
-          type: 'ressource',
-          badge: 'Format PDF imprimable',
-          description: 'Schémas complets des chaînes trophiques et adaptations des espèces au Sénégal.',
-          link: '#'
-        },
-        {
-          id: 'pdf-lecon-3',
-          title: 'Fiche de cours PDF : Leçon 3 - Protection du cadre de vie',
-          type: 'ressource',
-          badge: 'Format PDF imprimable',
-          description: 'Fiche de synthèse éco-citoyenne, prévention du paludisme et respect de l\'environnement.',
-          link: '#'
-        },
-        {
-          id: 'pdf-lecon-4',
-          title: 'Fiche de cours PDF : Leçon 4 - Relations & Milieu de vie',
-          type: 'ressource',
-          badge: 'Format PDF imprimable',
-          description: 'Chaînes alimentaires, relations biotiques, facteurs physiques et rôle anti-érosion.',
-          link: '#'
-        },
-        {
-          id: 'pdf-lecon-5',
-          title: 'Fiche de cours PDF : Leçon 5 - Peuplement au cours des saisons',
-          type: 'ressource',
-          badge: 'Format PDF imprimable',
-          description: 'Fiche de révision sur la migration, hibernation, plantes vivaces (bourgeons/bulbes) et annuelles.',
-          link: '#'
-        },
-        {
-          id: 'pdf-lecon-6',
-          title: 'Fiche de cours PDF : Leçon 6 - Origine de la matière vivante',
-          type: 'ressource',
-          badge: 'Format PDF imprimable',
-          description: 'Photosynthèse, autotrophie végétale, hétérotrophie animale et grand cycle de la matière.',
-          link: '#'
-        },
-        {
-          id: 'pdf-lecon-7',
-          title: 'Fiche de cours PDF : Leçon 7 - Les composants des êtres vivants',
-          type: 'ressource',
-          badge: 'Format PDF imprimable',
-          description: 'Composants minéraux/organiques, cellule procaryote/eucaryote et niveaux d\'organisation.',
-          link: '#'
-        },
-        {
-          id: 'pdf-lecon-8',
-          title: 'Fiche de cours PDF : Leçon 8 - La nutrition chez les animaux',
-          type: 'ressource',
-          badge: 'Format PDF imprimable',
-          description: 'Régimes alimentaires, étapes de digestion mécanique/chimique et adaptations anatomiques comparées.',
-          link: '#'
-        },
-        {
-          id: 'pdf-lecon-9',
-          title: 'Fiche de cours PDF : Leçon 9 - La nutrition chez les plantes',
-          type: 'ressource',
-          badge: 'Format PDF imprimable',
-          description: 'Nutrition autotrophe, bilan de la photosynthèse, sèves montante/descendante et stockage d’amidon.',
-          link: '#'
-        },
-        {
-          id: 'pdf-lecon-10',
-          title: 'Fiche de cours PDF : Leçon 10 - La reproduction chez les êtres vivants',
-          type: 'ressource',
-          badge: 'Format PDF imprimable',
-          description: 'Reproduction asexuée et sexuée, modes comparés, tableau synthétique et importance biologique.',
-          link: '#'
-        },
-        {
-          id: 'pdf-lecon-11',
-          title: 'Fiche de cours PDF : Leçon 11 - La classification des êtres vivants',
-          type: 'ressource',
-          badge: 'Format PDF imprimable',
-          description: 'Règles de Linné, caractéristiques des 5 règnes, 7 niveaux taxinomiques et clés de détermination.',
-          link: '#'
-        },
-        {
-          id: 'pdf-exercices-1',
-          title: 'Exercices et Schémas d\'évaluation - Leçon 1',
-          type: 'ressource',
-          badge: 'Évaluation & corrigé',
-          description: 'Questions de révision sur le biotope, la biocénose et identification des milieux au Sénégal.',
-          link: '#'
-        },
-        {
-          id: 'pdf-exercices-2',
-          title: 'Exercices et Réseau trophique - Leçon 2',
-          type: 'ressource',
-          badge: 'Évaluation & corrigé',
-          description: 'Exercices pratiques sur la chaîne alimentaire en savane et les symbioses végétales.',
-          link: '#'
-        },
-        {
-          id: 'pdf-exercices-3',
-          title: 'Exercices et Gestes éco-citoyens - Leçon 3',
-          type: 'ressource',
-          badge: 'Évaluation & corrigé',
-          description: 'Études de cas sur les déchets, l\'hygiène publique et les actions citoyennes au collège.',
-          link: '#'
-        },
-        {
-          id: 'pdf-exercices-4',
-          title: 'Exercices et Relations biotiques - Leçon 4',
-          type: 'ressource',
-          badge: 'Évaluation & corrigé',
-          description: 'Analyse de chaînes de nutrition (producteurs/consommateurs) et adaptations au biotope.',
-          link: '#'
-        },
-        {
-          id: 'pdf-exercices-5',
-          title: 'Exercices et Saisons - Leçon 5',
-          type: 'ressource',
-          badge: 'Évaluation & corrigé',
-          description: 'Classer les espèces selon leur adaptation (migration, hibernation, graines ou bourgeons).',
-          link: '#'
-        },
-        {
-          id: 'pdf-exercices-6',
-          title: 'Exercices et Producteurs de matière - Leçon 6',
-          type: 'ressource',
-          badge: 'Évaluation & corrigé',
-          description: 'Schématisation de la photosynthèse, régime phytophage/zoophage et recyclage par la litière.',
-          link: '#'
-        },
-        {
-          id: 'pdf-exercices-7',
-          title: 'Exercices et Organisation du vivant - Leçon 7',
-          type: 'ressource',
-          badge: 'Évaluation & corrigé',
-          description: 'Questions sur la matière minérale/organique, comparaison cellule animale/végétale et niveaux du vivant.',
-          link: '#'
-        },
-        {
-          id: 'pdf-exercices-8',
-          title: 'Exercices et Appareil digestif - Leçon 8',
-          type: 'ressource',
-          badge: 'Évaluation & corrigé',
-          description: 'Classification des régimes alimentaires, schéma de l’appareil digestif et transformation des nutriments.',
-          link: '#'
-        },
-        {
-          id: 'pdf-exercices-9',
-          title: 'Exercices et Nutrition autotrophe - Leçon 9',
-          type: 'ressource',
-          badge: 'Évaluation & corrigé',
-          description: 'Équation de la photosynthèse, sèves (xylème/phloème), poils absorbants et réserves d’amidon.',
-          link: '#'
-        },
-        {
-          id: 'pdf-exercices-10',
-          title: 'Exercices et Reproduction comparée - Leçon 10',
-          type: 'ressource',
-          badge: 'Évaluation & corrigé',
-          description: 'QCM et exercices sur la reproduction asexuée (scissiparité, bouturage) et sexuée (fécondation, oviparité, pollinisation).',
-          link: '#'
-        },
-        {
-          id: 'pdf-exercices-11',
-          title: 'Exercices et Classification phylogénétique - Leçon 11',
-          type: 'ressource',
-          badge: 'Évaluation & corrigé',
-          description: 'Exercices sur les 5 règnes, classement taxinomique de l’être humain, nom binomial et distinction animaux/végétaux.',
-          link: '#'
-        }
-      ];
-    }
-
-    // Matière SVT pour la classe de 3ème (Programme officiel complet - 26 leçons exhaustives avec schémas scientifiques SVG)
-    if (selectedSubject === 'SVT' && selectedClass === '3ème') {
-      return COURSES_SVT_3EME;
-    }
-
-    // Matière SVT pour la classe de Seconde S (Programme officiel complet - 11 leçons intégrales sans résumé)
-    if (selectedSubject === 'SVT' && (selectedClass === 'Seconde' || selectedClass === '2nde')) {
-      return COURSES_SVT_2NDE;
-    }
-
-    // Matière SVT pour la classe de 4ème (Livret de cours officiel complet - 15 leçons intégrales)
-    if (selectedSubject === 'SVT' && selectedClass === '4ème') {
-      return COURSES_SVT_4EME;
-    }
-
-    // Matière SVT pour la classe de 5ème (Fascicule officiel ADEM-Dakar / Inspection d'Académie de Dakar - 12 leçons intégrales)
-    if (selectedSubject === 'SVT' && selectedClass === '5ème') {
-      return COURSES_SVT_5EME;
-    }
-
-    // Matière SVT pour la classe de Première (Séries S1, S2, L1, L2 - Programme officiel national complet sans résumé avec courbes & figures)
-    if (selectedSubject === 'SVT' && (selectedClass === 'Première' || selectedClass === '1ère')) {
-      if (selectedSvt1ereTab === 'S1') return COURSES_SVT_1ERE_S1;
-      if (selectedSvt1ereTab === 'L1') return COURSES_SVT_1ERE_L1;
-      if (selectedSvt1ereTab === 'L2') return COURSES_SVT_1ERE_L2;
-      return COURSES_SVT_1ERE_S2;
-    }
-
-    // Matière SVT pour la classe de Terminale (Différenciation stricte Séries S & L - Programmes officiels nationaux complets sans résumé)
-    if (selectedSubject === 'SVT' && (selectedClass === 'Terminale' || selectedClass === 'Tle')) {
-      if (selectedSvtTleTab === 'L') return COURSES_SVT_TLE_L;
-      return COURSES_SVT_TLE_S;
-    }
-
-    // Matière Français pour la classe de Terminale (Séries L & S - Programme officiel national du Sénégal - 20 leçons exhaustives sans résumé pour le Baccalauréat)
-    if (selectedSubject === 'Français' && (selectedClass === 'Terminale' || selectedClass === 'Tle')) {
-      return COURSES_FRANCAIS_TLE;
-    }
-
-    // Matière Français pour la classe de Première (Séries L & S - Programme officiel harmonisé des IA de Dakar, Pikine-Guédiawaye & Rufisque - 16 leçons et modules exhaustifs sans résumé)
-    if (selectedSubject === 'Français' && (selectedClass === 'Première' || selectedClass === '1ère')) {
-      return COURSES_FRANCAIS_1ERE;
-    }
-
-    // Matière Français pour la classe de Seconde (Séries L & S - Programme officiel national complet - 20 leçons exhaustives sans résumé)
-    if (selectedSubject === 'Français' && (selectedClass === 'Seconde' || selectedClass === '2nde')) {
-      return COURSES_FRANCAIS_2NDE;
-    }
-
-    // Matière Français pour la classe de 3ème (Programme officiel intégral sans résumé - 22 leçons exhaustives de préparation au BFEM)
-    if (selectedSubject === 'Français' && selectedClass === '3ème') {
-      return COURSES_FRANCAIS_3EME;
-    }
-
-    // Matière Éducation civique pour la classe de 3ème (Préparation BFEM - Programme officiel intégral : 11 leçons et 2 dossiers)
-    if (selectedSubject === 'Éducation civique' && selectedClass === '3ème') {
-      return COURSES_EDUCATION_CIVIQUE_3EME;
-    }
-
-    // Matière Éducation civique pour la classe de 4ème (Programme officiel sénégalais - 8 leçons complètes)
-    if (selectedSubject === 'Éducation civique' && selectedClass === '4ème') {
-      return COURSES_EDUCATION_CIVIQUE_4EME;
-    }
-
-    // Matière Éducation civique pour la classe de 5ème (Programme officiel sénégalais - 8 leçons avec Introductions et Conclusions)
-    if (selectedSubject === 'Éducation civique' && selectedClass === '5ème') {
-      return COURSES_EDUCATION_CIVIQUE_5EME;
-    }
-
-    // Matière Éducation civique pour la classe de 6ème (Programme officiel - 10 leçons réparties en 3 chapitres)
-    if (selectedSubject === 'Éducation civique' && selectedClass === '6ème') {
-      return COURSES_EDUCATION_CIVIQUE_6EME;
-    }
-
-    // Matière Éducation civique (fallback par défaut sur le programme de 5ème)
-    if (selectedSubject === 'Éducation civique') {
-      return COURSES_EDUCATION_CIVIQUE_5EME;
-    }
-
-    // Matière Français uniquement pour la classe de 6ème
-    if (selectedSubject === 'Français' && selectedClass === '6ème') {
-      return [
-        {
-          id: 'lecon-1-francais-6eme',
-          title: 'LEÇON 1 : INTRODUCTION À LA PHONÉTIQUE – SONS ET LETTRES',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Distinction graphie (lettre) et phonème (son), Alphabet Phonétique International (API), voyelles (16), consonnes (17), semi-voyelles (3), tableau des pièges et exercices d\'application.',
-          lessonData: LESSON_1_FRANCAIS_6EME
-        },
-        {
-          id: 'lecon-2-francais-6eme',
-          title: 'LEÇON 2 : LES VOYELLES ORALES ET NASALES',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Rôle du voile du palais, les 12 voyelles orales, les 4 voyelles nasales ([ɛ̃], [ɑ̃], [ɔ̃], [œ̃]), tests physiologiques et exercices de classement.',
-          lessonData: LESSON_2_FRANCAIS_6EME
-        },
-        {
-          id: 'lecon-3-francais-6eme',
-          title: 'LEÇON 3 : LES CONSONNES ET LES SEMI-VOYELLES (SEMI-CONSONNES)',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Consonnes sourdes vs sonores (vibration des cordes vocales), consonnes nasales et liquides, les 3 semi-voyelles ([j], [w], [ɥ]) et exercices d\'identification.',
-          lessonData: LESSON_3_FRANCAIS_6EME
-        },
-        {
-          id: 'lecon-4-francais-6eme',
-          title: 'LEÇON 4 : LES FORMES DE PHRASES',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Forme affirmative vs forme négative, mots et locutions de négation (ne... pas/plus/jamais/rien/personne), place selon le temps, transformation des déterminants en de/d\' et exercices.',
-          lessonData: LESSON_4_FRANCAIS_6EME
-        },
-        {
-          id: 'lecon-5-francais-6eme',
-          title: 'LEÇON 5 : LES CONSTITUANTS DE LA PHRASE SIMPLE (GNS ET GV)',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Définition (Phrase = GNS + GV), composition du Groupe Nominal Sujet, structures du Groupe Verbal (verbe intransitif, verbe transitif avec COD/COI, verbe d\'état avec attribut) et exercices.',
-          lessonData: LESSON_5_FRANCAIS_6EME
-        },
-        {
-          id: 'lecon-6-francais-6eme',
-          title: 'LEÇON 6 : LE SUJET DU VERBE (GRAMMAIRE)',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Rôle et accord en personne/nombre, méthode pour identifier le sujet (« Qui est-ce qui ? » / « Qu\'est-ce qui ? »), classes grammaticales (GN, nom propre, pronom, infinitif) et exercices d\'application.',
-          lessonData: LESSON_6_FRANCAIS_6EME
-        },
-        {
-          id: 'lecon-7-francais-6eme',
-          title: 'LEÇON 7 : LE PRÉSENT DE L\'INDICATIF DES VERBES DU 1ER ET 2ÈME GROUPE (CONJUGAISON)',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Emplois (présent, habitude, vérité générale), règles de formation et terminaisons des verbes en -er (-e, -es, -e, -ons, -ez, -ent) et en -ir (-is, -is, -it, -issons, -issez, -issent), avec exercices d\'application.',
-          lessonData: LESSON_7_FRANCAIS_6EME
-        },
-        {
-          id: 'lecon-8-francais-6eme',
-          title: 'LEÇON 8 : LES ADJECTIFS QUALIFICATIFS « ÉPITHÈTES » ET « ATTRIBUTS »',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Thème Paix et Tolérance : lecture suivie (Le petit lapin blanc), adjectifs épithètes vs attributs (verbes d\'état), manipulation-recherche, conjugaison d\'être et avoir au passé composé, structures et lexique.',
-          lessonData: LESSON_8_FRANCAIS_6EME
-        },
-        {
-          id: 'lecon-9-francais-6eme',
-          title: 'LEÇON 9 : LE PRÉSENT DE L\'INDICATIF DES VERBES DU 3ÈME GROUPE (CONJUGAISON)',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Caractéristiques des verbes irréguliers, modèles fréquents (-s/-s/-t), verbes en -dre et -tre, cas en -x (pouvoir/vouloir), tableau complet des auxiliaires et usuels (être, avoir, aller, faire, dire) et exercices.',
-          lessonData: LESSON_9_FRANCAIS_6EME
-        },
-        {
-          id: 'lecon-10-francais-6eme',
-          title: 'LEÇON 10 : LA PHRASE INTERROGATIVE AVEC « QUE » ET INVERSION DU SUJET',
-          type: 'cours',
-          badge: 'Texte intégral officiel',
-          description: 'Thème Paix et Tolérance : l\'interrogation avec le pronom « que » (COD), règles formelles de l\'inversion du sujet (trait d\'union, -t- euphonique), manipulation-recherche, structures et lexique.',
-          lessonData: LESSON_10_FRANCAIS_6EME
-        },
-        {
-          id: 'pdf-lecon-francais-global',
-          title: 'Fiche de cours PDF : Synthèse complète de Français 6ème (Leçons 1 à 10)',
-          type: 'ressource',
-          badge: 'Format PDF imprimable',
-          description: 'Fiches de synthèse complètes : phonétique (sons/lettres, voyelles, consonnes), syntaxe & grammaire (formes de phrases, GNS/GV, sujet, adjectifs épithètes/attributs, interrogation avec que et inversion) et conjugaison (présent 1er, 2ème, 3ème groupes, passé composé être/avoir).',
-          link: '#'
-        },
-        {
-          id: 'pdf-exercices-francais-phonetique',
-          title: 'Exercices d\'application & Corrigés - Français 6ème',
-          type: 'ressource',
-          badge: 'Évaluation & corrigé',
-          description: 'Recueil complet d\'évaluations avec corrigés : phonétique, transformation affirmative/négative, découpage GNS/GV, identification du sujet et conjugaison des 3 groupes de verbes.',
-          link: '#'
-        }
-      ];
-    }
-
-    // Matière Français pour la classe de 5ème (Toutes les leçons officielles intégrales)
-    if (selectedSubject === 'Français' && selectedClass === '5ème') {
-      return COURSES_FRANCAIS_5EME;
-    }
-
-    // Matière Français pour la classe de 4ème (Leçons officielles intégrales)
-    if (selectedSubject === 'Français' && selectedClass === '4ème') {
-      return COURSES_FRANCAIS_4EME;
-    }
-
-    // Matière Anglais pour la classe de 6ème (Thèmes de communication & Axes culturels officiels)
-    if (selectedSubject === 'Anglais' && selectedClass === '6ème') {
-      return COURSES_ANGLAIS_6EME;
-    }
-
-    // Matière Anglais pour la classe de 5ème (Volume 2 officiel Ibrahima Kane - 19 leçons 15 à 33 sans résumé avec détails de compréhension, intro & conclusion)
-    if (selectedSubject === 'Anglais' && selectedClass === '5ème') {
-      return COURSES_ANGLAIS_5EME;
-    }
-
-    // Matière Anglais pour la classe de 4ème (Programme officiel complet - 30 leçons intégrales avec explications approfondies et exercices corrigés)
-    if (selectedSubject === 'Anglais' && selectedClass === '4ème') {
-      return COURSES_ANGLAIS_4EME;
-    }
-
-    // Matière Anglais pour la classe de 3ème (Programme officiel complet BFEM - 18 leçons intégrales avec grammaire approfondie, argumentation et exercices résolus)
-    if (selectedSubject === 'Anglais' && selectedClass === '3ème') {
-      return COURSES_ANGLAIS_3EME;
-    }
-
-    // Matière Anglais pour la classe de Seconde (Séries L & S - Programme officiel national complet APC - 14 Units et modules exhaustifs sans résumé avec conjugaison de tous les temps, quantifieurs, modaux, grammaire, phonétique, compréhension et ateliers d'écriture)
-    if (selectedSubject === 'Anglais' && (selectedClass === 'Seconde' || selectedClass === '2nde')) {
-      return COURSES_ANGLAIS_2NDE;
-    }
-
-    // Matière Anglais pour la classe de Première (Séries L & S - Programme officiel national complet APC - 8 Units et modules complets avec thématiques du Bac, conjugaison intégrale des 12 temps, quantifieurs, modaux du passé, orthographe et méthodologie de l'examen)
-    if (selectedSubject === 'Anglais' && (selectedClass === 'Première' || selectedClass === '1ère')) {
-      return COURSES_ANGLAIS_1ERE;
-    }
-
-    // Matière Anglais pour la classe de Terminale (Séries L & S - Préparation intensive au Baccalauréat)
-    if (selectedSubject === 'Anglais' && (selectedClass === 'Terminale' || selectedClass === 'Tle')) {
-      return COURSES_ANGLAIS_TLE;
-    }
-
-    // Matière Histoire pour la classe de 6ème (Programme officiel approfondi - 14 leçons intégrales avec introduction & conclusion)
-    if (selectedSubject === 'Histoire' && selectedClass === '6ème') {
-      return COURSES_HISTOIRE_6EME;
-    }
-
-    // Matière Histoire pour la classe de 5ème (Programme officiel complet - 14 leçons intégrales sans résumé avec détails de compréhension)
-    if (selectedSubject === 'Histoire' && selectedClass === '5ème') {
-      return COURSES_HISTOIRE_5EME;
-    }
-
-    // Matière Histoire pour la classe de 4ème (Programme officiel complet - 13 leçons intégrales sans résumé avec images de démonstration)
-    if (selectedSubject === 'Histoire' && selectedClass === '4ème') {
-      return COURSES_HISTOIRE_4EME;
-    }
-
-    // Matière Histoire pour la classe de 3ème (Programme officiel intégral sans résumé pour le BFEM - 19 leçons complètes)
-    if (selectedSubject === 'Histoire' && selectedClass === '3ème') {
-      return COURSES_HISTOIRE_3EME;
-    }
-
-    // Matière Histoire pour la classe de Seconde (Séries L & S - Programme officiel national complet - 24 leçons intégrales sans résumé)
-    if (selectedSubject === 'Histoire' && (selectedClass === 'Seconde' || selectedClass === '2nde')) {
-      return COURSES_HISTOIRE_2NDE;
-    }
-
-    // Matière Histoire pour la classe de Première (Programme officiel intégral sans résumé - 14 leçons complètes réparties en 4 parties)
-    if (selectedSubject === 'Histoire' && (selectedClass === 'Première' || selectedClass === '1ère')) {
-      return COURSES_HISTOIRE_1ERE;
-    }
-
-    // Matière Histoire pour la classe de Terminale (Séries L & S - Programme officiel national du Sénégal - 17 leçons exhaustives sans résumé pour le Baccalauréat)
-    if (selectedSubject === 'Histoire' && (selectedClass === 'Terminale' || selectedClass === 'Tle')) {
-      return COURSES_HISTOIRE_TLE;
-    }
-
-    // Matière Histoire (autres classes)
-    if (selectedSubject === 'Histoire') {
-      return [
-        {
-          id: 'hist-lecon-1',
-          title: 'LEÇON 1 : INTRODUCTION À L\'HISTOIRE ET SES SOURCES',
-          type: 'cours',
-          badge: 'Programme officiel sénégalais',
-          description: 'Définition, objet de l\'histoire, importance de la chronologie et étude des sources (orales, écrites, matérielles et archéologiques au Sénégal).',
-          content: 'L\'Histoire est l\'étude du passé des sociétés humaines. Elle s\'appuie sur la tradition orale africaine, les vestiges archéologiques et les écrits pour reconstituer la mémoire et comprendre le présent.'
-        },
-        {
-          id: 'hist-lecon-2',
-          title: 'LEÇON 2 : LA PRÉHISTOIRE ET LES PREMIERS PEUPLEMENTS',
-          type: 'cours',
-          badge: 'Programme officiel sénégalais',
-          description: 'Le Paléolithique, le Néolithique, la métallurgie et les grands sites archéologiques préhistoriques du Sénégal et de l\'Afrique de l\'Ouest.',
-          content: 'L\'Afrique est le berceau de l\'Humanité. Cette leçon retrace l\'évolution des premiers hominidés, la fabrication des outils en pierre taillée puis polie, et les débuts de l\'agriculture et de l\'élevage.'
-        },
-        {
-          id: 'pdf-hist-1',
-          title: `Fiche de synthèse PDF : Repères chronologiques d'Histoire - Classe de ${selectedClass}`,
-          type: 'ressource',
-          badge: 'Format PDF imprimable',
-          description: 'Frises chronologiques, définitions clés et méthodes d\'analyse de documents historiques.',
-          link: '#'
-        },
-        {
-          id: 'pdf-hist-2',
-          title: `Devoirs & Sujets types d'Histoire - ${selectedClass}`,
-          type: 'ressource',
-          badge: 'Évaluation & corrigé',
-          description: 'Questions de cours, commentaires de documents et sujets de dissertation guidés.',
-          link: '#'
-        }
-      ];
-    }
-
-    // Matière Géographie pour la classe de 6ème uniquement (Programme officiel approfondi conforme au PDF - 13 leçons intégrales avec introduction & conclusion)
-    if (selectedSubject === 'Géographie' && selectedClass === '6ème') {
-      return COURSES_GEOGRAPHIE_6EME;
-    }
-
-    // Matière Géographie pour la classe de 5ème (Programme officiel complet conforme au document officiel du Ministère - 10 leçons intégrales approfondies avec introduction & conclusion)
-    if (selectedSubject === 'Géographie' && selectedClass === '5ème') {
-      return COURSES_GEOGRAPHIE_5EME;
-    }
-
-    // Matière Géographie pour la classe de 4ème (Programme officiel complet - 17 leçons intégrales avec figures, diagrammes, graphiques et exercices d'application)
-    if (selectedSubject === 'Géographie' && selectedClass === '4ème') {
-      return COURSES_GEOGRAPHIE_4EME;
-    }
-
-    // Matière Géographie pour la classe de 3ème (Programme officiel complet du BFEM - 13 leçons intégrales avec figures, schémas vectoriels explicatifs, cartes et fiches méthodologiques)
-    if (selectedSubject === 'Géographie' && selectedClass === '3ème') {
-      return COURSES_3EME_GEOGRAPHIE;
-    }
-
-    // Matière Géographie pour la classe de Seconde (Séries L & S - Programme officiel national complet - 20 leçons intégrales sans résumé)
-    if (selectedSubject === 'Géographie' && (selectedClass === 'Seconde' || selectedClass === '2nde')) {
-      return COURSES_GEOGRAPHIE_2NDE;
-    }
-
-    // Matière Géographie pour la classe de Première (Programme officiel national complet - 23 leçons intégrales avec grandes parties, figures, courbes, schémas et exercices résolus)
-    if (selectedSubject === 'Géographie' && (selectedClass === 'Première' || selectedClass === '1ère')) {
-      return COURSES_GEOGRAPHIE_1ERE;
-    }
-
-    // Matière Géographie pour la classe de Terminale (Séries L & S - Programme officiel national complet sans résumé - 17 leçons intégrales pour le Baccalauréat)
-    if (selectedSubject === 'Géographie' && (selectedClass === 'Terminale' || selectedClass === 'Tle')) {
-      return COURSES_GEOGRAPHIE_TLE;
-    }
-
-    // Matière Géographie (autres classes)
-    if (selectedSubject === 'Géographie') {
-      return [
-        {
-          id: 'geo-senegal-interactive-map',
-          title: 'CARTE INTERACTIVE : LE SÉNÉGAL PHYSIQUE, ADMINISTRATIF & CLIMATIQUE',
-          type: 'cours',
-          badge: 'Outil interactif officiel',
-          description: 'Module cartographique complet : 14 régions administratives et leurs chefs-lieux, relief (Mamelles, Ferlo, Fouta-Djalon), hydrographie (fleuves Sénégal, Gambie, Casamance) et zones climatiques (Sahélien, Soudanien, Subguinéen).',
-          content: 'Module interactif officiel du Sénégal pour les cours de géographie et d\'éveil civique.'
-        },
-        {
-          id: 'geo-lecon-1',
-          title: 'LEÇON 1 : LA TERRE DANS L\'UNIVERS : REPÈRES ET COORDONNÉES',
-          type: 'cours',
-          badge: 'Programme officiel sénégalais',
-          description: 'Forme et dimensions de la Terre, mouvements de rotation et révolution, méridiens, parallèles, latitude et longitude.',
-          content: 'La Terre, planète du système solaire, possède des caractéristiques uniques. Cette leçon permet d\'apprendre à se situer sur le globe et sur les cartes grâce aux coordonnées géographiques.'
-        },
-        {
-          id: 'geo-lecon-2',
-          title: 'LEÇON 2 : LES GRANDS ENSEMBLES CLIMATIQUES ET LA BIOGÉOGRAPHIE',
-          type: 'cours',
-          badge: 'Programme officiel sénégalais',
-          description: 'Les zones climatiques mondiales (chaudes, tempérées, froides), le climat sahélien et soudanien au Sénégal, et les grands biomes végétaux.',
-          content: 'Étude des facteurs du climat (température, précipitations, vents) et de leur influence directe sur les paysages, les cours d\'eau et la vie des populations.'
-        },
-        {
-          id: 'pdf-geo-1',
-          title: `Fiche de cartographie PDF - Classe de ${selectedClass}`,
-          type: 'ressource',
-          badge: 'Format PDF imprimable',
-          description: 'Fonds de cartes à compléter, légendes normalisées et lecture d\'échelles cartographiques.',
-          link: '#'
-        },
-        {
-          id: 'pdf-geo-2',
-          title: `Exercices pratiques de Géographie - ${selectedClass}`,
-          type: 'ressource',
-          badge: 'Évaluation & corrigé',
-          description: 'Construction de graphiques ombrothermiques, calculs d\'échelles et localisation spatiale.',
-          link: '#'
-        }
-      ];
-    }
-
-    // Matière Mathématiques pour la classe de 6ème uniquement (Programme officiel complet - Activités Numériques : 13 leçons intégrales avec introduction & conclusion)
-    if (selectedSubject === 'Mathématiques' && selectedClass === '6ème') {
-      return COURSES_MATH_6EME;
-    }
-
-    // Matière Mathématiques pour la classe de 5ème (Programme officiel complet : Activités Géométriques avec Figures 1 à 5 et Activités Numériques avec 4 exercices corrigés par leçon)
-    if (selectedSubject === 'Mathématiques' && selectedClass === '5ème') {
-      return COURSES_MATH_5EME;
-    }
-
-    // Matière Mathématiques pour la classe de 4ème (Programme officiel complet - Activités Numériques : 12 leçons intégrales avec 2 exercices complets et corrigés par leçon)
-    if (selectedSubject === 'Mathématiques' && selectedClass === '4ème') {
-      return COURSES_MATH_4EME;
-    }
-
-    // Matière Mathématiques pour la classe de 3ème (Programme officiel complet BFEM - 12 leçons intégrales avec figures géométriques et exercices résolus sans résumé)
-    if (selectedSubject === 'Mathématiques' && selectedClass === '3ème') {
-      return COURSES_MATH_3EME;
-    }
-
-    // Matière Mathématiques pour la classe de Seconde (Série L - Référentiel officiel national APAMS - 8 chapitres intégraux ultra-détaillés sans résumé avec démonstrations et exercices d'application corrigés)
-    if (selectedSubject === 'Mathématiques' && (selectedClass === 'Seconde' || selectedClass === '2nde')) {
-      return COURSES_MATH_2NDE_L;
-    }
-
-    // Matière Mathématiques pour la classe de Première (Séries L & S - Référentiel national APAMS 1ère L & 1ère S1-S2 complet sans résumé avec figures obligatoires)
-    if (selectedSubject === 'Mathématiques' && (selectedClass === 'Première' || selectedClass === '1ère')) {
-      if (selectedMath1ereTab === 'L') {
-        return COURSES_MATH_1ERE_L_LIST;
-      }
-      return COURSES_MATH_1ERE_S_LIST;
-    }
-
-    // Matière Mathématiques pour la classe de Terminale (Séries L & S - Programme officiel national complet sans résumé avec démonstrations intégrales)
-    if (selectedSubject === 'Mathématiques' && (selectedClass === 'Terminale' || selectedClass === 'Tle')) {
-      if (selectedMathTleTab === 'L') {
-        return COURSES_MATH_TLE_L;
-      }
-      return COURSES_MATH_TLE_S;
-    }
-
-    // Matière Physique-Chimie pour la classe de 4ème (Programme officiel complet : Physique/Électricité et Chimie/Matière avec figures et schémas vectoriels obligatoires)
-    if (selectedSubject === 'Physique-Chimie' && selectedClass === '4ème') {
-      return COURSES_PC_4EME;
-    }
-
-    // Matière Physique-Chimie pour la classe de 3ème (Programme officiel BFEM complet : Chimie 1-6 et Physique 7-15 avec figures et protocoles expérimentaux obligatoires)
-    if (selectedSubject === 'Physique-Chimie' && selectedClass === '3ème') {
-      return COURSES_PC_3EME;
-    }
-
-    // Matière Physique-Chimie pour la classe de Seconde (Série S et Série L)
-    if (selectedSubject === 'Physique-Chimie' && (selectedClass === 'Seconde' || selectedClass === '2nde')) {
-      if (selectedSeries === 'L') {
-        return COURSES_PC_2NDE_L;
-      }
-      // Seconde S uniquement (par défaut et pour série S) : 26 chapitres complets sans résumé avec figures obligatoires
-      return COURSES_PC_2NDE_S;
-    }
-
-    // Matière Physique-Chimie pour la classe de Première (Séries L et S - Programmes complets avec formules et schémas)
-    if (selectedSubject === 'Physique-Chimie' && (selectedClass === 'Première' || selectedClass === '1ère')) {
-      if (selectedSeries === 'L' || selectedSeries === 'L1' || selectedSeries === 'L2') {
-        return COURSES_PC_1ERE_L;
-      }
-      return COURSES_PC_1ERE_S;
-    }
-
-    // Matière Physique-Chimie pour la classe de Terminale (Séries L & S - Programme officiel complet du Baccalauréat avec schémas expérimentaux et démonstrations)
-    if (selectedSubject === 'Physique-Chimie' && (selectedClass === 'Terminale' || selectedClass === 'Tle')) {
-      if (selectedPcTleTab === 'L') {
-        return COURSES_PC_TLE_L;
-      }
-      return COURSES_PC_TLE_S;
-    }
-
-    // Matière Philosophie pour le second cycle (Programme officiel national complet de l'Office du Baccalauréat - 8 chapitres et modules exhaustifs sans résumé)
-    if (selectedSubject === 'Philosophie') {
-      return COURSES_PHILOSOPHIE_1ERE;
-    }
-
-    // Matière Économie pour la classe de Première L et Terminale L (Série L1, L2, L' - Programme officiel complet sans résumé)
-    if (selectedSubject === 'Économie') {
-      if (selectedClass === 'Première' || selectedClass === '1ère') {
-        return COURSES_ECONOMIE_1ERE;
-      }
-      if (selectedClass === 'Terminale' || selectedClass === 'Tle') {
-        return COURSES_ECONOMIE_TLE;
-      }
-      return COURSES_ECONOMIE_1ERE;
-    }
-
-    // Matière Espagnol (LV2 : de la 4ème à la Terminale selon le niveau officiel de chaque classe)
-    if (selectedSubject === 'Espagnol') {
-      if (selectedClass === '4ème') {
-        return COURSES_ESPAGNOL_4EME;
-      }
-      if (selectedClass === '3ème') {
-        return COURSES_ESPAGNOL_3EME;
-      }
-      if (selectedClass === 'Seconde' || selectedClass === '2nde') {
-        return COURSES_ESPAGNOL_2NDE;
-      }
-      if (selectedClass === 'Première' || selectedClass === '1ère') {
-        return COURSES_ESPAGNOL_1ERE;
-      }
-      if (selectedClass === 'Terminale' || selectedClass === 'Tle') {
-        return COURSES_ESPAGNOL_TLE;
-      }
-      return COURSES_ESPAGNOL_4EME;
-    }
-
-    // Autres matières
-    return [
-      {
-        id: 'cours-gen-1',
-        title: `LEÇON 1 : FONDEMENTS EN ${selectedSubject.toUpperCase()}`,
-        type: 'cours',
-        badge: 'Programme sénégalais',
-        description: `Cours fondamental pour la classe de ${selectedClass} ${selectedSeries ? `(Série ${selectedSeries})` : ''}.`,
-        content: `Bienvenue dans le programme officiel de ${selectedSubject}. Les chapitres et les fichiers PDF sont préparés selon le cursus sénégalais. Vous pouvez dès à présent consulter les Leçons 1 et 2 en SVT pour découvrir l'expérience de lecture pleine largeur.`
-      },
-      {
-        id: 'res-gen-1',
-        title: `Recueil d'exercices & Annales PDF - ${selectedSubject}`,
-        type: 'ressource',
-        badge: 'Fichier PDF',
-        description: 'Fiche d\'entraînement et synthèse pour préparer les devoirs et examens.',
-        link: '#'
-      }
-    ];
-  };
-
-  const allContentItems = getContentList();
+  const allContentItems = loadedCourses;
   const coursCount = allContentItems.filter(i => i.type === 'cours').length;
   const resCount = allContentItems.filter(i => i.type === 'ressource').length;
   const favCount = allContentItems.filter(i => favoriteLessonIds.includes(i.id)).length;
@@ -1507,7 +623,7 @@ export default function App() {
         : item.type === (activeTab === 'cours' ? 'cours' : 'ressource');
     const matchesSearch =
       item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.description.toLowerCase().includes(searchQuery.toLowerCase());
+      (item.description || '').toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCiviqueChapter =
       selectedSubject !== 'Éducation civique' ||
       activeTab !== 'cours' ||
@@ -2073,15 +1189,12 @@ export default function App() {
     return (
       <div
         onClick={handleEnterApp}
-        onTouchEnd={handleEnterApp}
-        onTouchMove={handleEnterApp}
-        onWheel={handleEnterApp}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') handleEnterApp();
         }}
-        className="fixed inset-0 z-50 w-screen h-screen flex flex-col items-center justify-between bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white select-none overflow-y-auto cursor-pointer p-4 sm:p-6 outline-none touch-pan-y"
+        className="fixed inset-0 z-50 w-full min-h-dvh flex flex-col items-center justify-between bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white select-none overflow-y-auto cursor-pointer p-3 sm:p-6 outline-none"
       >
         {/* Ruban tricolore discret au sommet de l'écran d'accueil */}
         <div className="absolute top-0 left-0 right-0 h-1 flex pointer-events-none">
@@ -2091,29 +1204,31 @@ export default function App() {
         </div>
 
         {/* Barre du haut discrète sur l'accueil : Télécharger l'App, WhatsApp Assistance & Partage */}
-        <div className="relative z-20 w-full max-w-5xl flex items-center justify-between pt-2">
-          <div className="flex items-center gap-2">
+        <div className="relative z-20 w-full max-w-5xl flex items-center justify-between gap-2 pt-2">
+          <div className="flex items-center gap-2 shrink-0">
             <div className="w-8 h-8 rounded-xl overflow-hidden shadow-md shrink-0 border border-white/20">
               <AppIcon className="w-full h-full" />
             </div>
             <span className="font-black text-sm tracking-tight text-white/95">Kaay Jang</span>
           </div>
 
-          <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()} onTouchEnd={(e) => e.stopPropagation()}>
+          <div className="flex items-center gap-1.5 sm:gap-2" onClick={(e) => e.stopPropagation()}>
             <button
+              type="button"
               onClick={() => setIsInstallModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/12 hover:bg-white/22 active:bg-white/30 text-white font-bold text-xs transition border border-white/20 shadow-xs cursor-pointer active:scale-95"
+              className="min-h-[40px] flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/12 hover:bg-white/22 active:bg-white/30 text-white font-bold text-xs transition border border-white/20 shadow-xs cursor-pointer active:scale-95"
               title="Télécharger l'application native Kaay Jang"
             >
               <AppIcon className="w-4 h-4 rounded-xs shrink-0" />
-              <span>Télécharger l'App</span>
+              <span>Télécharger</span>
+              <span className="hidden sm:inline">l'App</span>
             </button>
 
             <a
               href="https://wa.me/221707753776?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20l%27application%20Kaay%20Jang"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-xs transition shadow-xs cursor-pointer active:scale-95"
+              className="min-h-[40px] flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-xs transition shadow-xs cursor-pointer active:scale-95"
               title="Assistance directe sur WhatsApp (70 775 37 76)"
             >
               <MessageCircle className="w-3.5 h-3.5 fill-white shrink-0" />
@@ -2122,9 +1237,11 @@ export default function App() {
             </a>
 
             <button
+              type="button"
               onClick={() => setIsShareModalOpen(true)}
-              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl bg-white/10 hover:bg-white/20 active:bg-white/30 text-white font-bold text-xs transition border border-white/10 cursor-pointer active:scale-95"
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center p-2 sm:px-2.5 sm:py-1.5 rounded-xl bg-white/10 hover:bg-white/20 active:bg-white/30 text-white font-bold text-xs transition border border-white/10 cursor-pointer active:scale-95"
               title="Lien de partage"
+              aria-label="Partager l'application"
             >
               <Share2 className="w-4 h-4" />
             </button>
@@ -2132,30 +1249,33 @@ export default function App() {
         </div>
 
         {/* CONTENU CENTRAL ÉPURÉ : "Bienvenue dans Kaay jang" + BOUTON D'ACCÈS */}
-        <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 max-w-4xl mx-auto my-auto py-8">
-          <div className="mb-5 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shadow-xl border border-white/20">
+        <div className="relative z-10 flex flex-col items-center justify-center text-center px-3 sm:px-4 max-w-4xl mx-auto my-auto py-6 sm:py-8">
+          <div className="mb-4 sm:mb-5 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shadow-xl border border-white/20">
             <AppIcon className="w-full h-full" />
           </div>
 
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-tight text-white">
+          <h1 className="text-3xl sm:text-6xl md:text-7xl font-black tracking-tight leading-tight text-white">
             Bienvenue dans Kaay jang
           </h1>
 
-          <p className="mt-4 text-sm sm:text-base text-slate-300 font-medium max-w-xl">
+          <p className="mt-3 sm:mt-4 text-xs sm:text-base text-slate-300 font-medium max-w-xl">
             Programme scolaire officiel du Sénégal de la 6ème à la Terminale : cours intégraux, exercices corrigés et ressources d'examen.
           </p>
 
-          <div className="mt-8 flex flex-col items-center gap-3">
+          <div className="mt-7 sm:mt-8 flex flex-col items-center gap-3">
             <button
-              onClick={handleEnterApp}
-              onTouchEnd={handleEnterApp}
-              className="px-7 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-black text-sm sm:text-base shadow-xl border border-white/20 flex items-center gap-2 cursor-pointer transition"
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleEnterApp();
+              }}
+              className="min-h-[48px] px-6 sm:px-7 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-black text-sm sm:text-base shadow-xl border border-white/20 flex items-center gap-2 cursor-pointer transition"
             >
               <span>Accéder aux cours et classes</span>
               <ChevronRight className="w-5 h-5 stroke-[3]" />
             </button>
             <span className="text-slate-300/80 text-xs sm:text-sm font-medium">
-              Touchez avec un doigt ou faites défiler pour continuer →
+              Touchez l'écran avec un doigt pour continuer →
             </span>
           </div>
         </div>
@@ -2354,7 +1474,7 @@ export default function App() {
                     <button
                       key={`${item.category}-${item.name}-${item.series || 'none'}`}
                       onClick={() => handleSaveAndSelectClass(item.category, item.name, item.series)}
-                      className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
+                      className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-[0.98] ${
                         isSaved
                           ? 'bg-blue-50/90 dark:bg-blue-950/50 border-blue-600 dark:border-blue-500 shadow-md ring-4 ring-blue-500/15'
                           : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md'
@@ -2438,7 +1558,8 @@ export default function App() {
                   }`}
                 >
                   <School className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-                  <span>Cycle Moyen (Collège)</span>
+                  <span className="sm:hidden">Collège (6e–3e)</span>
+                  <span className="hidden sm:inline">Cycle Moyen (Collège)</span>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold hidden md:inline ${
                     selectedCategory === 'Collège' ? 'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300' : 'bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                   }`}>
@@ -2460,7 +1581,8 @@ export default function App() {
                   }`}
                 >
                   <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-                  <span>Cycle Secondaire (Lycée)</span>
+                  <span className="sm:hidden">Lycée (2nde–Tle)</span>
+                  <span className="hidden sm:inline">Cycle Secondaire (Lycée)</span>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold hidden md:inline ${
                     selectedCategory === 'Lycée' ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300' : 'bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                   }`}>
@@ -2708,7 +1830,7 @@ export default function App() {
                       <button
                         key={colClass.name}
                         onClick={() => handleSaveAndSelectClass('Collège', colClass.name, null)}
-                        className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
+                        className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-[0.98] ${
                           isSaved
                             ? 'bg-blue-50/90 dark:bg-blue-950/50 border-blue-600 dark:border-blue-500 shadow-md ring-4 ring-blue-500/15'
                             : colClass.isExam
@@ -2784,7 +1906,7 @@ export default function App() {
                         {(lyceeSeriesFilter === 'all' || lyceeSeriesFilter === 'sciences') && (
                           <button
                             onClick={() => handleSaveAndSelectClass('Lycée', 'Seconde', 'S')}
-                            className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
+                            className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-[0.98] ${
                               savedClass?.className === 'Seconde' && savedClass?.series === 'S' && savedClass?.category === 'Lycée'
                                 ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-600 dark:border-emerald-500 shadow-md ring-4 ring-emerald-500/15'
                                 : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500 hover:shadow-md'
@@ -2821,7 +1943,7 @@ export default function App() {
                         {(lyceeSeriesFilter === 'all' || lyceeSeriesFilter === 'lettres') && (
                           <button
                             onClick={() => handleSaveAndSelectClass('Lycée', 'Seconde', 'L')}
-                            className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
+                            className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-[0.98] ${
                               savedClass?.className === 'Seconde' && savedClass?.series === 'L' && savedClass?.category === 'Lycée'
                                 ? 'bg-purple-50/90 dark:bg-purple-950/40 border-purple-600 dark:border-purple-500 shadow-md ring-4 ring-purple-500/15'
                                 : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-500 hover:shadow-md'
@@ -2873,7 +1995,7 @@ export default function App() {
                           <>
                             <button
                               onClick={() => handleSaveAndSelectClass('Lycée', 'Première', 'S2')}
-                              className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
+                              className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-[0.98] ${
                                 savedClass?.className === 'Première' && (savedClass?.series === 'S2' || savedClass?.series === 'S') && savedClass?.category === 'Lycée'
                                   ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-600 dark:border-emerald-500 shadow-md ring-4 ring-emerald-500/15'
                                   : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500 hover:shadow-md'
@@ -2903,7 +2025,7 @@ export default function App() {
 
                             <button
                               onClick={() => handleSaveAndSelectClass('Lycée', 'Première', 'S1')}
-                              className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
+                              className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-[0.98] ${
                                 savedClass?.className === 'Première' && savedClass?.series === 'S1' && savedClass?.category === 'Lycée'
                                   ? 'bg-blue-50/90 dark:bg-blue-950/40 border-blue-600 dark:border-blue-500 shadow-md ring-4 ring-blue-500/15'
                                   : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md'
@@ -2937,7 +2059,7 @@ export default function App() {
                           <>
                             <button
                               onClick={() => handleSaveAndSelectClass('Lycée', 'Première', 'L1')}
-                              className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
+                              className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-[0.98] ${
                                 savedClass?.className === 'Première' && (savedClass?.series === 'L1' || savedClass?.series === 'L') && savedClass?.category === 'Lycée'
                                   ? 'bg-amber-50/90 dark:bg-amber-950/40 border-amber-600 dark:border-amber-500 shadow-md ring-4 ring-amber-500/15'
                                   : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500 hover:shadow-md'
@@ -2967,7 +2089,7 @@ export default function App() {
 
                             <button
                               onClick={() => handleSaveAndSelectClass('Lycée', 'Première', 'L2')}
-                              className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
+                              className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-[0.98] ${
                                 savedClass?.className === 'Première' && savedClass?.series === 'L2' && savedClass?.category === 'Lycée'
                                   ? 'bg-purple-50/90 dark:bg-purple-950/40 border-purple-600 dark:border-purple-500 shadow-md ring-4 ring-purple-500/15'
                                   : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-500 hover:shadow-md'
@@ -3014,7 +2136,7 @@ export default function App() {
                         {(lyceeSeriesFilter === 'all' || lyceeSeriesFilter === 'sciences') && (
                           <button
                             onClick={() => handleSaveAndSelectClass('Lycée', 'Terminale', 'S')}
-                            className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
+                            className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-[0.98] ${
                               savedClass?.className === 'Terminale' && savedClass?.series === 'S' && savedClass?.category === 'Lycée'
                                 ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-600 dark:border-emerald-500 shadow-md ring-4 ring-emerald-500/15'
                                 : 'bg-gradient-to-b from-emerald-50/40 to-white dark:from-emerald-950/20 dark:to-slate-900 border-emerald-300 dark:border-emerald-800 hover:border-emerald-500 hover:shadow-md'
@@ -3054,7 +2176,7 @@ export default function App() {
                         {(lyceeSeriesFilter === 'all' || lyceeSeriesFilter === 'lettres') && (
                           <button
                             onClick={() => handleSaveAndSelectClass('Lycée', 'Terminale', 'L')}
-                            className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
+                            className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-[0.98] ${
                               savedClass?.className === 'Terminale' && savedClass?.series === 'L' && savedClass?.category === 'Lycée'
                                 ? 'bg-purple-50/90 dark:bg-purple-950/40 border-purple-600 dark:border-purple-500 shadow-md ring-4 ring-purple-500/15'
                                 : 'bg-gradient-to-b from-purple-50/40 to-white dark:from-purple-950/20 dark:to-slate-900 border-purple-300 dark:border-purple-800 hover:border-purple-500 hover:shadow-md'
@@ -3221,20 +2343,8 @@ export default function App() {
   // ÉCRAN 5 : LISTE DES COURS & RESSOURCES
   const renderContent = () => (
     <div className="w-full max-w-4xl mx-auto px-2 sm:px-4 py-2 sm:py-4">
-      {/* Bouton de retour en haut */}
-      <div className="mb-3 flex items-center justify-between gap-2 flex-wrap">
-        <button
-          onClick={() => setScreen('subject')}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-slate-800 text-gray-700 dark:text-slate-200 hover:text-blue-800 dark:hover:text-blue-400 font-bold text-xs sm:text-sm border border-gray-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-slate-700 transition shadow-2xs cursor-pointer group"
-          title="Retour au choix des matières"
-        >
-          <ArrowLeft className="w-4 h-4 text-blue-600 dark:text-blue-400 stroke-[2.5] group-hover:-translate-x-0.5 transition-transform" />
-          <span>← Retour aux matières ({selectedSubject})</span>
-        </button>
-      </div>
-
-      <div className="mb-4 sm:mb-6">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500 dark:text-slate-400 mb-1">
+      <div className="mb-4 sm:mb-5">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-semibold text-gray-500 dark:text-slate-400 mb-1.5">
           <button onClick={() => setScreen('choose-class')} className="hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer">
             {selectedCategory}
           </button>
@@ -3244,15 +2354,27 @@ export default function App() {
             className="text-gray-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium underline-offset-2 hover:underline transition flex items-center gap-1 cursor-pointer"
             title="Changer de classe"
           >
-            <span>Classe de {selectedClass} {selectedSeries ? `(Série ${selectedSeries})` : ''}</span>
+            <span>{selectedClass}{selectedSeries ? ` (${selectedSeries})` : ''}</span>
             <span className="text-[10px] text-blue-600 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded-sm border border-blue-200 dark:border-blue-800">Changer</span>
+          </button>
+          <span>›</span>
+          <button onClick={() => setScreen('subject')} className="hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer">
+            Matières
           </button>
           <span>›</span>
           <span className="text-blue-600 dark:text-blue-400 font-bold">{selectedSubject}</span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-          Cours &amp; Leçons en {selectedSubject}
-        </h2>
+
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h2 className="text-xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
+            {activeTab === 'cours' ? 'Leçons' : activeTab === 'ressources' ? 'Ressources PDF' : 'Mes Favoris'} — {selectedSubject}
+          </h2>
+          {!isLoadingCourses && (
+            <span className="self-start sm:self-auto text-xs font-bold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1 rounded-lg tabular-nums">
+              {activeTab === 'cours' ? `${coursCount} leçons` : activeTab === 'ressources' ? `${resCount} fiches` : `${favCount} favoris`}
+            </span>
+          )}
+        </div>
       </div>
 
       {/* Barre de Recherche */}
@@ -3263,81 +2385,18 @@ export default function App() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Rechercher une leçon, un chapitre..."
-          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 text-sm text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400 shadow-xs transition-colors"
+          className="w-full pl-10 pr-10 py-2.5 min-h-[44px] rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 text-sm text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400 shadow-xs transition-colors"
         />
-      </div>
-
-      {/* Onglets principaux : Navigation segmentée tactile */}
-      <div
-        role="tablist"
-        aria-label="Sections du programme"
-        className="grid grid-cols-3 gap-1.5 p-1.5 mb-5 rounded-2xl bg-slate-100/95 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 shadow-2xs"
-      >
-        <button
-          role="tab"
-          aria-selected={activeTab === 'cours'}
-          onClick={() => setActiveTab('cours')}
-          className={`min-h-[44px] px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer ${
-            activeTab === 'cours'
-              ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-900/40'
-          }`}
-        >
-          <BookOpen className="w-4 h-4 shrink-0" />
-          <span className="truncate">Leçons</span>
-          <span className="hidden md:inline">intégrales</span>
-          <span className={`text-[11px] px-2 py-0.5 rounded-lg font-extrabold tabular-nums shrink-0 ${
-            activeTab === 'cours'
-              ? 'bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/70'
-              : 'bg-slate-200/75 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
-          }`}>
-            {coursCount}
-          </span>
-        </button>
-
-        <button
-          role="tab"
-          aria-selected={activeTab === 'ressources'}
-          onClick={() => setActiveTab('ressources')}
-          className={`min-h-[44px] px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer ${
-            activeTab === 'ressources'
-              ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-900/40'
-          }`}
-        >
-          <Download className="w-4 h-4 shrink-0" />
-          <span className="truncate">Ressources</span>
-          <span className="hidden md:inline">(PDF)</span>
-          <span className={`text-[11px] px-2 py-0.5 rounded-lg font-extrabold tabular-nums shrink-0 ${
-            activeTab === 'ressources'
-              ? 'bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70'
-              : 'bg-slate-200/75 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
-          }`}>
-            {resCount}
-          </span>
-        </button>
-
-        <button
-          role="tab"
-          aria-selected={activeTab === 'favoris'}
-          onClick={() => setActiveTab('favoris')}
-          className={`min-h-[44px] px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer ${
-            activeTab === 'favoris'
-              ? 'bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-900/40'
-          }`}
-          title="Consulter vos leçons favorites sauvegardées"
-        >
-          <Bookmark className={`w-4 h-4 shrink-0 ${activeTab === 'favoris' ? 'fill-amber-500 text-amber-500' : ''}`} />
-          <span className="truncate">Favoris</span>
-          <span className={`text-[11px] px-2 py-0.5 rounded-lg font-extrabold tabular-nums shrink-0 ${
-            activeTab === 'favoris'
-              ? 'bg-amber-50 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70'
-              : 'bg-slate-200/75 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
-          }`}>
-            {favCount}
-          </span>
-        </button>
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => setSearchQuery('')}
+            aria-label="Effacer la recherche"
+            className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-slate-200 cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
       </div>
 
       {/* Organisation officielle par thèmes pour SVT 5ème */}
@@ -3359,7 +2418,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {SVT_5EME_FILTER_THEMES.map(theme => {
+            {(loadedMeta.parts || []).map(theme => {
               const isSelected = selectedSvt5emeTheme === theme.id;
               return (
                 <button
@@ -3405,7 +2464,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {SVT_4EME_FILTER_THEMES.map(theme => {
+            {(loadedMeta.parts || []).map(theme => {
               const isSelected = selectedSvt4emeTheme === theme.id;
               return (
                 <button
@@ -3451,7 +2510,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {SVT_3EME_FILTER_THEMES.map(theme => {
+            {(loadedMeta.parts || []).map(theme => {
               const isSelected = selectedSvt3emeTheme === theme.id;
               return (
                 <button
@@ -3497,7 +2556,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {SVT_2NDE_FILTER_THEMES.map(theme => {
+            {(loadedMeta.parts || []).map(theme => {
               const isSelected = selectedSvt2ndeTheme === theme.id;
               return (
                 <button
@@ -3553,7 +2612,7 @@ export default function App() {
               <span>Onglets leçons par série :</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {SVT_1ERE_TABS.map(tab => {
+              {(loadedMeta.tabs || []).map(tab => {
                 const isActive = selectedSvt1ereTab === tab.id;
                 return (
                   <button
@@ -3597,7 +2656,7 @@ export default function App() {
                 <span className="text-[10px] font-normal text-emerald-700">Filtrage thématique</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {SVT_1ERE_S2_PARTS.map(part => {
+                {(loadedMeta.parts || []).map(part => {
                   const isPartSelected = selectedSvt1ereS2Part === part.id;
                   return (
                     <button
@@ -3691,7 +2750,7 @@ export default function App() {
               <span>Sélection de la série pour Terminale :</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {SVT_TLE_TABS.map(tab => {
+              {(loadedMeta.tabs || []).map(tab => {
                 const isActive = selectedSvtTleTab === tab.id;
                 return (
                   <button
@@ -3736,7 +2795,7 @@ export default function App() {
                 <span className="text-[10px] font-normal text-emerald-700">13 leçons au Baccalauréat S</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {SVT_TLE_S_PARTS.map(part => {
+                {(loadedMeta.parts || []).map(part => {
                   const isPartSelected = selectedSvtTleSPart === part.id;
                   return (
                     <button
@@ -3771,7 +2830,7 @@ export default function App() {
                 <span className="text-[10px] font-normal text-amber-700">8 leçons au Baccalauréat L</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {SVT_TLE_L_PARTS.map(part => {
+                {(loadedMeta.partsAlt || []).map(part => {
                   const isPartSelected = selectedSvtTleLPart === part.id;
                   return (
                     <button
@@ -3829,7 +2888,7 @@ export default function App() {
               <span>Sélection de la série pour Terminale Mathématiques :</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {MATH_TLE_TABS.map(tab => {
+              {(loadedMeta.tabs || []).map(tab => {
                 const isActive = selectedMathTleTab === tab.id;
                 return (
                   <button
@@ -3874,7 +2933,7 @@ export default function App() {
                 <span className="text-[10px] font-normal text-blue-700">13 leçons au Baccalauréat S</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {MATH_TLE_S_PARTS.map(part => {
+                {(loadedMeta.parts || []).map(part => {
                   const isPartSelected = selectedMathTleSPart === part.id;
                   return (
                     <button
@@ -3909,7 +2968,7 @@ export default function App() {
                 <span className="text-[10px] font-normal text-amber-700">8 leçons au Baccalauréat L</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {MATH_TLE_L_PARTS.map(part => {
+                {(loadedMeta.partsAlt || []).map(part => {
                   const isPartSelected = selectedMathTleLPart === part.id;
                   return (
                     <button
@@ -3967,7 +3026,7 @@ export default function App() {
               <span>Sélection de la série pour Terminale Physique-Chimie :</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {PC_TLE_TABS.map(tab => {
+              {(loadedMeta.tabs || []).map(tab => {
                 const isActive = selectedPcTleTab === tab.id;
                 return (
                   <button
@@ -4012,7 +3071,7 @@ export default function App() {
                 <span className="text-[10px] font-normal text-purple-700">13 leçons au Baccalauréat S</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {PC_TLE_S_PARTS.map(part => {
+                {(loadedMeta.parts || []).map(part => {
                   const isPartSelected = selectedPcTleSPart === part.id;
                   return (
                     <button
@@ -4047,7 +3106,7 @@ export default function App() {
                 <span className="text-[10px] font-normal text-indigo-700">6 leçons au Baccalauréat L</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {PC_TLE_L_PARTS.map(part => {
+                {(loadedMeta.partsAlt || []).map(part => {
                   const isPartSelected = selectedPcTleLPart === part.id;
                   return (
                     <button
@@ -4105,7 +3164,7 @@ export default function App() {
               <span>Série d'enseignement :</span>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:gap-3">
-              {MATH_1ERE_TABS.map(tab => {
+              {(loadedMeta.tabs || []).map(tab => {
                 const isActive = selectedMath1ereTab === tab.id;
                 return (
                   <button
@@ -4150,7 +3209,7 @@ export default function App() {
                 <span className="text-[10px] font-normal text-amber-700">Filtrage thématique</span>
               </div>
               <div className="flex flex-wrap gap-2 mb-2">
-                {MATH_1ERE_L_PARTS.map(part => {
+                {(loadedMeta.parts || []).map(part => {
                   const isPartSelected = selectedMath1ereLPart === part.id;
                   return (
                     <button
@@ -4188,7 +3247,7 @@ export default function App() {
                 <span className="text-[10px] font-normal text-blue-700">Filtrage thématique</span>
               </div>
               <div className="flex flex-wrap gap-2 mb-2">
-                {MATH_1ERE_S_PARTS.map(part => {
+                {(loadedMeta.partsAlt || []).map(part => {
                   const isPartSelected = selectedMath1ereSPart === part.id;
                   return (
                     <button
@@ -4239,7 +3298,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {MATH_5EME_FILTER_THEMES.map(theme => {
+            {(loadedMeta.parts || []).map(theme => {
               const isSelected = selectedMath5emePart === theme.id;
               return (
                 <button
@@ -4285,7 +3344,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {MATH_4EME_FILTER_THEMES.map(theme => {
+            {(loadedMeta.parts || []).map(theme => {
               const isSelected = selectedMath4emePart === theme.id;
               return (
                 <button
@@ -4331,7 +3390,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {MATH_3EME_FILTER_THEMES.map(theme => {
+            {(loadedMeta.parts || []).map(theme => {
               const isSelected = selectedMath3emeTheme === theme.id;
               return (
                 <button
@@ -4377,7 +3436,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {PC_4EME_FILTER_THEMES.map(theme => {
+            {(loadedMeta.parts || []).map(theme => {
               const isSelected = selectedPc4emeTheme === theme.id;
               return (
                 <button
@@ -4423,7 +3482,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {PC_3EME_FILTER_THEMES.map(theme => {
+            {(loadedMeta.parts || []).map(theme => {
               const isSelected = selectedPc3emeTheme === theme.id;
               return (
                 <button
@@ -4469,7 +3528,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {CIVIQUE_5EME_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedCiviqueChapter === part.id;
               return (
                 <button
@@ -4515,7 +3574,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {CIVIQUE_6EME_CHAPTERS.map(chap => {
+            {(loadedMeta.parts || []).map(chap => {
               const isSelected = selectedCiviqueChapter === chap.id;
               return (
                 <button
@@ -4561,7 +3620,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {CIVIQUE_4EME_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedCivique4emePart === part.id;
               return (
                 <button
@@ -4607,7 +3666,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {CIVIQUE_3EME_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedCivique3emePart === part.id;
               return (
                 <button
@@ -4653,7 +3712,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {FRANCAIS_3EME_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedFrancais3emePart === part.id;
               return (
                 <button
@@ -4699,7 +3758,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {HISTOIRE_6EME_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedHistoirePart === part.id;
               return (
                 <button
@@ -4745,7 +3804,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {HISTOIRE_5EME_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedHistoire5emePart === part.id;
               return (
                 <button
@@ -4791,7 +3850,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {HISTOIRE_4EME_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedHistoire4emePart === part.id;
               return (
                 <button
@@ -4837,7 +3896,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {HISTOIRE_3EME_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedHistoire3emePart === part.id;
               return (
                 <button
@@ -4883,7 +3942,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {HISTOIRE_1ERE_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedHistoire1erePart === part.id;
               return (
                 <button
@@ -4946,7 +4005,7 @@ export default function App() {
                 17
               </span>
             </button>
-            {HISTOIRE_TLE_PARTS.slice(1).map(part => {
+            {(loadedMeta.parts || []).slice(1).map(part => {
               const isSelected = selectedHistoireTlePart === part.id;
               return (
                 <button
@@ -5009,7 +4068,7 @@ export default function App() {
                 17
               </span>
             </button>
-            {GEOGRAPHIE_TLE_PARTS.slice(1).map(part => {
+            {(loadedMeta.parts || []).slice(1).map(part => {
               const isSelected = selectedGeographieTlePart === part.id;
               return (
                 <button
@@ -5072,7 +4131,7 @@ export default function App() {
                 20
               </span>
             </button>
-            {FRANCAIS_TLE_PARTS.slice(1).map(part => {
+            {(loadedMeta.parts || []).slice(1).map(part => {
               const isSelected = selectedFrancaisTlePart === part.id;
               return (
                 <button
@@ -5118,7 +4177,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {FRANCAIS_1ERE_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedFrancais1erePart === part.id;
               return (
                 <button
@@ -5164,7 +4223,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {PHILOSOPHIE_1ERE_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedPhilo1erePart === part.id;
               return (
                 <button
@@ -5210,7 +4269,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {ECONOMIE_1ERE_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedEconomie1erePart === part.id;
               return (
                 <button
@@ -5256,7 +4315,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {ECONOMIE_TLE_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedEconomieTlePart === part.id;
               return (
                 <button
@@ -5301,7 +4360,7 @@ export default function App() {
             </span>
           </div>
           <div className="flex flex-wrap gap-2">
-            {ESPAGNOL_4EME_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedEspagnol4emePart === part.id;
               return (
                 <button
@@ -5344,7 +4403,7 @@ export default function App() {
             </span>
           </div>
           <div className="flex flex-wrap gap-2">
-            {ESPAGNOL_3EME_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedEspagnol3emePart === part.id;
               return (
                 <button
@@ -5387,7 +4446,7 @@ export default function App() {
             </span>
           </div>
           <div className="flex flex-wrap gap-2">
-            {ESPAGNOL_2NDE_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedEspagnol2ndePart === part.id;
               return (
                 <button
@@ -5430,7 +4489,7 @@ export default function App() {
             </span>
           </div>
           <div className="flex flex-wrap gap-2">
-            {ESPAGNOL_1ERE_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedEspagnol1erePart === part.id;
               return (
                 <button
@@ -5473,7 +4532,7 @@ export default function App() {
             </span>
           </div>
           <div className="flex flex-wrap gap-2">
-            {ESPAGNOL_TLE_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedEspagnolTlePart === part.id;
               return (
                 <button
@@ -5517,7 +4576,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {HISTOIRE_2NDE_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedHistoire2ndePart === part.id;
               return (
                 <button
@@ -5563,7 +4622,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {FRANCAIS_2NDE_MODULES.map(mod => {
+            {(loadedMeta.parts || []).map(mod => {
               const isSelected = selectedFrancais2ndeModule === mod.id;
               return (
                 <button
@@ -5609,7 +4668,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {GEOGRAPHIE_6EME_FILTER_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedGeographiePart === part.id;
               return (
                 <button
@@ -5655,7 +4714,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {GEOGRAPHIE_5EME_FILTER_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedGeographie5emePart === part.id;
               return (
                 <button
@@ -5701,7 +4760,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {GEOGRAPHIE_4EME_FILTER_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedGeographie4emePart === part.id;
               return (
                 <button
@@ -5747,7 +4806,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {GEOGRAPHIE_3EME_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedGeographie3emePart === part.id;
               return (
                 <button
@@ -5793,7 +4852,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {GEOGRAPHIE_2NDE_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedGeographie2ndePart === part.id;
               return (
                 <button
@@ -5839,7 +4898,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {GEOGRAPHIE_1ERE_FILTER_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedGeographie1erePart === part.id;
               return (
                 <button
@@ -5911,7 +4970,7 @@ export default function App() {
                 26
               </span>
             </button>
-            {PC_2NDE_S_PARTS.slice(1).map(part => {
+            {(loadedMeta.parts || []).slice(1).map(part => {
               const isSelected = selectedPc2ndeSPart === part.id;
               return (
                 <button
@@ -5983,7 +5042,7 @@ export default function App() {
                 12
               </span>
             </button>
-            {PC_2NDE_L_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedPc2ndeLPart === part.id;
               return (
                 <button
@@ -6038,7 +5097,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {PC_1ERE_L_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedPc1ereLPart === part.id;
               return (
                 <button
@@ -6093,7 +5152,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {PC_1ERE_S_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedPc1ereSPart === part.id;
               return (
                 <button
@@ -6156,7 +5215,7 @@ export default function App() {
                 8
               </span>
             </button>
-            {MATH_2NDE_L_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedMath2ndeLPart === part.id;
               return (
                 <button
@@ -6219,7 +5278,7 @@ export default function App() {
                 16
               </span>
             </button>
-            {ANGLAIS_2NDE_PARTS.slice(1).map(part => {
+            {(loadedMeta.parts || []).slice(1).map(part => {
               const isSelected = selectedAnglais2ndePart === part.id;
               return (
                 <button
@@ -6282,7 +5341,7 @@ export default function App() {
                 28
               </span>
             </button>
-            {ANGLAIS_1ERE_PARTS.slice(1).map(part => {
+            {(loadedMeta.parts || []).slice(1).map(part => {
               const isSelected = selectedAnglais1erePart === part.id;
               return (
                 <button
@@ -6345,7 +5404,7 @@ export default function App() {
                 20
               </span>
             </button>
-            {ANGLAIS_TLE_PARTS.slice(1).map(part => {
+            {(loadedMeta.parts || []).slice(1).map(part => {
               const isSelected = selectedAnglaisTlePart === part.id;
               return (
                 <button
@@ -6390,7 +5449,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {ANGLAIS_5EME_FILTER_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedAnglaisPart === part.id;
               return (
                 <button
@@ -6436,7 +5495,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {ANGLAIS_4EME_FILTER_PARTS.map(part => {
+            {(loadedMeta.parts || []).map(part => {
               const isSelected = selectedAnglais4emePart === part.id;
               return (
                 <button
@@ -6502,7 +5561,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {MATH_6EME_FILTER_CHAPTERS.map(chap => {
+            {(loadedMeta.parts || []).map(chap => {
               const isSelected = selectedMathChapter === chap.id;
               return (
                 <button
@@ -6531,7 +5590,21 @@ export default function App() {
 
       {/* Liste des cartes */}
       <div className="space-y-4">
-        {filteredContent.map(item => (
+        {isLoadingCourses && (
+          <div className="space-y-3" aria-label="Chargement des leçons">
+            {[1, 2, 3].map((idx) => (
+              <div
+                key={idx}
+                className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-gray-100 dark:border-slate-800 animate-pulse"
+              >
+                <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded mb-3" />
+                <div className="h-5 w-3/4 bg-slate-200 dark:bg-slate-800 rounded mb-2" />
+                <div className="h-3.5 w-full bg-slate-100 dark:bg-slate-800/70 rounded" />
+              </div>
+            ))}
+          </div>
+        )}
+        {!isLoadingCourses && filteredContent.map(item => (
           <React.Fragment key={item.id}>
             {/* Séparateurs thématiques pour SVT 5ème */}
             {selectedSubject === 'SVT' && selectedClass === '5ème' && activeTab === 'cours' && selectedSvt5emeTheme === 'all' && item.id === 'svt-5eme-lecon-1' && (
@@ -8388,14 +7461,14 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="shrink-0 pt-2 sm:pt-0 flex flex-col xs:flex-row sm:flex-col gap-2">
+                <div className="shrink-0 pt-2 sm:pt-0 grid grid-cols-2 sm:flex sm:flex-col gap-2">
                   {/* Bouton Aide pédagogique directement sur WhatsApp 707753776 */}
                   <a
                     href={getWhatsAppHelpUrl(item.title, selectedSubject, selectedClass)}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="w-full sm:w-auto px-3.5 py-2 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
+                    className="w-full sm:w-auto min-h-[42px] px-3 sm:px-3.5 py-2 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
                     title="Demander de l'aide sur cette leçon via WhatsApp : 70 775 37 76"
                   >
                     <MessageCircle className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -8408,10 +7481,10 @@ export default function App() {
                         e.stopPropagation();
                         handleOpenLesson(item.lessonData!);
                       }}
-                      className="w-full sm:w-auto px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                      className="w-full sm:w-auto min-h-[42px] px-3 sm:px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm cursor-pointer"
                     >
-                      <Maximize2 className="w-4 h-4" />
-                      <span>Lire en plein écran</span>
+                      <Maximize2 className="w-4 h-4 shrink-0" />
+                      <span>Lire le cours</span>
                     </button>
                   ) : item.id === 'geo-senegal-interactive-map' || item.id === 'geo-senegal-interactive-map-3eme' ? (
                     <button
@@ -8419,44 +7492,32 @@ export default function App() {
                         e.stopPropagation();
                         setIsMapModalOpen(true);
                       }}
-                      className="w-full sm:w-auto px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                      className="w-full sm:w-auto min-h-[42px] px-3 sm:px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm cursor-pointer"
                     >
-                      <MapPin className="w-4 h-4" />
+                      <MapPin className="w-4 h-4 shrink-0" />
                       <span>Explorer la Carte</span>
                     </button>
                   ) : item.type === 'ressource' ? (
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        if (item.id.includes('civique-6eme')) {
-                          handleOpenLesson(LESSON_1_CIVIQUE_6EME);
-                          showToast("Ouverture du cours officiel d'Éducation Civique. Impression et révision prêtes.");
-                        } else if (item.id.includes('lecon-1')) {
-                          handleOpenLesson(LESSON_1_SVT_6EME);
-                          showToast("Ouverture de la Leçon 1 pour révision ou impression PDF.");
-                        } else if (item.id.includes('lecon-2')) {
-                          handleOpenLesson(LESSON_2_SVT_6EME);
-                          showToast("Ouverture de la Leçon 2 pour révision ou impression PDF.");
-                        } else if (item.id.includes('lecon-3')) {
-                          handleOpenLesson(LESSON_3_SVT_6EME);
-                          showToast("Ouverture de la Leçon 3 pour révision ou impression PDF.");
-                        } else if (item.id.includes('lecon-4')) {
-                          handleOpenLesson(LESSON_4_SVT_6EME);
-                          showToast("Ouverture de la Leçon 4 pour révision ou impression PDF.");
-                        } else if (item.id.includes('lecon-5')) {
-                          handleOpenLesson(LESSON_5_SVT_6EME);
-                          showToast("Ouverture de la Leçon 5 pour révision ou impression PDF.");
-                        } else if (item.id.includes('lecon-6')) {
-                          handleOpenLesson(LESSON_6_SVT_6EME);
-                          showToast("Ouverture de la Leçon 6 pour révision ou impression PDF.");
+                        const targetId = item.id.includes('civique-6eme')
+                          ? 'civique-6eme-lecon-1'
+                          : ['lecon-1', 'lecon-2', 'lecon-3', 'lecon-4', 'lecon-5', 'lecon-6'].find(k => item.id.includes(k));
+                        const matchedLesson = targetId
+                          ? loadedCourses.find(c => c.id === targetId || c.lessonData?.id === targetId)?.lessonData
+                          : undefined;
+                        if (matchedLesson) {
+                          handleOpenLesson(matchedLesson);
+                          showToast('Ouverture du cours officiel pour révision ou impression PDF.');
                         } else {
                           showToast("Document prêt. Utilisez l'imprimante ou la sauvegarde locale hors-ligne.");
                         }
                       }}
-                      className="w-full sm:w-auto px-4 py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 rounded-xl font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+                      className="w-full sm:w-auto min-h-[42px] px-3 sm:px-4 py-2 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 rounded-xl font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-xs cursor-pointer"
                     >
-                      <Download className="w-4 h-4" />
-                      <span>Télécharger / Imprimer PDF</span>
+                      <Download className="w-4 h-4 shrink-0" />
+                      <span>PDF / Imprimer</span>
                     </button>
                   ) : null}
                 </div>
@@ -8499,7 +7560,7 @@ export default function App() {
           </React.Fragment>
         ))}
 
-        {activeTab === 'favoris' && filteredContent.length === 0 ? (
+        {!isLoadingCourses && activeTab === 'favoris' && filteredContent.length === 0 ? (
           <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border-2 border-dashed border-amber-200 dark:border-amber-800/60 p-6">
             <div className="w-12 h-12 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-500 flex items-center justify-center mx-auto mb-3">
               <Bookmark className="w-6 h-6" />
@@ -8509,7 +7570,7 @@ export default function App() {
               Cliquez sur le bouton <strong>⭐ Favori</strong> sur n'importe quelle leçon pour la retrouver ici en un clic !
             </p>
           </div>
-        ) : filteredContent.length === 0 && (
+        ) : !isLoadingCourses && filteredContent.length === 0 && (
           <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-gray-300 dark:border-slate-700">
             <p className="text-gray-500 dark:text-slate-400 font-medium text-sm">
               Aucun document correspondant trouvé pour cette recherche.
@@ -8553,108 +7614,83 @@ export default function App() {
         </div>
       )}
 
-      {/* Header / Barre de navigation FIXE SUR L'ÉCRAN EN HAUT */}
+      {/* Header / Barre de navigation + Onglets supérieurs FIXES EN HAUT */}
       {screen !== 'welcome' && screen !== 'lesson-reader' && (
-        <header className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-gray-200 dark:border-slate-800 sticky top-0 z-40 shadow-xs transition-colors">
-          {/* Ruban tricolore officiel du Sénégal au sommet de l'écran */}
-          <div className="h-1 w-full flex">
+        <header className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40 shadow-xs transition-colors">
+          {/* Ruban tricolore officiel du Sénégal */}
+          <div className="h-[3px] w-full flex">
             <div className="flex-1 bg-emerald-500" />
             <div className="flex-1 bg-amber-400" />
             <div className="flex-1 bg-rose-500" />
           </div>
 
-          <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 h-15 sm:h-16 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-              {/* Bouton Retour FIXE EN HAUT DE L'ÉCRAN */}
-              {screen !== 'welcome' && (
-                <button
-                  onClick={handleBack}
-                  className="flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-black text-xs sm:text-sm shadow-xs transition cursor-pointer group shrink-0 active:scale-95"
-                  aria-label={getBackBtnLabel().full}
-                  title={getBackBtnLabel().full}
-                >
-                  <ArrowLeft className="w-4 h-4 sm:w-4.5 sm:h-4.5 stroke-[3] group-hover:-translate-x-0.5 transition-transform shrink-0" />
-                  <span>Retour</span>
-                  <span className="hidden sm:inline opacity-90 font-medium text-[11px] sm:text-xs">
-                    • {getBackBtnLabel().label}
-                  </span>
-                </button>
-              )}
-
-              {/* Logo avec AppIcon officiel */}
-              <div
-                className="flex items-center gap-2 cursor-pointer select-none"
-                onClick={() => setScreen('welcome')}
-                title="Page d'accueil Kaay Jang"
-              >
-                <div className="w-8 h-8 rounded-xl shadow-xs overflow-hidden shrink-0 border border-blue-900/10 dark:border-white/10">
-                  <AppIcon className="w-full h-full" />
-                </div>
-                <div>
-                  <span className="font-black text-base sm:text-xl text-gray-900 dark:text-white tracking-tight block leading-none">
-                    Kaay Jang
-                  </span>
-                  <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-extrabold hidden xs:inline">
-                    🇸🇳 Sénégal
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Pillule Classe actuelle au centre (accessible en 1 clic pour changer de niveau) */}
-            {screen !== 'choose-class' && (
+          {/* Tier 1 : Barre utilitaire compacte adaptée aux téléphones */}
+          <div className="w-full max-w-5xl mx-auto px-2.5 sm:px-4 h-13 sm:h-14 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
               <button
-                onClick={() => setScreen('choose-class')}
-                className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50/90 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-blue-950 dark:text-blue-200 border border-blue-200/80 dark:border-slate-700 transition text-xs font-bold cursor-pointer active:scale-95 shadow-2xs"
-                title="Cliquer pour changer de classe ou de cycle"
+                onClick={handleBack}
+                className="min-h-[38px] flex items-center gap-1 px-2.5 sm:px-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs sm:text-sm transition cursor-pointer shrink-0 active:scale-95"
+                aria-label={getBackBtnLabel().full}
+                title={getBackBtnLabel().full}
               >
-                <GraduationCap className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                <span>{selectedCategory} • Classe de {selectedClass} {selectedSeries ? `(${selectedSeries})` : ''}</span>
-                <span className="text-[10px] text-blue-600 dark:text-blue-400 font-extrabold bg-white dark:bg-slate-900 px-1.5 py-0.5 rounded-md border border-blue-200 dark:border-slate-700">
-                  Changer
+                <ArrowLeft className="w-4 h-4 stroke-[2.5] shrink-0" />
+                <span>Retour</span>
+                <span className="hidden md:inline opacity-75 font-medium text-xs">
+                  • {getBackBtnLabel().label}
                 </span>
               </button>
-            )}
 
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              {/* Bouton Télécharger l'application avec son icône native */}
               <button
-                onClick={() => setIsInstallModalOpen(true)}
-                className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 active:from-blue-800 active:to-indigo-800 text-white font-extrabold text-xs sm:text-sm shadow-xs transition active:scale-95 cursor-pointer shrink-0"
-                title="Télécharger l'application native Kaay Jang sur votre téléphone"
+                onClick={() => setScreen('welcome')}
+                className="flex items-center gap-2 cursor-pointer select-none min-w-0 text-left"
+                title="Page d'accueil Kaay Jang"
               >
-                <AppIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-md shrink-0 shadow-2xs" />
-                <span className="font-extrabold">Télécharger</span>
-                <span className="hidden md:inline font-bold">l'App</span>
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg shadow-xs overflow-hidden shrink-0 border border-blue-900/10 dark:border-white/10">
+                  <AppIcon className="w-full h-full" />
+                </div>
+                <span className="font-black text-sm sm:text-lg text-gray-900 dark:text-white tracking-tight truncate">
+                  Kaay Jang
+                </span>
               </button>
 
-              {/* Discussion directe WhatsApp (70 775 37 76) */}
+              {screen !== 'choose-class' && (
+                <button
+                  onClick={() => setScreen('choose-class')}
+                  className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-blue-900 dark:text-blue-200 border border-blue-200/80 dark:border-slate-700 transition text-xs font-bold cursor-pointer shrink-0"
+                  title="Changer de classe ou de cycle"
+                >
+                  <GraduationCap className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <span>{selectedClass}{selectedSeries ? ` (${selectedSeries})` : ''}</span>
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1.5 shrink-0">
               <a
                 href="https://wa.me/221707753776?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20l%27application%20Kaay%20Jang"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-xs transition cursor-pointer shrink-0 active:scale-95"
+                className="min-h-[38px] flex items-center gap-1.5 px-2.5 sm:px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-2xs transition cursor-pointer shrink-0 active:scale-95"
                 title="Assistance pédagogique directe sur WhatsApp (70 775 37 76)"
               >
                 <MessageCircle className="w-4 h-4 fill-white shrink-0" />
-                <span className="hidden sm:inline">Assistance WhatsApp</span>
-                <span className="sm:hidden font-mono text-[11px] font-bold">70 775 37 76</span>
+                <span className="hidden md:inline">Assistance WhatsApp</span>
+                <span className="md:hidden">Aide</span>
               </a>
 
-              {/* Bouton Partager / Lien de partage */}
               <button
                 onClick={() => setIsShareModalOpen(true)}
-                className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:bg-gray-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-800 dark:text-slate-200 border border-gray-200 dark:border-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer shrink-0 active:scale-95"
-                title="Partager l'application (Lien de partage officiel)"
+                className="hidden sm:inline-flex min-h-[38px] items-center gap-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-xs transition cursor-pointer shrink-0 active:scale-95"
+                title="Partager l'application"
+                aria-label="Partager"
               >
                 <Share2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                 <span className="hidden md:inline">Partager</span>
               </button>
 
-              {/* Bouton Bascule Mode Clair / Mode Sombre rapide */}
               <button
                 onClick={() => handleToggleDarkMode()}
-                className="p-2 sm:px-2.5 sm:py-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:bg-gray-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 transition text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer border border-gray-200 dark:border-slate-700 active:scale-95"
+                className="min-h-[38px] min-w-[38px] px-2 sm:px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer border border-slate-200 dark:border-slate-700 active:scale-95 shrink-0"
                 title={isDarkMode ? 'Passer en Mode Clair' : 'Passer en Mode Sombre'}
                 aria-label="Basculer entre le mode clair et le mode sombre"
               >
@@ -8663,20 +7699,158 @@ export default function App() {
                 ) : (
                   <Moon className="w-4 h-4 text-indigo-600 fill-indigo-600 shrink-0" />
                 )}
-                <span className="hidden xl:inline">{isDarkMode ? 'Clair' : 'Sombre'}</span>
               </button>
 
-              {/* Bouton Paramètres */}
               <button
                 onClick={() => setIsSettingsOpen(true)}
-                className="p-2 sm:px-2.5 sm:py-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:bg-gray-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 transition text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer border border-gray-200 dark:border-slate-700 active:scale-95"
+                className="min-h-[38px] min-w-[38px] px-2 sm:px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition text-xs font-bold flex items-center justify-center cursor-pointer border border-slate-200 dark:border-slate-700 active:scale-95 shrink-0"
                 title="Paramètres de l'application"
                 aria-label="Paramètres"
               >
-                <Settings className="w-4 h-4 text-gray-600 dark:text-slate-400 shrink-0" />
+                <Settings className="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0" />
               </button>
             </div>
           </div>
+
+          {/* Tier 2 : Nouveaux onglets supérieurs de navigation (1 ligne fluide et tactile) */}
+          <nav
+            role="tablist"
+            aria-label="Navigation principale"
+            className="w-full max-w-5xl mx-auto px-2 sm:px-4 flex items-center gap-1 overflow-x-auto no-scrollbar border-t border-slate-100 dark:border-slate-800/80"
+          >
+            <button
+              role="tab"
+              aria-selected={screen === 'choose-class'}
+              onClick={() => setScreen('choose-class')}
+              className={`relative min-h-[44px] px-3 py-2 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
+                screen === 'choose-class'
+                  ? 'text-blue-700 dark:text-blue-400'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <GraduationCap className="w-4 h-4 shrink-0" />
+              <span>Classes</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-extrabold">
+                {selectedClass}{selectedSeries ? ` ${selectedSeries}` : ''}
+              </span>
+              {screen === 'choose-class' && (
+                <span className="absolute bottom-0 left-2 right-2 h-[3px] rounded-t-full bg-blue-600 dark:bg-blue-400" />
+              )}
+            </button>
+
+            <button
+              role="tab"
+              aria-selected={screen === 'subject'}
+              onClick={() => setScreen('subject')}
+              className={`relative min-h-[44px] px-3 py-2 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
+                screen === 'subject'
+                  ? 'text-blue-700 dark:text-blue-400'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Layers className="w-4 h-4 shrink-0" />
+              <span>Matières</span>
+              {screen === 'subject' && (
+                <span className="absolute bottom-0 left-2 right-2 h-[3px] rounded-t-full bg-blue-600 dark:bg-blue-400" />
+              )}
+            </button>
+
+            <button
+              role="tab"
+              aria-selected={screen === 'content' && activeTab === 'cours'}
+              onClick={() => {
+                setActiveTab('cours');
+                setScreen('content');
+              }}
+              className={`relative min-h-[44px] px-3 py-2 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
+                screen === 'content' && activeTab === 'cours'
+                  ? 'text-blue-700 dark:text-blue-400'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <BookOpen className="w-4 h-4 shrink-0" />
+              <span>Leçons</span>
+              {screen === 'content' && !isLoadingCourses && (
+                <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-extrabold tabular-nums ${
+                  activeTab === 'cours'
+                    ? 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                }`}>
+                  {coursCount}
+                </span>
+              )}
+              {screen === 'content' && activeTab === 'cours' && (
+                <span className="absolute bottom-0 left-2 right-2 h-[3px] rounded-t-full bg-blue-600 dark:bg-blue-400" />
+              )}
+            </button>
+
+            <button
+              role="tab"
+              aria-selected={screen === 'content' && activeTab === 'ressources'}
+              onClick={() => {
+                setActiveTab('ressources');
+                setScreen('content');
+              }}
+              className={`relative min-h-[44px] px-3 py-2 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
+                screen === 'content' && activeTab === 'ressources'
+                  ? 'text-emerald-700 dark:text-emerald-400'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <FileText className="w-4 h-4 shrink-0" />
+              <span>Ressources</span>
+              {screen === 'content' && !isLoadingCourses && (
+                <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-extrabold tabular-nums ${
+                  activeTab === 'ressources'
+                    ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                }`}>
+                  {resCount}
+                </span>
+              )}
+              {screen === 'content' && activeTab === 'ressources' && (
+                <span className="absolute bottom-0 left-2 right-2 h-[3px] rounded-t-full bg-emerald-600 dark:bg-emerald-400" />
+              )}
+            </button>
+
+            <button
+              role="tab"
+              aria-selected={screen === 'content' && activeTab === 'favoris'}
+              onClick={() => {
+                setActiveTab('favoris');
+                setScreen('content');
+              }}
+              className={`relative min-h-[44px] px-3 py-2 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
+                screen === 'content' && activeTab === 'favoris'
+                  ? 'text-amber-700 dark:text-amber-400'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Bookmark className={`w-4 h-4 shrink-0 ${screen === 'content' && activeTab === 'favoris' ? 'fill-amber-500 text-amber-500' : ''}`} />
+              <span>Favoris</span>
+              <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-extrabold tabular-nums ${
+                screen === 'content' && activeTab === 'favoris'
+                  ? 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+              }`}>
+                {screen === 'content' ? favCount : favoriteLessonIds.length}
+              </span>
+              {screen === 'content' && activeTab === 'favoris' && (
+                <span className="absolute bottom-0 left-2 right-2 h-[3px] rounded-t-full bg-amber-500 dark:bg-amber-400" />
+              )}
+            </button>
+
+            <button
+              role="tab"
+              aria-selected={false}
+              onClick={() => setIsInstallModalOpen(true)}
+              className="relative min-h-[44px] px-3 py-2 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 text-indigo-700 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-300 cursor-pointer transition-colors ml-auto"
+              title="Installer l'application Kaay Jang sur votre téléphone"
+            >
+              <Download className="w-4 h-4 shrink-0" />
+              <span>Télécharger</span>
+            </button>
+          </nav>
         </header>
       )}
 
@@ -8686,7 +7860,7 @@ export default function App() {
         {screen === 'choose-class' && renderChooseClass()}
         {screen === 'subject' && renderSubject()}
         {screen === 'content' && renderContent()}
-        {screen === 'lesson-reader' && (
+        {screen === 'lesson-reader' && activeLesson && (
           <FullscreenLessonViewer
             lesson={activeLesson}
             onBack={() => setScreen('content')}

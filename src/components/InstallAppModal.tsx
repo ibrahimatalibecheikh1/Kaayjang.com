@@ -97,7 +97,7 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
           {isInstallable && (
             <button
               onClick={handleNativeInstall}
-              className="w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white rounded-2xl font-black text-sm sm:text-base transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2.5 cursor-pointer"
+              className="w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white rounded-2xl font-black text-sm sm:text-base transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2.5 cursor-pointer"
             >
               <Download className="w-5 h-5" />
               <span>Télécharger l'application maintenant</span>

@@ -27,8 +27,8 @@ interface SettingsModalProps {
   onClose: () => void;
   selectedCategory: 'Collège' | 'Lycée';
   selectedClass: string;
-  selectedSeries: 'L' | 'S' | 'L1' | 'L2' | null;
-  onSaveClassAndLevel: (category: 'Collège' | 'Lycée', className: string, series: 'L' | 'S' | 'L1' | 'L2' | null) => void;
+  selectedSeries: 'S' | 'L' | 'S1' | 'S2' | 'L1' | 'L2' | null;
+  onSaveClassAndLevel: (category: 'Collège' | 'Lycée', className: string, series: 'S' | 'L' | 'S1' | 'S2' | 'L1' | 'L2' | null) => void;
   onOpenInstallModal: () => void;
   currentLanguage: string;
   onChangeLanguage: (lang: string) => void;

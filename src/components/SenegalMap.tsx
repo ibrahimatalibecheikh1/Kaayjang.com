@@ -272,7 +272,7 @@ export const SenegalMap: React.FC<SenegalMapProps> = ({
             title="Afficher/Masquer la légende"
           >
             <Layers className="w-3.5 h-3.5 text-amber-700" />
-            <span className="hidden xs:inline">Légende</span>
+            <span className="hidden sm:inline">Légende</span>
           </button>
           <button
             onClick={() => setIsExpanded(!isExpanded)}
