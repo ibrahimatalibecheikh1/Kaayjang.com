@@ -133,8 +133,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const lyceeClasses = ['Seconde', 'Première', 'Terminale'];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4">
-      <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 p-5 sm:p-7 shadow-2xl border border-gray-100 dark:border-slate-800 animate-in fade-in zoom-in duration-200 max-h-[90vh] overflow-y-auto text-gray-900 dark:text-slate-100 transition-colors">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4">
+      <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-xl border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto text-gray-900 dark:text-slate-100 transition-colors">
         {/* En-tête du modal */}
         <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800">
           <div className="flex items-center gap-2.5">

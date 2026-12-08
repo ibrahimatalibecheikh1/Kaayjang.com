@@ -33,7 +33,8 @@ import {
   Sun,
   Moon,
   TrendingUp,
-  X
+  X,
+  WifiOff
 } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 import { OfflineIndicator } from './OfflineIndicator';
@@ -53,6 +54,15 @@ import {
 import { trackPageView, trackEvent } from './utils/analytics';
 import type { LessonContent } from './data/courses';
 import { loadCoursesForSelection, ContentData, CourseLoadMeta } from './data/courseLoader';
+import {
+  ALL_CLASS_NAMES,
+  buildTasksForClass,
+  getOfflineStorageState,
+  prefetchOfflineTasks,
+  saveOfflineStorageState,
+  type OfflineProgress,
+  type OfflineStorageState
+} from './utils/offlineManager';
 
 type SvtTleSeriesTab = 'S' | 'L';
 type MathTleSeriesTab = 'S' | 'L';
@@ -60,7 +70,7 @@ type PcTleSeriesTab = 'S' | 'L';
 type Svt1ereSeriesTab = 'S1' | 'S2' | 'L1' | 'L2';
 type Math1ereSeriesTab = 'L' | 'S';
 
-type Screen = 'welcome' | 'choose-class' | 'subject' | 'content' | 'lesson-reader';
+type Screen = 'choose-class' | 'subject' | 'content' | 'lesson-reader';
 type Category = 'Collège' | 'Lycée';
 type Series = 'S' | 'L' | 'S1' | 'S2' | 'L1' | 'L2' | null;
 
@@ -114,7 +124,10 @@ export default function App() {
     return null;
   });
 
-  const [screen, setScreen] = useState<Screen>('welcome');
+  const [screen, setScreen] = useState<Screen>(() => (savedClass ? 'subject' : 'choose-class'));
+  const [showWelcomeBanner, setShowWelcomeBanner] = useState<boolean>(true);
+  const [offlineState, setOfflineState] = useState<OfflineStorageState>(() => getOfflineStorageState());
+  const [offlineProgress, setOfflineProgress] = useState<OfflineProgress | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<Category>(savedClass?.category || 'Collège');
   const [selectedClass, setSelectedClass] = useState<string>(savedClass?.className || '6ème');
   const [selectedSeries, setSelectedSeries] = useState<Series>(savedClass?.series || null);
@@ -288,6 +301,47 @@ export default function App() {
     setTimeout(() => setToastMessage(null), 3500);
   };
 
+  const handleDownloadClassOffline = async (targetClassName: string) => {
+    if (offlineProgress?.active) return;
+    const tasks = buildTasksForClass(targetClassName);
+    const { successCount } = await prefetchOfflineTasks(tasks, 'class', setOfflineProgress);
+    if (successCount > 0) {
+      const nextClasses = offlineState.classes.includes(targetClassName)
+        ? offlineState.classes
+        : [...offlineState.classes, targetClassName];
+      const nextState: OfflineStorageState = {
+        classes: nextClasses,
+        allDownloaded: offlineState.allDownloaded || ALL_CLASS_NAMES.every(c => nextClasses.includes(c)),
+        lastUpdated: new Date().toISOString(),
+      };
+      setOfflineState(nextState);
+      saveOfflineStorageState(nextState);
+      showToast(`Classe de ${targetClassName} prête hors-ligne ! Vous pouvez réviser sans connexion.`);
+    } else {
+      showToast('Vérifiez votre connexion internet pour lancer le téléchargement hors-ligne.');
+    }
+    setOfflineProgress(null);
+  };
+
+  const handleDownloadAllOffline = async () => {
+    if (offlineProgress?.active) return;
+    const allTasks = ALL_CLASS_NAMES.flatMap(cls => buildTasksForClass(cls));
+    const { successCount } = await prefetchOfflineTasks(allTasks, 'all', setOfflineProgress);
+    if (successCount > 0) {
+      const nextState: OfflineStorageState = {
+        classes: [...ALL_CLASS_NAMES],
+        allDownloaded: true,
+        lastUpdated: new Date().toISOString(),
+      };
+      setOfflineState(nextState);
+      saveOfflineStorageState(nextState);
+      showToast('Tout le programme (6ème à Terminale) est prêt hors-ligne !');
+    } else {
+      showToast('Vérifiez votre connexion internet pour lancer le téléchargement complet.');
+    }
+    setOfflineProgress(null);
+  };
+
   const handleChangeLanguage = (lang: string) => {
     setCurrentLanguage(lang);
     try {
@@ -357,30 +411,12 @@ export default function App() {
     selectedPcTleTab,
   ]);
 
-  // Redirection automatique fluide depuis l'écran d'accueil après 2.5s (en pause si un modal est ouvert)
-  useEffect(() => {
-    if (screen === 'welcome' && !isInstallModalOpen && !isShareModalOpen && !isSettingsOpen && !isSupportOpen) {
-      const timer = setTimeout(() => {
-        if (savedClass) {
-          setScreen('subject');
-        } else {
-          setScreen('choose-class');
-        }
-      }, 2500);
-      return () => clearTimeout(timer);
-    }
-  }, [screen, savedClass, isInstallModalOpen, isShareModalOpen, isSettingsOpen, isSupportOpen]);
-
   // Suivi automatique des écrans et pages vues dans Google Analytics (G-TQHDVWGMVF)
   useEffect(() => {
     let title = 'Kaay Jang';
     let path = '/';
 
     switch (screen) {
-      case 'welcome':
-        title = 'Accueil — Kaay Jang';
-        path = '/accueil';
-        break;
       case 'choose-class':
         title = 'Choix du cycle & classe — Kaay Jang';
         path = '/choix-classe';
@@ -593,13 +629,13 @@ export default function App() {
     if (screen === 'lesson-reader') setScreen('content');
     else if (screen === 'content') setScreen('subject');
     else if (screen === 'subject') setScreen('choose-class');
-    else if (screen === 'choose-class') setScreen('welcome');
+    else if (screen === 'choose-class' && savedClass) setScreen('subject');
   };
 
   const getBackBtnLabel = () => {
     switch (screen) {
       case 'choose-class':
-        return { label: 'Accueil', full: "Retour à l'accueil" };
+        return { label: 'Matières', full: 'Retour aux matières' };
       case 'subject':
         return { label: 'Classes', full: 'Retour aux classes' };
       case 'content':
@@ -1175,120 +1211,7 @@ export default function App() {
     return matchesTab && matchesSearch && matchesCiviqueChapter && matchesHistoirePart && matchesHistoire5emePart && matchesHistoire4emePart && matchesHistoire3emePart && matchesGeographiePart && matchesGeographie5emePart && matchesGeographie4emePart && matchesGeographie3emePart && matchesAnglaisPart && matchesAnglais4emePart && matchesMathChapter && matchesSvt5emeTheme && matchesSvt4emeTheme && matchesSvt3emeTheme && matchesCivique4emePart && matchesCivique3emePart && matchesFrancais3emePart && matchesMath4emePart && matchesMath5emePart && matchesMath3emeTheme && matchesPc4emeTheme && matchesPc3emeTheme && matchesSvt2ndeTheme && matchesHistoire1erePart && matchesFrancais2ndeModule && matchesHistoire2ndePart && matchesGeographie2ndePart && matchesPc2ndeSPart && matchesPc2ndeLPart && matchesMath2ndeLPart && matchesAnglais2ndePart && matchesAnglais1erePart && matchesAnglaisTlePart && matchesFrancaisTlePart && matchesHistoireTlePart && matchesGeographieTlePart && matchesSvtTleSPart && matchesSvtTleLPart && matchesMathTleSPart && matchesMathTleLPart && matchesPcTleSPart && matchesPcTleLPart && matchesFrancais1erePart && matchesPhilo1erePart && matchesSvt1ereS2Part && matchesMath1ereLPart && matchesMath1ereSPart && matchesGeographie1erePart && matchesPc1ereLPart && matchesPc1ereSPart && matchesEconomie1erePart && matchesEconomieTlePart && matchesEspagnol4emePart && matchesEspagnol3emePart && matchesEspagnol2ndePart && matchesEspagnol1erePart && matchesEspagnolTlePart;
   });
 
-  // ÉCRAN 1 : ACCUEIL PLEIN ÉCRAN AVEC EMOJIS FLOTTANTS (STYLE ÉCOLE ET CAHIER)
-  // ET LE GROUPE DE MOTS "Bienvenue dans Kaay jang" AVEC ACCÈS IMMÉDIAT À UN DOIGT
-  const renderWelcome = () => {
-    const handleEnterApp = () => {
-      if (savedClass) {
-        setScreen('subject');
-      } else {
-        setScreen('choose-class');
-      }
-    };
-
-    return (
-      <div
-        onClick={handleEnterApp}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') handleEnterApp();
-        }}
-        className="fixed inset-0 z-50 w-full min-h-dvh flex flex-col items-center justify-between bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white select-none overflow-y-auto cursor-pointer p-3 sm:p-6 outline-none"
-      >
-        {/* Ruban tricolore discret au sommet de l'écran d'accueil */}
-        <div className="absolute top-0 left-0 right-0 h-1 flex pointer-events-none">
-          <div className="flex-1 bg-emerald-500" />
-          <div className="flex-1 bg-amber-400" />
-          <div className="flex-1 bg-rose-500" />
-        </div>
-
-        {/* Barre du haut discrète sur l'accueil : Télécharger l'App, WhatsApp Assistance & Partage */}
-        <div className="relative z-20 w-full max-w-5xl flex items-center justify-between gap-2 pt-2">
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="w-8 h-8 rounded-xl overflow-hidden shadow-md shrink-0 border border-white/20">
-              <AppIcon className="w-full h-full" />
-            </div>
-            <span className="font-black text-sm tracking-tight text-white/95">Kaay Jang</span>
-          </div>
-
-          <div className="flex items-center gap-1.5 sm:gap-2" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              onClick={() => setIsInstallModalOpen(true)}
-              className="min-h-[40px] flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/12 hover:bg-white/22 active:bg-white/30 text-white font-bold text-xs transition border border-white/20 shadow-xs cursor-pointer active:scale-95"
-              title="Télécharger l'application native Kaay Jang"
-            >
-              <AppIcon className="w-4 h-4 rounded-xs shrink-0" />
-              <span>Télécharger</span>
-              <span className="hidden sm:inline">l'App</span>
-            </button>
-
-            <a
-              href="https://wa.me/221707753776?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20l%27application%20Kaay%20Jang"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[40px] flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-xs transition shadow-xs cursor-pointer active:scale-95"
-              title="Assistance directe sur WhatsApp (70 775 37 76)"
-            >
-              <MessageCircle className="w-3.5 h-3.5 fill-white shrink-0" />
-              <span className="hidden sm:inline">Assistance WhatsApp</span>
-              <span className="sm:hidden font-mono text-[11px]">70 775 37 76</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setIsShareModalOpen(true)}
-              className="min-h-[40px] min-w-[40px] flex items-center justify-center p-2 sm:px-2.5 sm:py-1.5 rounded-xl bg-white/10 hover:bg-white/20 active:bg-white/30 text-white font-bold text-xs transition border border-white/10 cursor-pointer active:scale-95"
-              title="Lien de partage"
-              aria-label="Partager l'application"
-            >
-              <Share2 className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
-        {/* CONTENU CENTRAL ÉPURÉ : "Bienvenue dans Kaay jang" + BOUTON D'ACCÈS */}
-        <div className="relative z-10 flex flex-col items-center justify-center text-center px-3 sm:px-4 max-w-4xl mx-auto my-auto py-6 sm:py-8">
-          <div className="mb-4 sm:mb-5 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shadow-xl border border-white/20">
-            <AppIcon className="w-full h-full" />
-          </div>
-
-          <h1 className="text-3xl sm:text-6xl md:text-7xl font-black tracking-tight leading-tight text-white">
-            Bienvenue dans Kaay jang
-          </h1>
-
-          <p className="mt-3 sm:mt-4 text-xs sm:text-base text-slate-300 font-medium max-w-xl">
-            Programme scolaire officiel du Sénégal de la 6ème à la Terminale : cours intégraux, exercices corrigés et ressources d'examen.
-          </p>
-
-          <div className="mt-7 sm:mt-8 flex flex-col items-center gap-3">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleEnterApp();
-              }}
-              className="min-h-[48px] px-6 sm:px-7 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-black text-sm sm:text-base shadow-xl border border-white/20 flex items-center gap-2 cursor-pointer transition"
-            >
-              <span>Accéder aux cours et classes</span>
-              <ChevronRight className="w-5 h-5 stroke-[3]" />
-            </button>
-            <span className="text-slate-300/80 text-xs sm:text-sm font-medium">
-              Touchez l'écran avec un doigt pour continuer →
-            </span>
-          </div>
-        </div>
-
-        {/* Bas de page officiel */}
-        <div className="relative z-20 text-center pb-2 text-[11px] text-white/60">
-          🇸🇳 République du Sénégal — Programme scolaire officiel de la 6ème à la Terminale
-        </div>
-      </div>
-    );
-  };
-
-  // PAGE APRÈS L'ÉCRAN D'ACCUEIL : CHOIX DU CYCLE ET DE LA CLASSE
+  // PAGE PRINCIPALE : CHOIX DU CYCLE ET DE LA CLASSE
   const renderChooseClass = () => {
     // Liste des classes pour la recherche globale
     const allClassesList = [
@@ -1320,7 +1243,7 @@ export default function App() {
     return (
       <div className="w-full max-w-5xl mx-auto px-2 sm:px-4 py-3 sm:py-5">
         {/* 1. Grand Bandeau d'en-tête officiel du Sénégal */}
-        <div className="relative mb-6 rounded-3xl bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white p-5 sm:p-7 shadow-xl overflow-hidden border border-blue-900/60">
+        <div className="relative mb-6 rounded-2xl bg-[#0F294A] text-white p-5 sm:p-6 shadow-sm overflow-hidden border border-blue-900">
           {/* Ruban tricolore officiel du Sénégal (Vert, Jaune, Rouge) */}
           <div className="absolute top-0 left-0 right-0 h-1.5 flex">
             <div className="flex-1 bg-emerald-500" />
@@ -2258,7 +2181,7 @@ export default function App() {
     return (
       <div className="w-full max-w-5xl mx-auto px-2 sm:px-4 py-2 sm:py-4">
         {/* Bandeau d'en-tête supérieur pour les matières */}
-        <div className="relative mb-6 rounded-3xl bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white p-5 sm:p-7 shadow-xl overflow-hidden border border-blue-900/60">
+        <div className="relative mb-6 rounded-2xl bg-[#0F294A] text-white p-5 sm:p-6 shadow-sm overflow-hidden border border-blue-900">
           {/* Ruban tricolore officiel du Sénégal (Vert, Jaune, Rouge) */}
           <div className="absolute top-0 left-0 right-0 h-1.5 flex">
             <div className="flex-1 bg-emerald-500" />
@@ -5595,7 +5518,7 @@ export default function App() {
             {[1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-gray-100 dark:border-slate-800 animate-pulse"
+                className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-gray-100 dark:border-slate-800"
               >
                 <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded mb-3" />
                 <div className="h-5 w-3/4 bg-slate-200 dark:bg-slate-800 rounded mb-2" />
@@ -7591,8 +7514,8 @@ export default function App() {
 
       {/* Modal Carte Interactive du Sénégal */}
       {isMapModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-          <div className="relative w-full max-w-5xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden border border-gray-200 dark:border-slate-800 my-auto animate-fade-in">
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+          <div className="relative w-full max-w-5xl bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden border border-slate-200 dark:border-slate-800 my-auto">
             <div className="bg-amber-800 text-white px-4 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-amber-300" />
@@ -7614,9 +7537,9 @@ export default function App() {
         </div>
       )}
 
-      {/* Header / Barre de navigation + Onglets supérieurs FIXES EN HAUT */}
-      {screen !== 'welcome' && screen !== 'lesson-reader' && (
-        <header className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40 shadow-xs transition-colors">
+      {/* Header / Barre d'onglets FIXE EN HAUT DE L'ÉCRAN */}
+      {screen !== 'lesson-reader' && (
+        <header className="fixed top-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-xs">
           {/* Ruban tricolore officiel du Sénégal */}
           <div className="h-[3px] w-full flex">
             <div className="flex-1 bg-emerald-500" />
@@ -7624,31 +7547,28 @@ export default function App() {
             <div className="flex-1 bg-rose-500" />
           </div>
 
-          {/* Tier 1 : Barre utilitaire compacte adaptée aux téléphones */}
-          <div className="w-full max-w-5xl mx-auto px-2.5 sm:px-4 h-13 sm:h-14 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-              <button
-                onClick={handleBack}
-                className="min-h-[38px] flex items-center gap-1 px-2.5 sm:px-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs sm:text-sm transition cursor-pointer shrink-0 active:scale-95"
-                aria-label={getBackBtnLabel().full}
-                title={getBackBtnLabel().full}
-              >
-                <ArrowLeft className="w-4 h-4 stroke-[2.5] shrink-0" />
-                <span>Retour</span>
-                <span className="hidden md:inline opacity-75 font-medium text-xs">
-                  • {getBackBtnLabel().label}
-                </span>
-              </button>
+          {/* Tier 1 : Barre marque et utilitaires compacts */}
+          <div className="w-full max-w-5xl mx-auto px-2 sm:px-4 h-11 sm:h-12 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              {(screen !== 'choose-class' || Boolean(savedClass)) && (
+                <button
+                  onClick={handleBack}
+                  className="min-h-[36px] flex items-center gap-1 px-2 sm:px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs transition cursor-pointer shrink-0"
+                  aria-label={getBackBtnLabel().full}
+                  title={getBackBtnLabel().full}
+                >
+                  <ArrowLeft className="w-4 h-4 stroke-[2.5] shrink-0" />
+                  <span className="hidden xs:inline sm:inline">Retour</span>
+                </button>
+              )}
 
               <button
-                onClick={() => setScreen('welcome')}
+                onClick={handleStart}
                 className="flex items-center gap-2 cursor-pointer select-none min-w-0 text-left"
-                title="Page d'accueil Kaay Jang"
+                title="Kaay Jang"
               >
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg shadow-xs overflow-hidden shrink-0 border border-blue-900/10 dark:border-white/10">
-                  <AppIcon className="w-full h-full" />
-                </div>
-                <span className="font-black text-sm sm:text-lg text-gray-900 dark:text-white tracking-tight truncate">
+                <AppIcon className="w-7 h-7 sm:w-8 sm:h-8" />
+                <span className="font-black text-sm sm:text-base text-slate-900 dark:text-white tracking-tight whitespace-nowrap">
                   Kaay Jang
                 </span>
               </button>
@@ -7656,10 +7576,10 @@ export default function App() {
               {screen !== 'choose-class' && (
                 <button
                   onClick={() => setScreen('choose-class')}
-                  className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-blue-900 dark:text-blue-200 border border-blue-200/80 dark:border-slate-700 transition text-xs font-bold cursor-pointer shrink-0"
+                  className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-blue-900 dark:text-blue-200 border border-blue-200 dark:border-slate-700 transition text-xs font-bold cursor-pointer shrink-0"
                   title="Changer de classe ou de cycle"
                 >
-                  <GraduationCap className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <GraduationCap className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400 shrink-0" />
                   <span>{selectedClass}{selectedSeries ? ` (${selectedSeries})` : ''}</span>
                 </button>
               )}
@@ -7670,27 +7590,27 @@ export default function App() {
                 href="https://wa.me/221707753776?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20l%27application%20Kaay%20Jang"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[38px] flex items-center gap-1.5 px-2.5 sm:px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-2xs transition cursor-pointer shrink-0 active:scale-95"
+                className="min-h-[36px] flex items-center gap-1 px-2 sm:px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition cursor-pointer shrink-0"
                 title="Assistance pédagogique directe sur WhatsApp (70 775 37 76)"
               >
-                <MessageCircle className="w-4 h-4 fill-white shrink-0" />
-                <span className="hidden md:inline">Assistance WhatsApp</span>
+                <MessageCircle className="w-3.5 h-3.5 fill-white shrink-0" />
+                <span className="hidden md:inline">WhatsApp</span>
                 <span className="md:hidden">Aide</span>
               </a>
 
               <button
                 onClick={() => setIsShareModalOpen(true)}
-                className="hidden sm:inline-flex min-h-[38px] items-center gap-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-xs transition cursor-pointer shrink-0 active:scale-95"
+                className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-xs transition cursor-pointer shrink-0"
                 title="Partager l'application"
                 aria-label="Partager"
               >
-                <Share2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                <Share2 className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400 shrink-0" />
                 <span className="hidden md:inline">Partager</span>
               </button>
 
               <button
                 onClick={() => handleToggleDarkMode()}
-                className="min-h-[38px] min-w-[38px] px-2 sm:px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer border border-slate-200 dark:border-slate-700 active:scale-95 shrink-0"
+                className="min-h-[36px] min-w-[36px] px-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition text-xs font-bold flex items-center justify-center cursor-pointer border border-slate-200 dark:border-slate-700 shrink-0"
                 title={isDarkMode ? 'Passer en Mode Clair' : 'Passer en Mode Sombre'}
                 aria-label="Basculer entre le mode clair et le mode sombre"
               >
@@ -7703,7 +7623,7 @@ export default function App() {
 
               <button
                 onClick={() => setIsSettingsOpen(true)}
-                className="min-h-[38px] min-w-[38px] px-2 sm:px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition text-xs font-bold flex items-center justify-center cursor-pointer border border-slate-200 dark:border-slate-700 active:scale-95 shrink-0"
+                className="min-h-[36px] min-w-[36px] px-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition text-xs font-bold flex items-center justify-center cursor-pointer border border-slate-200 dark:border-slate-700 shrink-0"
                 title="Paramètres de l'application"
                 aria-label="Paramètres"
               >
@@ -7712,17 +7632,17 @@ export default function App() {
             </div>
           </div>
 
-          {/* Tier 2 : Nouveaux onglets supérieurs de navigation (1 ligne fluide et tactile) */}
+          {/* Tier 2 : Barre d'onglets fixe compacte + Bouton Hors-ligne */}
           <nav
             role="tablist"
             aria-label="Navigation principale"
-            className="w-full max-w-5xl mx-auto px-2 sm:px-4 flex items-center gap-1 overflow-x-auto no-scrollbar border-t border-slate-100 dark:border-slate-800/80"
+            className="w-full max-w-5xl mx-auto px-2 sm:px-4 h-[44px] flex items-center gap-0.5 sm:gap-1 overflow-x-auto no-scrollbar border-t border-slate-100 dark:border-slate-800"
           >
             <button
               role="tab"
               aria-selected={screen === 'choose-class'}
               onClick={() => setScreen('choose-class')}
-              className={`relative min-h-[44px] px-3 py-2 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`relative min-h-[44px] px-2.5 sm:px-3 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
                 screen === 'choose-class'
                   ? 'text-blue-700 dark:text-blue-400'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -7734,7 +7654,7 @@ export default function App() {
                 {selectedClass}{selectedSeries ? ` ${selectedSeries}` : ''}
               </span>
               {screen === 'choose-class' && (
-                <span className="absolute bottom-0 left-2 right-2 h-[3px] rounded-t-full bg-blue-600 dark:bg-blue-400" />
+                <span className="absolute bottom-0 left-2 right-2 h-[3px] rounded-t-full bg-blue-700 dark:bg-blue-400" />
               )}
             </button>
 
@@ -7742,7 +7662,7 @@ export default function App() {
               role="tab"
               aria-selected={screen === 'subject'}
               onClick={() => setScreen('subject')}
-              className={`relative min-h-[44px] px-3 py-2 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`relative min-h-[44px] px-2.5 sm:px-3 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
                 screen === 'subject'
                   ? 'text-blue-700 dark:text-blue-400'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -7751,7 +7671,7 @@ export default function App() {
               <Layers className="w-4 h-4 shrink-0" />
               <span>Matières</span>
               {screen === 'subject' && (
-                <span className="absolute bottom-0 left-2 right-2 h-[3px] rounded-t-full bg-blue-600 dark:bg-blue-400" />
+                <span className="absolute bottom-0 left-2 right-2 h-[3px] rounded-t-full bg-blue-700 dark:bg-blue-400" />
               )}
             </button>
 
@@ -7762,7 +7682,7 @@ export default function App() {
                 setActiveTab('cours');
                 setScreen('content');
               }}
-              className={`relative min-h-[44px] px-3 py-2 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`relative min-h-[44px] px-2.5 sm:px-3 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
                 screen === 'content' && activeTab === 'cours'
                   ? 'text-blue-700 dark:text-blue-400'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -7780,7 +7700,7 @@ export default function App() {
                 </span>
               )}
               {screen === 'content' && activeTab === 'cours' && (
-                <span className="absolute bottom-0 left-2 right-2 h-[3px] rounded-t-full bg-blue-600 dark:bg-blue-400" />
+                <span className="absolute bottom-0 left-2 right-2 h-[3px] rounded-t-full bg-blue-700 dark:bg-blue-400" />
               )}
             </button>
 
@@ -7791,7 +7711,7 @@ export default function App() {
                 setActiveTab('ressources');
                 setScreen('content');
               }}
-              className={`relative min-h-[44px] px-3 py-2 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`relative min-h-[44px] px-2.5 sm:px-3 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
                 screen === 'content' && activeTab === 'ressources'
                   ? 'text-emerald-700 dark:text-emerald-400'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -7820,7 +7740,7 @@ export default function App() {
                 setActiveTab('favoris');
                 setScreen('content');
               }}
-              className={`relative min-h-[44px] px-3 py-2 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`relative min-h-[44px] px-2.5 sm:px-3 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ${
                 screen === 'content' && activeTab === 'favoris'
                   ? 'text-amber-700 dark:text-amber-400'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -7841,22 +7761,75 @@ export default function App() {
             </button>
 
             <button
-              role="tab"
-              aria-selected={false}
+              type="button"
               onClick={() => setIsInstallModalOpen(true)}
-              className="relative min-h-[44px] px-3 py-2 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 text-indigo-700 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-300 cursor-pointer transition-colors ml-auto"
-              title="Installer l'application Kaay Jang sur votre téléphone"
+              className={`min-h-[36px] my-1 px-2.5 sm:px-3 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ml-auto border ${
+                offlineState.allDownloaded || offlineState.classes.includes(selectedClass)
+                  ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+                  : 'bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-800'
+              }`}
+              title="Télécharger les cours hors-ligne & installer l'application"
             >
-              <Download className="w-4 h-4 shrink-0" />
-              <span>Télécharger</span>
+              {offlineProgress?.active ? (
+                <Download className="w-3.5 h-3.5 shrink-0" />
+              ) : offlineState.allDownloaded || offlineState.classes.includes(selectedClass) ? (
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+              ) : (
+                <WifiOff className="w-3.5 h-3.5 shrink-0" />
+              )}
+              <span>
+                {offlineProgress?.active && offlineProgress.total > 0
+                  ? `${Math.round((offlineProgress.completed / offlineProgress.total) * 100)}%`
+                  : offlineState.allDownloaded || offlineState.classes.includes(selectedClass)
+                  ? 'Hors-ligne Prêt'
+                  : 'Hors-ligne'}
+              </span>
             </button>
           </nav>
         </header>
       )}
 
-      {/* Main Content Area - Full width responsive */}
-      <main className={`w-full ${screen === 'lesson-reader' ? 'p-0' : 'p-2 sm:p-4 md:p-6 pb-16'}`}>
-        {screen === 'welcome' && renderWelcome()}
+      {/* Main Content Area - Compense la hauteur de la barre fixe supérieure */}
+      <main className={`w-full ${screen === 'lesson-reader' ? 'p-0' : 'pt-[96px] sm:pt-[100px] px-2 sm:px-4 md:px-6 pb-16'}`}>
+        {/* Accueil sobre de démarrage avec le nouveau logo (sans page bloquante) */}
+        {showWelcomeBanner && (screen === 'choose-class' || screen === 'subject') && (
+          <div className="w-full max-w-5xl mx-auto px-2 sm:px-4 pt-2 sm:pt-3">
+            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-3 sm:px-4 sm:py-3.5 shadow-xs flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <AppIcon className="w-11 h-11 sm:w-12 sm:h-12" />
+                <div className="text-left min-w-0">
+                  <p className="font-black text-sm sm:text-base text-slate-900 dark:text-white tracking-tight truncate">
+                    Bienvenue sur Kaay Jang. Bonne chance.
+                  </p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
+                    Application mobile gratuite · Programme sénégalais de la 6ème à la Terminale
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setIsInstallModalOpen(true)}
+                  className="hidden sm:inline-flex min-h-[38px] items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs transition cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Télécharger hors-ligne</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowWelcomeBanner(false)}
+                  className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                  aria-label="Masquer le message de bienvenue"
+                  title="Masquer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {screen === 'choose-class' && renderChooseClass()}
         {screen === 'subject' && renderSubject()}
         {screen === 'content' && renderContent()}
@@ -7871,21 +7844,19 @@ export default function App() {
       </main>
 
       {/* Bouton Flottant Assistance WhatsApp 70 775 37 76 */}
-      {screen !== 'welcome' && (
-        <a
-          href="https://wa.me/221707753776?text=Bonjour%2C%20j%27utilise%20l%27application%20Kaay%20Jang"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="fixed bottom-4 right-4 z-40 p-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2 group border-2 border-white/20 cursor-pointer"
-          title="Assistance pédagogique directe sur WhatsApp (70 775 37 76)"
-          aria-label="Assistance WhatsApp"
-        >
-          <MessageCircle className="w-5 h-5 fill-white shrink-0" />
-          <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 ease-in-out whitespace-nowrap text-xs font-black">
-            Aide WhatsApp (70 775 37 76)
-          </span>
-        </a>
-      )}
+      <a
+        href="https://wa.me/221707753776?text=Bonjour%2C%20j%27utilise%20l%27application%20Kaay%20Jang"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-4 right-4 z-40 p-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg transition-colors flex items-center gap-2 group border border-white/20 cursor-pointer"
+        title="Assistance pédagogique directe sur WhatsApp (70 775 37 76)"
+        aria-label="Assistance WhatsApp"
+      >
+        <MessageCircle className="w-5 h-5 fill-white shrink-0" />
+        <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 ease-in-out whitespace-nowrap text-xs font-black">
+          Aide WhatsApp (70 775 37 76)
+        </span>
+      </a>
 
       {/* Modals globaux */}
       <SettingsModal
@@ -7909,6 +7880,12 @@ export default function App() {
         isOpen={isInstallModalOpen}
         onClose={() => setIsInstallModalOpen(false)}
         onOpenShare={() => setIsShareModalOpen(true)}
+        selectedClass={selectedClass}
+        offlineClasses={offlineState.classes}
+        isAllOffline={offlineState.allDownloaded}
+        offlineProgress={offlineProgress}
+        onDownloadClass={handleDownloadClassOffline}
+        onDownloadAll={handleDownloadAllOffline}
       />
 
       <ShareModal
@@ -7919,7 +7896,7 @@ export default function App() {
 
       {/* Notification Toast */}
       {toastMessage && (
-        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-gray-900 dark:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-xl flex items-center gap-2 border border-white/10 dark:border-slate-700 animate-fade-in">
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-gray-900 dark:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-xl flex items-center gap-2 border border-white/10 dark:border-slate-700">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{toastMessage}</span>
         </div>

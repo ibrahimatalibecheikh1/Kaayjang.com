@@ -917,12 +917,12 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
       <div className="w-full max-w-5xl mx-auto">
         {/* Top Control Bar for Mobile & Desktop - Fixé en haut sans débordement */}
         <div
-          className={`sticky top-0 z-50 mb-3 sm:mb-4 px-2 sm:px-3 py-1.5 sm:py-2 rounded-2xl backdrop-blur-md shadow-md flex items-center justify-between gap-1.5 border ${
+          className={`sticky top-0 z-50 mb-3 sm:mb-4 px-2 sm:px-3 py-1.5 sm:py-2 rounded-2xl shadow-sm flex items-center justify-between gap-1.5 border ${
             theme === 'dark'
-              ? 'bg-gray-900/95 border-gray-800 text-white'
+              ? 'bg-gray-900 border-gray-800 text-white'
               : theme === 'sepia'
-              ? 'bg-[#F3ECE0]/95 border-[#E4D9C3] text-[#433422]'
-              : 'bg-white/95 border-gray-200 text-gray-900'
+              ? 'bg-[#F3ECE0] border-[#E4D9C3] text-[#433422]'
+              : 'bg-white border-gray-200 text-gray-900'
           }`}
         >
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
@@ -1578,10 +1578,10 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                                 <img
                                   src={job.imageUrl}
                                   alt={job.jobTitle}
-                                  className="max-h-full max-w-full object-contain rounded-lg shadow-xs hover:scale-105 transition-transform duration-300"
+                                  className="max-h-full max-w-full object-contain rounded-lg shadow-xs"
                                   referrerPolicy="no-referrer"
                                 />
-                                <div className="absolute top-3 left-3 bg-blue-600/90 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs">
+                                <div className="absolute top-3 left-3 bg-blue-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-md shadow-xs">
                                   {job.sector}
                                 </div>
                               </div>

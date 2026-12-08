@@ -33,34 +33,53 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'autoUpdate',
         manifest: {
+          id: '/',
+          scope: '/',
+          lang: 'fr',
           name: 'Kaay Jang',
-          short_name: 'KaayJang',
+          short_name: 'Kaay Jang',
           description: 'Application web d\'apprentissage pour les élèves de la 6ème à la Terminale.',
-          theme_color: '#1e3a8a',
+          theme_color: '#0F294A',
           background_color: '#ffffff',
           display: 'standalone',
+          orientation: 'portrait-primary',
           start_url: '/',
           icons: [
             {
-              src: '/app-icon.svg',
-              sizes: '192x192 512x512',
-              type: 'image/svg+xml',
-              purpose: 'any maskable'
+              src: '/pwa-192x192.png',
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any'
+            },
+            {
+              src: '/pwa-512x512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any'
+            },
+            {
+              src: '/pwa-maskable-512x512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'maskable'
             }
           ]
         },
         workbox: {
-          globPatterns: ['**/*.{css,html,svg,woff2}', 'assets/index-*.js'],
+          globPatterns: ['**/*.{css,html,ico,png,svg,woff2}', 'assets/index-*.js'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+          cleanupOutdatedCaches: true,
+          clientsClaim: true,
+          skipWaiting: true,
           runtimeCaching: [
             {
-              urlPattern: /\/assets\/.*\.(?:js|jpg|jpeg|png|webp)$/i,
+              urlPattern: /\/assets\/.*\.(?:js|jpg|jpeg|png|webp|svg|woff2)$/i,
               handler: 'CacheFirst',
               options: {
                 cacheName: 'kaay-jang-courses-cache',
                 expiration: {
-                  maxEntries: 150,
-                  maxAgeSeconds: 60 * 60 * 24 * 30,
+                  maxEntries: 250,
+                  maxAgeSeconds: 60 * 60 * 24 * 60,
                 },
               },
             },
