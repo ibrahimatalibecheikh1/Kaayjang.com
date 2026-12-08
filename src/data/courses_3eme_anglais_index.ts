@@ -21,6 +21,7 @@ import {
   LESSON_17_ANGLAIS_3EME,
   LESSON_18_ANGLAIS_3EME
 } from './courses_3eme_anglais_part2';
+import { buildAnglaisVerbItems } from './courses_anglais_verbes';
 
 // =========================================================================
 // COURS COMPLET D'ANGLAIS 3ÈME — PRÉPARATION INTÉGRALE AU BFEM AU SÉNÉGAL
@@ -218,5 +219,6 @@ export const COURSES_ANGLAIS_3EME: ContentData[] = [
     description:
       "Drame des pirogues vers les îles Canaries ('Barça or Barzakh'), analyse des facteurs d'expulsion (push factors) et d'attraction illusoire (pull factors), périls en mer, et plaidoyer pour bâtir son avenir au Sénégal.",
     lessonData: LESSON_18_ANGLAIS_3EME
-  }
+  },
+  ...buildAnglaisVerbItems('3ème (BFEM)', 'anglais-3eme', 'Annexe • Verbes Réguliers & Irréguliers')
 ];

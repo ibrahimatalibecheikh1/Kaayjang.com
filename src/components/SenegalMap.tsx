@@ -613,7 +613,7 @@ export const SenegalMap: React.FC<SenegalMapProps> = ({
                 fill={selectedRegionId === 'dakar' ? '#ef4444' : '#fca5a5'}
                 stroke="#b91c1c"
                 strokeWidth="2"
-                className="cursor-pointer hover:fill-red-400 transition animate-pulse"
+                className="cursor-pointer hover:fill-red-400 transition"
                 onClick={() => setSelectedRegionId('dakar')}
                 onMouseEnter={() => setHoveredRegionId('dakar')}
                 onMouseLeave={() => setHoveredRegionId(null)}

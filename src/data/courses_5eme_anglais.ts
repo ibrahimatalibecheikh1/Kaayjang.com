@@ -46,6 +46,7 @@ import {
   LESSON_32_ANGLAIS_5EME,
   LESSON_33_ANGLAIS_5EME
 } from './courses_5eme_anglais_part4';
+import { buildAnglaisVerbItems } from './courses_anglais_verbes';
 
 // =========================================================================
 // COURS INTÉGRAUX D'ANGLAIS - CLASSE DE 5ÈME (LEÇONS 1 À 33 - VOLUMES 1 & 2)
@@ -93,14 +94,15 @@ export const COURSES_ANGLAIS_5EME_RAW: LessonContent[] = [
 ];
 
 export const ANGLAIS_5EME_FILTER_PARTS = [
-  { id: 'all', label: 'Toutes les leçons (1 à 33)', count: '33' },
+  { id: 'all', label: 'Toutes les leçons (1 à 35)', count: '35' },
   { id: 'vol1-a', label: 'Vol 1 • Présent & Passé (L1-L5)', count: '5' },
   { id: 'vol1-b', label: 'Vol 1 • Futur, Impératif, Perfect & Wh- (L6-L9)', count: '4' },
   { id: 'vol1-c', label: 'Vol 1 • Noms, Possession & Comparatifs (L10-L14)', count: '5' },
   { id: 'partie-1', label: 'Vol 2 • Modaux & Vie Scolaire (L15-L19)', count: '5' },
   { id: 'partie-2', label: 'Vol 2 • Quotidien & Civilisation (L20-L25)', count: '6' },
   { id: 'partie-3', label: 'Vol 2 • Orthographe & Homophones (L26-L29)', count: '4' },
-  { id: 'partie-4', label: 'Vol 2 • Méthodologie & Écrit (L30-L33)', count: '4' }
+  { id: 'partie-4', label: 'Vol 2 • Méthodologie & Écrit (L30-L33)', count: '4' },
+  { id: 'verbes', label: 'Annexe • +120 Verbes Réguliers & +120 Irréguliers', count: '2' }
 ];
 
 export const COURSES_ANGLAIS_5EME: ContentData[] = [
@@ -394,5 +396,6 @@ export const COURSES_ANGLAIS_5EME: ContentData[] = [
     badge: 'Vol 2 • Méthodologie & Écrit',
     description: "Clés de la communication orale (eye contact, intonation montante/descendante, fillers), scénarios complets (demander son chemin, faire des achats en boutique), phrases de relance et grille officielle d'évaluation.",
     lessonData: LESSON_33_ANGLAIS_5EME
-  }
+  },
+  ...buildAnglaisVerbItems('5ème', 'anglais-5eme', 'Annexe • Verbes Réguliers & Irréguliers')
 ];

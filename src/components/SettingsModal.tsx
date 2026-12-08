@@ -9,7 +9,6 @@ import {
   PhoneCall,
   MessageCircle,
   CheckCircle2,
-  Sparkles,
   School,
   ExternalLink,
   Sun,
@@ -461,20 +460,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </p>
 
             <div className="w-full">
-              {/* Assistance unique : 70 775 37 76 avec Ibkane IA */}
+              {/* Assistance pédagogique directe : 70 775 37 76 */}
               <div className="p-4 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800/70 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-1.5 mb-1">
-                    <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
                     <span className="text-[11px] font-black text-emerald-900 dark:text-emerald-300 uppercase tracking-wider">
-                      Assistance Directe &amp; Aide avec Ibkane IA
+                      Assistance Directe &amp; Équipe Pédagogique
                     </span>
                   </div>
                   <span className="text-xl font-black text-gray-900 dark:text-white block tracking-tight">
                     70 775 37 76
                   </span>
                   <p className="text-xs text-emerald-800 dark:text-emerald-300 mt-0.5">
-                    Posez vos questions sur les leçons ou l'application directement à Ibkane IA sur WhatsApp.
+                    Posez vos questions sur les leçons ou l'application directement à notre équipe sur WhatsApp.
                   </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
@@ -486,13 +485,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     <span>Appeler</span>
                   </a>
                   <a
-                    href="https://wa.me/221707753776?text=Bonjour%20Ibkane%20IA,%20j'ai%20besoin%20d'aide%20sur%20l'application%20Kaay%20Jang"
+                    href="https://wa.me/221707753776?text=Bonjour%2C%20j%27ai%20besoin%20d%27aide%20sur%20l%27application%20Kaay%20Jang"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="py-2 px-4 bg-white dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-slate-700 text-emerald-800 dark:text-emerald-300 border border-emerald-400 dark:border-emerald-700 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-xs"
                   >
                     <MessageCircle className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                    <span>WhatsApp Ibkane IA</span>
+                    <span>WhatsApp Assistance</span>
                   </a>
                 </div>
               </div>

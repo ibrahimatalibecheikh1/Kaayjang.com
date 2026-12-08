@@ -37,6 +37,7 @@ import {
   LESSON_29_ANGLAIS_4EME,
   LESSON_30_ANGLAIS_4EME
 } from './courses_4eme_anglais_part4';
+import { buildAnglaisVerbItems } from './courses_anglais_verbes';
 
 // =========================================================================
 // COURS INTÉGRAUX D'ANGLAIS - CLASSE DE 4ÈME (PROGRAMME OFFICIEL - 30 LEÇONS)
@@ -82,11 +83,12 @@ export const COURSES_ANGLAIS_4EME_RAW: LessonContent[] = [
 ];
 
 export const ANGLAIS_4EME_FILTER_PARTS = [
-  { id: 'all', label: 'Toutes les leçons (1 à 30)', count: '30' },
+  { id: 'all', label: 'Toutes les leçons (1 à 32)', count: '32' },
   { id: 'part-1', label: 'Part 1 • Noms, Déterminants & Présent (L1-L8)', count: '8' },
   { id: 'part-2', label: 'Part 2 • Passé, Futur & Question Tags (L9-L15)', count: '7' },
   { id: 'part-3', label: 'Part 3 • Modaux, Relatives & Voix Passive (L16-L21)', count: '6' },
-  { id: 'part-4', label: 'Part 4 • Thèmes, Culture & Examen (L22-L30)', count: '9' }
+  { id: 'part-4', label: 'Part 4 • Thèmes, Culture & Examen (L22-L30)', count: '9' },
+  { id: 'verbes', label: 'Annexe • +120 Verbes Réguliers & +120 Irréguliers', count: '2' }
 ];
 
 export const COURSES_ANGLAIS_4EME: ContentData[] = [
@@ -344,5 +346,6 @@ export const COURSES_ANGLAIS_4EME: ContentData[] = [
     badge: 'Part 4 • Thèmes, Culture & Examen',
     description: "Synthèse et entraînement aux examens de 4ème : compréhension de texte (skimming, scanning, True/False avec justification), compétence linguistique intégrale et expression écrite guidée.",
     lessonData: LESSON_30_ANGLAIS_4EME
-  }
+  },
+  ...buildAnglaisVerbItems('4ème', 'anglais-4eme', 'Annexe • Verbes Réguliers & Irréguliers')
 ];

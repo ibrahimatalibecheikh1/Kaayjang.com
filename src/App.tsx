@@ -7,7 +7,6 @@ import {
   ArrowLeft,
   GraduationCap,
   School,
-  Sparkles,
   Maximize2,
   ChevronRight,
   Search,
@@ -174,6 +173,20 @@ import {
   COURSES_ECONOMIE_TLE,
   ECONOMIE_TLE_PARTS
 } from './data/courses_tle_economie';
+import {
+  COURSES_ESPAGNOL_4EME,
+  ESPAGNOL_4EME_PARTS,
+  COURSES_ESPAGNOL_3EME,
+  ESPAGNOL_3EME_PARTS
+} from './data/courses_espagnol_college';
+import {
+  COURSES_ESPAGNOL_2NDE,
+  ESPAGNOL_2NDE_PARTS,
+  COURSES_ESPAGNOL_1ERE,
+  ESPAGNOL_1ERE_PARTS,
+  COURSES_ESPAGNOL_TLE,
+  ESPAGNOL_TLE_PARTS
+} from './data/courses_espagnol_lycee';
 
 type Screen = 'welcome' | 'choose-class' | 'subject' | 'content' | 'lesson-reader';
 type Category = 'Collège' | 'Lycée';
@@ -226,31 +239,11 @@ const DATA = {
     { name: 'Éducation civique', icon: '⚖️', color: 'bg-teal-50 text-teal-700 border-teal-200' },
     { name: 'Physique-Chimie', icon: '⚗️', color: 'bg-purple-50 text-purple-700 border-purple-200' },
     { name: 'Anglais', icon: '🗣️', color: 'bg-sky-50 text-sky-700 border-sky-200' },
+    { name: 'Espagnol', icon: '🇪🇸', color: 'bg-rose-50 text-rose-700 border-rose-200' },
     { name: 'Philosophie', icon: '💡', color: 'bg-rose-50 text-rose-700 border-rose-200' },
     { name: 'Économie', icon: '📈', color: 'bg-emerald-50 text-emerald-800 border-emerald-200' }
   ]
 };
-
-const FLOATING_SCHOOL_EMOJIS = [
-  { emoji: '📓', top: '8%', left: '8%', size: 'text-3xl sm:text-5xl', delay: '0s', duration: '6.5s', opacity: 'opacity-80' },
-  { emoji: '🎒', top: '12%', left: '82%', size: 'text-4xl sm:text-6xl', delay: '1s', duration: '7.2s', opacity: 'opacity-75' },
-  { emoji: '📚', top: '20%', left: '22%', size: 'text-3xl sm:text-5xl', delay: '2s', duration: '8s', opacity: 'opacity-70' },
-  { emoji: '✏️', top: '28%', left: '86%', size: 'text-2xl sm:text-4xl', delay: '0.5s', duration: '6s', opacity: 'opacity-85' },
-  { emoji: '📒', top: '38%', left: '6%', size: 'text-4xl sm:text-6xl', delay: '1.5s', duration: '7.5s', opacity: 'opacity-80' },
-  { emoji: '📖', top: '52%', left: '84%', size: 'text-3xl sm:text-5xl', delay: '2.5s', duration: '6.8s', opacity: 'opacity-70' },
-  { emoji: '📝', top: '65%', left: '14%', size: 'text-3xl sm:text-5xl', delay: '0.8s', duration: '7.8s', opacity: 'opacity-85' },
-  { emoji: '🏫', top: '74%', left: '72%', size: 'text-3xl sm:text-5xl', delay: '1.8s', duration: '6.2s', opacity: 'opacity-65' },
-  { emoji: '🎓', top: '86%', left: '28%', size: 'text-4xl sm:text-6xl', delay: '0.2s', duration: '8.5s', opacity: 'opacity-75' },
-  { emoji: '🖊️', top: '8%', left: '50%', size: 'text-2xl sm:text-4xl', delay: '2.2s', duration: '6.7s', opacity: 'opacity-70' },
-  { emoji: '📓', top: '86%', left: '85%', size: 'text-3xl sm:text-5xl', delay: '1.2s', duration: '7s', opacity: 'opacity-80' },
-  { emoji: '📐', top: '25%', left: '4%', size: 'text-2xl sm:text-4xl', delay: '3s', duration: '6.4s', opacity: 'opacity-65' },
-  { emoji: '📚', top: '60%', left: '55%', size: 'text-3xl sm:text-5xl', delay: '1.7s', duration: '7.3s', opacity: 'opacity-70' },
-  { emoji: '📝', top: '44%', left: '92%', size: 'text-3xl sm:text-5xl', delay: '0.7s', duration: '8.2s', opacity: 'opacity-80' },
-  { emoji: '🎒', top: '78%', left: '5%', size: 'text-3xl sm:text-5xl', delay: '2.8s', duration: '7.6s', opacity: 'opacity-75' },
-  { emoji: '📏', top: '16%', left: '36%', size: 'text-2xl sm:text-4xl', delay: '1.4s', duration: '6.9s', opacity: 'opacity-65' },
-  { emoji: '📓', top: '35%', left: '48%', size: 'text-2xl sm:text-4xl', delay: '2.6s', duration: '7.4s', opacity: 'opacity-60' },
-  { emoji: '📒', top: '72%', left: '42%', size: 'text-3xl sm:text-5xl', delay: '1.9s', duration: '8.1s', opacity: 'opacity-65' }
-];
 
 export default function App() {
   const [savedClass, setSavedClass] = useState<SavedClassChoice | null>(() => {
@@ -295,7 +288,7 @@ export default function App() {
   };
 
   const getWhatsAppHelpUrl = (lessonTitle: string, subject?: string, className?: string) => {
-    const text = `Bonjour Ibkane IA, j'ai besoin d'aide pour comprendre la leçon : "${lessonTitle}"${subject ? ` en ${subject}` : ''}${className ? ` (${className})` : ''}. Pouvez-vous m'expliquer ?`;
+    const text = `Bonjour, j'ai besoin d'aide pour comprendre la leçon : "${lessonTitle}"${subject ? ` en ${subject}` : ''}${className ? ` (${className})` : ''}. Pouvez-vous m'expliquer ?`;
     return `https://wa.me/221707753776?text=${encodeURIComponent(text)}`;
   };
   const [isSupportOpen, setIsSupportOpen] = useState(false);
@@ -398,6 +391,11 @@ export default function App() {
   const [selectedPc1ereSPart, setSelectedPc1ereSPart] = useState<string>('all');
   const [selectedEconomie1erePart, setSelectedEconomie1erePart] = useState<string>('all');
   const [selectedEconomieTlePart, setSelectedEconomieTlePart] = useState<string>('all');
+  const [selectedEspagnol4emePart, setSelectedEspagnol4emePart] = useState<string>('all');
+  const [selectedEspagnol3emePart, setSelectedEspagnol3emePart] = useState<string>('all');
+  const [selectedEspagnol2ndePart, setSelectedEspagnol2ndePart] = useState<string>('all');
+  const [selectedEspagnol1erePart, setSelectedEspagnol1erePart] = useState<string>('all');
+  const [selectedEspagnolTlePart, setSelectedEspagnolTlePart] = useState<string>('all');
 
   // État du mode sombre (synchronisé avec localStorage et la balise html class="dark")
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
@@ -524,6 +522,12 @@ export default function App() {
       // Éducation civique pour tout le cycle Collège (6ème, 5ème, 4ème et 3ème / BFEM)
       if (subject.name === 'Éducation civique') {
         if (className !== '6ème' && className !== '5ème' && className !== '4ème' && className !== '3ème') {
+          return false;
+        }
+      }
+      // Espagnol (LV2) : enseigné à partir de la classe de 4ème jusqu'en Terminale
+      if (subject.name === 'Espagnol') {
+        if (className === '6ème' || className === '5ème') {
           return false;
         }
       }
@@ -664,6 +668,12 @@ export default function App() {
     setSelectedMath1ereSPart('all');
     setSelectedEconomie1erePart('all');
     setSelectedEconomieTlePart('all');
+    setSelectedAnglais4emePart('all');
+    setSelectedEspagnol4emePart('all');
+    setSelectedEspagnol3emePart('all');
+    setSelectedEspagnol2ndePart('all');
+    setSelectedEspagnol1erePart('all');
+    setSelectedEspagnolTlePart('all');
     setScreen('content');
   };
 
@@ -1444,6 +1454,26 @@ export default function App() {
       return COURSES_ECONOMIE_1ERE;
     }
 
+    // Matière Espagnol (LV2 : de la 4ème à la Terminale selon le niveau officiel de chaque classe)
+    if (selectedSubject === 'Espagnol') {
+      if (selectedClass === '4ème') {
+        return COURSES_ESPAGNOL_4EME;
+      }
+      if (selectedClass === '3ème') {
+        return COURSES_ESPAGNOL_3EME;
+      }
+      if (selectedClass === 'Seconde' || selectedClass === '2nde') {
+        return COURSES_ESPAGNOL_2NDE;
+      }
+      if (selectedClass === 'Première' || selectedClass === '1ère') {
+        return COURSES_ESPAGNOL_1ERE;
+      }
+      if (selectedClass === 'Terminale' || selectedClass === 'Tle') {
+        return COURSES_ESPAGNOL_TLE;
+      }
+      return COURSES_ESPAGNOL_4EME;
+    }
+
     // Autres matières
     return [
       {
@@ -1569,7 +1599,8 @@ export default function App() {
       (selectedAnglaisPart === 'partie-1' && (item.badge?.includes('Modaux') || item.badge?.includes('Partie 1'))) ||
       (selectedAnglaisPart === 'partie-2' && (item.badge?.includes('Quotidien') || item.badge?.includes('Partie 2'))) ||
       (selectedAnglaisPart === 'partie-3' && (item.badge?.includes('Orthographe') || item.badge?.includes('Partie 3'))) ||
-      (selectedAnglaisPart === 'partie-4' && (item.badge?.includes('Méthodologie') || item.badge?.includes('Partie 4')));
+      (selectedAnglaisPart === 'partie-4' && (item.badge?.includes('Méthodologie') || item.badge?.includes('Partie 4'))) ||
+      (selectedAnglaisPart === 'verbes' && item.id.includes('verbes-'));
     const matchesAnglais4emePart =
       selectedSubject !== 'Anglais' ||
       selectedClass !== '4ème' ||
@@ -1578,7 +1609,8 @@ export default function App() {
       (selectedAnglais4emePart === 'part-1' && (item.badge?.includes('Part 1') || item.badge?.includes('Noms & Déterminants'))) ||
       (selectedAnglais4emePart === 'part-2' && (item.badge?.includes('Part 2') || item.badge?.includes('Passé, Futur & Question Tags'))) ||
       (selectedAnglais4emePart === 'part-3' && (item.badge?.includes('Part 3') || item.badge?.includes('Modaux, Relatives & Passif'))) ||
-      (selectedAnglais4emePart === 'part-4' && (item.badge?.includes('Part 4') || item.badge?.includes('Thèmes, Culture & Examen')));
+      (selectedAnglais4emePart === 'part-4' && (item.badge?.includes('Part 4') || item.badge?.includes('Thèmes, Culture & Examen'))) ||
+      (selectedAnglais4emePart === 'verbes' && item.id.includes('verbes-'));
     const matchesMathChapter =
       selectedSubject !== 'Mathématiques' ||
       selectedClass !== '6ème' ||
@@ -1778,7 +1810,8 @@ export default function App() {
       (selectedAnglais2ndePart === 'quantifiers' && (item.badge?.includes('Quantifieurs') || item.badge?.includes('Noms & Déterminants'))) ||
       (selectedAnglais2ndePart === 'modals' && (item.badge?.includes('Modaux') || item.badge?.includes('Modal Perfects'))) ||
       (selectedAnglais2ndePart === 'grammar' && (item.badge?.includes('Grammaire') || item.badge?.includes('Passif'))) ||
-      (selectedAnglais2ndePart === 'spelling' && (item.badge?.includes('Orthographe') || item.badge?.includes('Verbes irréguliers')));
+      (selectedAnglais2ndePart === 'spelling' && (item.badge?.includes('Orthographe') || item.badge?.includes('Verbes irréguliers'))) ||
+      (selectedAnglais2ndePart === 'verbes' && item.id.includes('verbes-'));
     const matchesAnglais1erePart =
       selectedSubject !== 'Anglais' ||
       (selectedClass !== 'Première' && selectedClass !== '1ère') ||
@@ -1788,7 +1821,8 @@ export default function App() {
       (selectedAnglais1erePart === 'grammar' && item.badge?.includes('Grammaire & Structures')) ||
       (selectedAnglais1erePart === 'themes' && item.badge?.includes('Thématiques & Vocabulaire')) ||
       (selectedAnglais1erePart === 'writing' && item.badge?.includes('Expression Écrite')) ||
-      (selectedAnglais1erePart === 'exam' && item.badge?.includes('Phonologie & Évaluation'));
+      (selectedAnglais1erePart === 'exam' && item.badge?.includes('Phonologie & Évaluation')) ||
+      (selectedAnglais1erePart === 'verbes' && item.id.includes('verbes-'));
     const matchesAnglaisTlePart =
       selectedSubject !== 'Anglais' ||
       (selectedClass !== 'Terminale' && selectedClass !== 'Tle') ||
@@ -1797,7 +1831,8 @@ export default function App() {
       (selectedAnglaisTlePart === 'grammar' && item.badge?.includes('Grammaire du Bac')) ||
       (selectedAnglaisTlePart === 'themes' && item.badge?.includes('Thématiques & Vocabulaire')) ||
       (selectedAnglaisTlePart === 'phonology' && item.badge?.includes('Phonologie & Prononciation')) ||
-      (selectedAnglaisTlePart === 'methodology' && item.badge?.includes('Épreuves & Méthodologie Bac'));
+      (selectedAnglaisTlePart === 'methodology' && item.badge?.includes('Épreuves & Méthodologie Bac')) ||
+      (selectedAnglaisTlePart === 'verbes' && item.id.includes('verbes-'));
     const matchesFrancaisTlePart =
       selectedSubject !== 'Français' ||
       (selectedClass !== 'Terminale' && selectedClass !== 'Tle') ||
@@ -1961,18 +1996,67 @@ export default function App() {
       (selectedClass !== 'Première' && selectedClass !== '1ère') ||
       activeTab !== 'cours' ||
       selectedEconomie1erePart === 'all' ||
-      (selectedEconomie1erePart === 'part-1' && item.badge?.includes('Partie 1')) ||
-      (selectedEconomie1erePart === 'part-2' && item.badge?.includes('Partie 2')) ||
-      (selectedEconomie1erePart === 'part-3' && item.badge?.includes('Partie 3'));
+      (selectedEconomie1erePart === 'chap-1' && item.badge?.startsWith('Chapitre I •')) ||
+      (selectedEconomie1erePart === 'chap-2' && item.badge?.startsWith('Chapitre II •')) ||
+      (selectedEconomie1erePart === 'chap-3' && item.badge?.startsWith('Chapitre III •')) ||
+      (selectedEconomie1erePart === 'chap-4' && item.badge?.startsWith('Chapitre IV •')) ||
+      (selectedEconomie1erePart === 'chap-5' && item.badge?.startsWith('Chapitre V •')) ||
+      (selectedEconomie1erePart === 'chap-6' && item.badge?.startsWith('Chapitre VI •')) ||
+      (selectedEconomie1erePart === 'chap-7' && item.badge?.startsWith('Chapitre VII •'));
     const matchesEconomieTlePart =
       selectedSubject !== 'Économie' ||
       (selectedClass !== 'Terminale' && selectedClass !== 'Tle') ||
       activeTab !== 'cours' ||
       selectedEconomieTlePart === 'all' ||
-      (selectedEconomieTlePart === 'part-1' && item.badge?.includes('Partie 1')) ||
-      (selectedEconomieTlePart === 'part-2' && item.badge?.includes('Partie 2')) ||
-      (selectedEconomieTlePart === 'part-3' && item.badge?.includes('Partie 3'));
-    return matchesTab && matchesSearch && matchesCiviqueChapter && matchesHistoirePart && matchesHistoire5emePart && matchesHistoire4emePart && matchesHistoire3emePart && matchesGeographiePart && matchesGeographie5emePart && matchesGeographie4emePart && matchesGeographie3emePart && matchesAnglaisPart && matchesAnglais4emePart && matchesMathChapter && matchesSvt5emeTheme && matchesSvt4emeTheme && matchesSvt3emeTheme && matchesCivique4emePart && matchesCivique3emePart && matchesFrancais3emePart && matchesMath4emePart && matchesMath5emePart && matchesMath3emeTheme && matchesPc4emeTheme && matchesPc3emeTheme && matchesSvt2ndeTheme && matchesHistoire1erePart && matchesFrancais2ndeModule && matchesHistoire2ndePart && matchesGeographie2ndePart && matchesPc2ndeSPart && matchesPc2ndeLPart && matchesMath2ndeLPart && matchesAnglais2ndePart && matchesAnglais1erePart && matchesAnglaisTlePart && matchesFrancaisTlePart && matchesHistoireTlePart && matchesGeographieTlePart && matchesSvtTleSPart && matchesSvtTleLPart && matchesMathTleSPart && matchesMathTleLPart && matchesPcTleSPart && matchesPcTleLPart && matchesFrancais1erePart && matchesPhilo1erePart && matchesSvt1ereS2Part && matchesMath1ereLPart && matchesMath1ereSPart && matchesGeographie1erePart && matchesPc1ereLPart && matchesPc1ereSPart && matchesEconomie1erePart && matchesEconomieTlePart;
+      (selectedEconomieTlePart === 'chap-1' && item.badge?.startsWith('Chapitre I •')) ||
+      (selectedEconomieTlePart === 'chap-2' && item.badge?.startsWith('Chapitre II •')) ||
+      (selectedEconomieTlePart === 'chap-3' && item.badge?.startsWith('Chapitre III •')) ||
+      (selectedEconomieTlePart === 'chap-4' && item.badge?.startsWith('Chapitre IV •')) ||
+      (selectedEconomieTlePart === 'chap-5' && item.badge?.startsWith('Chapitre V •')) ||
+      (selectedEconomieTlePart === 'chap-6' && item.badge?.startsWith('Chapitre VI •')) ||
+      (selectedEconomieTlePart === 'chap-7' && item.badge?.startsWith('Chapitre VII •')) ||
+      (selectedEconomieTlePart === 'chap-8' && item.badge?.startsWith('Chapitre VIII •'));
+    const matchesEspagnol4emePart =
+      selectedSubject !== 'Espagnol' ||
+      selectedClass !== '4ème' ||
+      activeTab !== 'cours' ||
+      selectedEspagnol4emePart === 'all' ||
+      (selectedEspagnol4emePart === 'chap-1' && item.badge?.startsWith('Chapitre I •')) ||
+      (selectedEspagnol4emePart === 'chap-2' && item.badge?.startsWith('Chapitre II •')) ||
+      (selectedEspagnol4emePart === 'chap-3' && item.badge?.startsWith('Chapitre III •'));
+    const matchesEspagnol3emePart =
+      selectedSubject !== 'Espagnol' ||
+      selectedClass !== '3ème' ||
+      activeTab !== 'cours' ||
+      selectedEspagnol3emePart === 'all' ||
+      (selectedEspagnol3emePart === 'chap-1' && item.badge?.startsWith('Chapitre I •')) ||
+      (selectedEspagnol3emePart === 'chap-2' && item.badge?.startsWith('Chapitre II •')) ||
+      (selectedEspagnol3emePart === 'chap-3' && item.badge?.startsWith('Chapitre III •'));
+    const matchesEspagnol2ndePart =
+      selectedSubject !== 'Espagnol' ||
+      (selectedClass !== 'Seconde' && selectedClass !== '2nde') ||
+      activeTab !== 'cours' ||
+      selectedEspagnol2ndePart === 'all' ||
+      (selectedEspagnol2ndePart === 'chap-1' && item.badge?.startsWith('Chapitre I •')) ||
+      (selectedEspagnol2ndePart === 'chap-2' && item.badge?.startsWith('Chapitre II •')) ||
+      (selectedEspagnol2ndePart === 'chap-3' && item.badge?.startsWith('Chapitre III •'));
+    const matchesEspagnol1erePart =
+      selectedSubject !== 'Espagnol' ||
+      (selectedClass !== 'Première' && selectedClass !== '1ère') ||
+      activeTab !== 'cours' ||
+      selectedEspagnol1erePart === 'all' ||
+      (selectedEspagnol1erePart === 'chap-1' && item.badge?.startsWith('Chapitre I •')) ||
+      (selectedEspagnol1erePart === 'chap-2' && item.badge?.startsWith('Chapitre II •')) ||
+      (selectedEspagnol1erePart === 'chap-3' && item.badge?.startsWith('Chapitre III •'));
+    const matchesEspagnolTlePart =
+      selectedSubject !== 'Espagnol' ||
+      (selectedClass !== 'Terminale' && selectedClass !== 'Tle') ||
+      activeTab !== 'cours' ||
+      selectedEspagnolTlePart === 'all' ||
+      (selectedEspagnolTlePart === 'chap-1' && item.badge?.startsWith('Chapitre I •')) ||
+      (selectedEspagnolTlePart === 'chap-2' && item.badge?.startsWith('Chapitre II •')) ||
+      (selectedEspagnolTlePart === 'chap-3' && item.badge?.startsWith('Chapitre III •'));
+    return matchesTab && matchesSearch && matchesCiviqueChapter && matchesHistoirePart && matchesHistoire5emePart && matchesHistoire4emePart && matchesHistoire3emePart && matchesGeographiePart && matchesGeographie5emePart && matchesGeographie4emePart && matchesGeographie3emePart && matchesAnglaisPart && matchesAnglais4emePart && matchesMathChapter && matchesSvt5emeTheme && matchesSvt4emeTheme && matchesSvt3emeTheme && matchesCivique4emePart && matchesCivique3emePart && matchesFrancais3emePart && matchesMath4emePart && matchesMath5emePart && matchesMath3emeTheme && matchesPc4emeTheme && matchesPc3emeTheme && matchesSvt2ndeTheme && matchesHistoire1erePart && matchesFrancais2ndeModule && matchesHistoire2ndePart && matchesGeographie2ndePart && matchesPc2ndeSPart && matchesPc2ndeLPart && matchesMath2ndeLPart && matchesAnglais2ndePart && matchesAnglais1erePart && matchesAnglaisTlePart && matchesFrancaisTlePart && matchesHistoireTlePart && matchesGeographieTlePart && matchesSvtTleSPart && matchesSvtTleLPart && matchesMathTleSPart && matchesMathTleLPart && matchesPcTleSPart && matchesPcTleLPart && matchesFrancais1erePart && matchesPhilo1erePart && matchesSvt1ereS2Part && matchesMath1ereLPart && matchesMath1ereSPart && matchesGeographie1erePart && matchesPc1ereLPart && matchesPc1ereSPart && matchesEconomie1erePart && matchesEconomieTlePart && matchesEspagnol4emePart && matchesEspagnol3emePart && matchesEspagnol2ndePart && matchesEspagnol1erePart && matchesEspagnolTlePart;
   });
 
   // ÉCRAN 1 : ACCUEIL PLEIN ÉCRAN AVEC EMOJIS FLOTTANTS (STYLE ÉCOLE ET CAHIER)
@@ -1997,41 +2081,28 @@ export default function App() {
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') handleEnterApp();
         }}
-        className="fixed inset-0 z-50 w-screen h-screen flex flex-col items-center justify-between bg-gradient-to-br from-blue-950 via-indigo-950 to-slate-950 text-white select-none overflow-y-auto cursor-pointer p-4 sm:p-6 outline-none touch-pan-y"
+        className="fixed inset-0 z-50 w-screen h-screen flex flex-col items-center justify-between bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white select-none overflow-y-auto cursor-pointer p-4 sm:p-6 outline-none touch-pan-y"
       >
-        {/* Cercles diffus d'ambiance lumineuse */}
-        <div className="absolute w-[500px] h-[500px] rounded-full bg-blue-600/20 blur-3xl -top-24 -left-24 pointer-events-none" />
-        <div className="absolute w-[450px] h-[450px] rounded-full bg-indigo-600/20 blur-3xl -bottom-24 -right-24 pointer-events-none" />
+        {/* Ruban tricolore discret au sommet de l'écran d'accueil */}
+        <div className="absolute top-0 left-0 right-0 h-1 flex pointer-events-none">
+          <div className="flex-1 bg-emerald-500" />
+          <div className="flex-1 bg-amber-400" />
+          <div className="flex-1 bg-rose-500" />
+        </div>
 
-        {/* EMOJIS FLOTTANTS DE STYLE ÉCOLE ET CAHIER */}
-        {FLOATING_SCHOOL_EMOJIS.map((item, idx) => (
-          <div
-            key={idx}
-            className={`absolute pointer-events-none floating-emoji select-none ${item.size} ${item.opacity}`}
-            style={{
-              top: item.top,
-              left: item.left,
-              animationDelay: item.delay,
-              animationDuration: item.duration,
-            }}
-          >
-            {item.emoji}
-          </div>
-        ))}
-
-        {/* Barre du haut discrète sur l'accueil : Télécharger l'App avec son icône, WhatsApp Ibkane IA & Partage */}
-        <div className="relative z-20 w-full max-w-5xl flex items-center justify-between pt-1">
+        {/* Barre du haut discrète sur l'accueil : Télécharger l'App, WhatsApp Assistance & Partage */}
+        <div className="relative z-20 w-full max-w-5xl flex items-center justify-between pt-2">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl overflow-hidden shadow-md shrink-0 border border-white/20">
               <AppIcon className="w-full h-full" />
             </div>
-            <span className="font-black text-sm tracking-tight text-white/90">Kaay Jang</span>
+            <span className="font-black text-sm tracking-tight text-white/95">Kaay Jang</span>
           </div>
 
           <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()} onTouchEnd={(e) => e.stopPropagation()}>
             <button
               onClick={() => setIsInstallModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:bg-white/30 backdrop-blur-md text-white font-bold text-xs transition border border-white/20 shadow-xs cursor-pointer active:scale-95"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/12 hover:bg-white/22 active:bg-white/30 text-white font-bold text-xs transition border border-white/20 shadow-xs cursor-pointer active:scale-95"
               title="Télécharger l'application native Kaay Jang"
             >
               <AppIcon className="w-4 h-4 rounded-xs shrink-0" />
@@ -2039,14 +2110,14 @@ export default function App() {
             </button>
 
             <a
-              href="https://wa.me/221707753776?text=Bonjour%20Ibkane%20IA%2C%20je%20vous%20contacte%20depuis%20l%27application%20Kaay%20Jang"
+              href="https://wa.me/221707753776?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20l%27application%20Kaay%20Jang"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-bold text-xs transition shadow-xs cursor-pointer active:scale-95"
-              title="Discussion directe avec Ibkane IA sur WhatsApp (70 775 37 76)"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-xs transition shadow-xs cursor-pointer active:scale-95"
+              title="Assistance directe sur WhatsApp (70 775 37 76)"
             >
               <MessageCircle className="w-3.5 h-3.5 fill-white shrink-0" />
-              <span className="hidden sm:inline">WhatsApp Ibkane IA</span>
+              <span className="hidden sm:inline">Assistance WhatsApp</span>
               <span className="sm:hidden font-mono text-[11px]">70 775 37 76</span>
             </a>
 
@@ -2060,22 +2131,30 @@ export default function App() {
           </div>
         </div>
 
-        {/* CONTENU CENTRAL : UNIQUEMENT LE GROUPE DE MOTS "Bienvenue dans Kaay jang" + BOUTON D'ACCÈS CLAIR */}
+        {/* CONTENU CENTRAL ÉPURÉ : "Bienvenue dans Kaay jang" + BOUTON D'ACCÈS */}
         <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 max-w-4xl mx-auto my-auto py-8">
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-tight welcome-title-glow text-white drop-shadow-2xl">
+          <div className="mb-5 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shadow-xl border border-white/20">
+            <AppIcon className="w-full h-full" />
+          </div>
+
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-tight text-white">
             Bienvenue dans Kaay jang
           </h1>
+
+          <p className="mt-4 text-sm sm:text-base text-slate-300 font-medium max-w-xl">
+            Programme scolaire officiel du Sénégal de la 6ème à la Terminale : cours intégraux, exercices corrigés et ressources d'examen.
+          </p>
 
           <div className="mt-8 flex flex-col items-center gap-3">
             <button
               onClick={handleEnterApp}
               onTouchEnd={handleEnterApp}
-              className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-95 text-white font-black text-sm sm:text-base shadow-2xl border border-white/25 flex items-center gap-2 cursor-pointer transition animate-bounce"
+              className="px-7 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-black text-sm sm:text-base shadow-xl border border-white/20 flex items-center gap-2 cursor-pointer transition"
             >
               <span>Accéder aux cours et classes</span>
               <ChevronRight className="w-5 h-5 stroke-[3]" />
             </button>
-            <span className="text-blue-200/90 text-xs sm:text-sm font-semibold">
+            <span className="text-slate-300/80 text-xs sm:text-sm font-medium">
               Touchez avec un doigt ou faites défiler pour continuer →
             </span>
           </div>
@@ -2089,22 +2168,22 @@ export default function App() {
     );
   };
 
-  // PAGE APRÈS L'ÉCRAN D'ACCUEIL : CHOIX DU CYCLE ET DE LA CLASSE (EXPÉRIENCE NATIVE ULTRA-FLUIDE)
+  // PAGE APRÈS L'ÉCRAN D'ACCUEIL : CHOIX DU CYCLE ET DE LA CLASSE
   const renderChooseClass = () => {
     // Liste des classes pour la recherche globale
     const allClassesList = [
-      { category: 'Collège' as Category, name: '6ème', series: null, title: 'Classe de 6ème', cycle: 'Collège', badge: "Cycle d'adaptation", tags: ['Maths', 'SVT', 'Français', 'Anglais', 'Histoire-Géo', '11 matières'], desc: 'Découverte du collège, méthodes de travail et consolidation des matières fondamentales.' },
-      { category: 'Collège' as Category, name: '5ème', series: null, title: 'Classe de 5ème', cycle: 'Collège', badge: 'Cycle central', tags: ['SVT (18 leçons complètes)', 'Maths', 'Français', 'Anglais', '11 matières'], desc: 'Approfondissement des sciences naturelles, du vivant et mathématiques fondamentales.' },
-      { category: 'Collège' as Category, name: '4ème', series: null, title: 'Classe de 4ème', cycle: 'Collège', badge: 'Sciences & Langues', tags: ['Physique-Chimie', 'SVT Géologie', 'Anglais (30 leçons)', 'Maths'], desc: 'Introduction officielle de la Physique-Chimie et renforcement linguistique.' },
-      { category: 'Collège' as Category, name: '3ème', series: null, title: 'Classe de 3ème', cycle: 'Collège', badge: '🏆 Examen du BFEM', isExam: true, tags: ['Diplôme du Brevet (BFEM)', 'Annales & Fiches', 'Toutes matières'], desc: 'Année charnière d’examen national ! Préparation complète au Brevet de fin d’études moyennes.' },
-      { category: 'Lycée' as Category, name: 'Seconde', series: 'S' as Series, title: '2nde S (Scientifique)', cycle: 'Lycée', badge: 'Tronc commun S', tags: ['Mathématiques', 'Physique-Chimie', 'SVT', 'Français', 'Anglais'], desc: 'Bases solides en sciences exactes et expérimentales pour orienter vers 1ère S1 ou S2.' },
-      { category: 'Lycée' as Category, name: 'Seconde', series: 'L' as Series, title: '2nde L (Littéraire)', cycle: 'Lycée', badge: 'Tronc commun L', tags: ['Français renforcé', 'Histoire-Géo', 'Anglais', 'Maths L', 'SVT L'], desc: 'Excellence en expression écrite, analyse littéraire, langues vivantes et sciences humaines.' },
-      { category: 'Lycée' as Category, name: 'Première', series: 'S2' as Series, title: '1ère S2 (Sciences Expérimentales)', cycle: 'Lycée', badge: 'Sciences Biologiques & PC', tags: ['SVT (28 leçons complètes)', 'Physique-Chimie', 'Mathématiques'], desc: 'Programme intégral SVT (Biologie & Géologie sénégalaise), Physique-Chimie et Maths.' },
-      { category: 'Lycée' as Category, name: 'Première', series: 'S1' as Series, title: '1ère S1 (Sciences Exactes)', cycle: 'Lycée', badge: 'Maths & Physique avancées', tags: ['Mathématiques approfondies', 'Sciences Physiques', 'SVT'], desc: 'Haut niveau d’abstraction mathématique et mécanique physique rigoureuse.' },
-      { category: 'Lycée' as Category, name: 'Première', series: 'L1' as Series, title: '1ère L1 (Langues, Lettres & Éco)', cycle: 'Lycée', badge: 'Lettres, Langues & Économie', tags: ['Français approfondi', 'Économie (7 leçons)', 'Littérature', 'Langues vivantes', 'Philosophie'], desc: 'Culture classique, sciences économiques, critique littéraire et renforcement polyglotte.' },
-      { category: 'Lycée' as Category, name: 'Première', series: 'L2' as Series, title: '1ère L2 (Sciences Humaines & Éco)', cycle: 'Lycée', badge: 'Sciences Sociales, Histoire & Éco', tags: ['Histoire-Géographie', 'Économie (7 leçons)', 'Sciences Humaines', 'Philosophie', 'Lettres'], desc: 'Étude des dynamiques économiques, historiques, spatiales, sociologiques et littéraires.' },
-      { category: 'Lycée' as Category, name: 'Terminale', series: 'S' as Series, title: 'Terminale S (Baccalauréat Scientifique)', cycle: 'Lycée', badge: '🎓 Examen du Bac S (S1/S2)', isExam: true, tags: ['Baccalauréat Scientifique', 'Maths S', 'PC', 'SVT S', 'Philo'], desc: 'Objectif Bac S : Maîtrise des programmes officiels complets avec sujets et corrigés.' },
-      { category: 'Lycée' as Category, name: 'Terminale', series: 'L' as Series, title: 'Terminale L (Baccalauréat Littéraire & Éco)', cycle: 'Lycée', badge: '🎓 Examen du Bac L (L1/L2)', isExam: true, tags: ['Baccalauréat Littéraire', 'Économie (8 leçons Bac)', 'Philosophie', 'Littérature', 'Histoire-Géo'], desc: 'Objectif Bac L : Philosophie, Économie, dissertation, commentaire littéraire et grand oral.' }
+      { category: 'Collège' as Category, name: '6ème', series: null, title: 'Classe de 6ème', cycle: 'Collège', badge: "Cycle d'adaptation", tags: ['Maths', 'SVT', 'Français', 'Anglais', 'Histoire-Géo', '9 matières'], desc: 'Découverte du collège, méthodes de travail et consolidation des matières fondamentales.' },
+      { category: 'Collège' as Category, name: '5ème', series: null, title: 'Classe de 5ème', cycle: 'Collège', badge: 'Cycle central', tags: ['SVT (18 leçons complètes)', 'Maths', 'Français', 'Anglais +240 verbes', '9 matières'], desc: 'Approfondissement des sciences naturelles, du vivant, des mathématiques et des langues.' },
+      { category: 'Collège' as Category, name: '4ème', series: null, title: 'Classe de 4ème', cycle: 'Collège', badge: 'Sciences & Langues (LV2)', tags: ['Physique-Chimie', 'Espagnol (LV2)', 'Anglais (+240 verbes)', 'SVT Géologie', 'Maths'], desc: 'Introduction officielle de la Physique-Chimie et de l’Espagnol LV2.' },
+      { category: 'Collège' as Category, name: '3ème', series: null, title: 'Classe de 3ème', cycle: 'Collège', badge: '🏆 Examen du BFEM', isExam: true, tags: ['Diplôme du Brevet (BFEM)', 'Espagnol BFEM', 'Anglais (+240 verbes)', 'Toutes matières'], desc: 'Année charnière d’examen national ! Préparation complète au Brevet de fin d’études moyennes.' },
+      { category: 'Lycée' as Category, name: 'Seconde', series: 'S' as Series, title: '2nde S (Scientifique)', cycle: 'Lycée', badge: 'Tronc commun S', tags: ['Mathématiques', 'Physique-Chimie', 'SVT', 'Anglais', 'Espagnol'], desc: 'Bases solides en sciences exactes et expérimentales pour orienter vers 1ère S1 ou S2.' },
+      { category: 'Lycée' as Category, name: 'Seconde', series: 'L' as Series, title: '2nde L (Littéraire)', cycle: 'Lycée', badge: 'Tronc commun L', tags: ['Français renforcé', 'Histoire-Géo', 'Anglais', 'Espagnol (LV2)', 'Maths L'], desc: 'Excellence en expression écrite, analyse littéraire, langues vivantes et sciences humaines.' },
+      { category: 'Lycée' as Category, name: 'Première', series: 'S2' as Series, title: '1ère S2 (Sciences Expérimentales)', cycle: 'Lycée', badge: 'Sciences Biologiques & PC', tags: ['SVT (28 leçons complètes)', 'Physique-Chimie', 'Maths', 'Anglais & Espagnol'], desc: 'Programme intégral SVT (Biologie & Géologie sénégalaise), Physique-Chimie et Maths.' },
+      { category: 'Lycée' as Category, name: 'Première', series: 'S1' as Series, title: '1ère S1 (Sciences Exactes)', cycle: 'Lycée', badge: 'Maths & Physique avancées', tags: ['Mathématiques approfondies', 'Sciences Physiques', 'SVT', 'Langues'], desc: 'Haut niveau d’abstraction mathématique et mécanique physique rigoureuse.' },
+      { category: 'Lycée' as Category, name: 'Première', series: 'L1' as Series, title: '1ère L1 (Langues, Lettres & Éco)', cycle: 'Lycée', badge: 'Lettres, Langues & Économie', tags: ['Français approfondi', 'Économie (7 chapitres)', 'Espagnol', 'Anglais', 'Philosophie'], desc: 'Culture classique, sciences économiques, critique littéraire et renforcement polyglotte.' },
+      { category: 'Lycée' as Category, name: 'Première', series: 'L2' as Series, title: '1ère L2 (Sciences Humaines & Éco)', cycle: 'Lycée', badge: 'Sciences Sociales, Histoire & Éco', tags: ['Histoire-Géographie', 'Économie (7 chapitres)', 'Espagnol', 'Philosophie', 'Lettres'], desc: 'Étude des dynamiques économiques, historiques, spatiales, sociologiques et littéraires.' },
+      { category: 'Lycée' as Category, name: 'Terminale', series: 'S' as Series, title: 'Terminale S (Baccalauréat Scientifique)', cycle: 'Lycée', badge: '🎓 Examen du Bac S (S1/S2)', isExam: true, tags: ['Baccalauréat Scientifique', 'Maths S', 'PC', 'SVT S', 'Anglais & Espagnol'], desc: 'Objectif Bac S : Maîtrise des programmes officiels complets avec sujets et corrigés.' },
+      { category: 'Lycée' as Category, name: 'Terminale', series: 'L' as Series, title: 'Terminale L (Baccalauréat Littéraire & Éco)', cycle: 'Lycée', badge: '🎓 Examen du Bac L (L1/L2)', isExam: true, tags: ['Baccalauréat Littéraire', 'Économie (8 chapitres Bac)', 'Espagnol Bac', 'Philosophie', 'Histoire-Géo'], desc: 'Objectif Bac L : Philosophie, Économie, Espagnol, littérature, histoire-géo et méthodologie.' }
     ];
 
     const isSearching = classSearchQuery.trim().length > 0;
@@ -2120,7 +2199,7 @@ export default function App() {
 
     return (
       <div className="w-full max-w-5xl mx-auto px-2 sm:px-4 py-3 sm:py-5">
-        {/* 1. Grand Bandeau d'en-tête immersif officiel du Sénégal */}
+        {/* 1. Grand Bandeau d'en-tête officiel du Sénégal */}
         <div className="relative mb-6 rounded-3xl bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white p-5 sm:p-7 shadow-xl overflow-hidden border border-blue-900/60">
           {/* Ruban tricolore officiel du Sénégal (Vert, Jaune, Rouge) */}
           <div className="absolute top-0 left-0 right-0 h-1.5 flex">
@@ -2129,13 +2208,9 @@ export default function App() {
             <div className="flex-1 bg-rose-500" />
           </div>
 
-          {/* Halos lumineux d'ambiance */}
-          <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-blue-500/15 blur-3xl pointer-events-none" />
-          <div className="absolute -left-20 -top-20 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
-
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="space-y-2 max-w-2xl text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-blue-200 text-xs font-bold border border-white/15">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-blue-200 text-xs font-bold border border-white/15">
                 <span className="text-emerald-400">🇸🇳 Sénégal</span>
                 <span>•</span>
                 <span className="text-white font-extrabold">Programme Scolaire Officiel</span>
@@ -2146,27 +2221,27 @@ export default function App() {
                 Choisissez votre cycle &amp; votre classe
               </h2>
               <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
-                Accédez instantanément à tous les cours officiels, résumés de leçons, fiches méthodologiques et sujets d'examens (<strong>BFEM</strong> &amp; <strong>Baccalauréat</strong>) conformes aux exigences du Ministère de l'Éducation Nationale.
+                Accédez instantanément à tous les cours officiels, leçons intégrales, fiches méthodologiques et sujets d'examens (<strong>BFEM</strong> &amp; <strong>Baccalauréat</strong>) conformes aux exigences du Ministère de l'Éducation Nationale.
               </p>
             </div>
 
             {/* Raccourcis d'actions rapides intégrés dans le bandeau */}
             <div className="flex flex-wrap md:flex-col gap-2 shrink-0">
               <a
-                href="https://wa.me/221707753776?text=Bonjour%20Ibkane%20IA%2C%20j%27ai%20besoin%20d%27aide%20sur%20l%27application%20Kaay%20Jang"
+                href="https://wa.me/221707753776?text=Bonjour%2C%20j%27ai%20besoin%20d%27aide%20sur%20l%27application%20Kaay%20Jang"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-extrabold text-xs transition shadow-sm cursor-pointer active:scale-95"
-                title="Discuter directement avec Ibkane IA sur WhatsApp (70 775 37 76)"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-extrabold text-xs transition shadow-sm cursor-pointer active:scale-95"
+                title="Assistance directe sur WhatsApp (70 775 37 76)"
               >
                 <MessageCircle className="w-4 h-4 fill-white shrink-0" />
-                <span>WhatsApp Ibkane IA (70 775 37 76)</span>
+                <span>Assistance WhatsApp (70 775 37 76)</span>
               </a>
 
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setIsInstallModalOpen(true)}
-                  className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:bg-white/30 backdrop-blur-md text-white font-bold text-xs transition border border-white/20 shadow-xs cursor-pointer active:scale-95"
+                  className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:bg-white/30 text-white font-bold text-xs transition border border-white/20 shadow-xs cursor-pointer active:scale-95"
                   title="Télécharger l'application native Kaay Jang"
                 >
                   <AppIcon className="w-4 h-4 rounded-xs shrink-0" />
@@ -2220,20 +2295,20 @@ export default function App() {
         </div>
 
         {/* 2. RECHERCHE RAPIDE DIRECTE DE CLASSE */}
-        <div className="mb-6 bg-white p-3 sm:p-4 rounded-2xl border border-gray-200 shadow-xs">
+        <div className="mb-6 bg-white dark:bg-slate-900 p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
           <div className="relative">
-            <Search className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={classSearchQuery}
               onChange={(e) => setClassSearchQuery(e.target.value)}
               placeholder="Rechercher rapidement une classe (ex: 3ème, Terminale S, 1ère S2, 6ème, 2nde L...)"
-              className="w-full pl-10 sm:pl-11 pr-10 py-2.5 text-xs sm:text-sm rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:outline-none focus:border-blue-600 transition"
+              className="w-full pl-10 sm:pl-11 pr-10 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-blue-600 transition"
             />
             {classSearchQuery && (
               <button
                 onClick={() => setClassSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs font-bold px-1.5 py-0.5 rounded-md bg-gray-100"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-300 hover:text-slate-700 text-xs font-bold px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-700 cursor-pointer"
               >
                 ✕
               </button>
@@ -2245,28 +2320,28 @@ export default function App() {
         {isSearching ? (
           <div className="mb-8">
             <div className="flex items-center justify-between mb-3 text-left">
-              <h3 className="text-sm font-extrabold text-gray-900 uppercase tracking-wide">
+              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wide">
                 Résultats pour "{classSearchQuery}" ({searchFilteredClasses.length} classe{searchFilteredClasses.length > 1 ? 's' : ''})
               </h3>
               <button
                 onClick={() => setClassSearchQuery('')}
-                className="text-xs text-blue-600 font-bold hover:underline"
+                className="text-xs text-blue-600 dark:text-blue-400 font-bold hover:underline cursor-pointer"
               >
                 Effacer la recherche
               </button>
             </div>
 
             {searchFilteredClasses.length === 0 ? (
-              <div className="p-8 text-center bg-white rounded-2xl border border-dashed border-gray-300">
-                <p className="text-sm font-bold text-gray-600">
+              <div className="p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+                <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
                   Aucune classe ne correspond à "{classSearchQuery}".
                 </p>
-                <p className="text-xs text-gray-400 mt-1">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                   Essayez de chercher par exemple : <strong>6ème</strong>, <strong>3ème</strong>, <strong>2nde S</strong>, <strong>1ère S2</strong> ou <strong>Terminale S</strong>.
                 </p>
                 <button
                   onClick={() => setClassSearchQuery('')}
-                  className="mt-3 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold"
+                  className="mt-3 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer"
                 >
                   Voir tous les cycles
                 </button>
@@ -2281,41 +2356,41 @@ export default function App() {
                       onClick={() => handleSaveAndSelectClass(item.category, item.name, item.series)}
                       className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
                         isSaved
-                          ? 'bg-blue-50/90 border-blue-600 shadow-md ring-4 ring-blue-500/15'
-                          : 'bg-white border-gray-200 hover:border-blue-400 hover:shadow-md'
+                          ? 'bg-blue-50/90 dark:bg-blue-950/50 border-blue-600 dark:border-blue-500 shadow-md ring-4 ring-blue-500/15'
+                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md'
                       }`}
                     >
                       <div>
                         <div className="flex items-center justify-between mb-2">
                           <span className={`text-[11px] font-black px-2.5 py-0.5 rounded-full ${
                             item.isExam
-                              ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                              : 'bg-blue-100 text-blue-800'
+                              ? 'bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700'
+                              : 'bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300'
                           }`}>
                             {item.badge}
                           </span>
                           {isSaved && (
-                            <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                            <span className="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/70 px-2 py-0.5 rounded-full flex items-center gap-1">
                               <CheckCircle2 className="w-3 h-3" /> Active
                             </span>
                           )}
                         </div>
-                        <h4 className="text-lg font-black text-gray-900 group-hover:text-blue-600 transition-colors">
+                        <h4 className="text-lg font-black text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                           {item.title}
                         </h4>
-                        <p className="text-xs text-gray-500 mt-1 leading-relaxed">
+                        <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
                           {item.desc}
                         </p>
                         <div className="mt-3 flex flex-wrap gap-1">
                           {item.tags.slice(0, 3).map((tag) => (
-                            <span key={tag} className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
+                            <span key={tag} className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                               {tag}
                             </span>
                           ))}
                         </div>
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-black text-blue-600">
+                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-black text-blue-600 dark:text-blue-400">
                         <span>{item.cycle}</span>
                         <span className="flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                           <span>Accéder aux cours</span>
@@ -2330,40 +2405,42 @@ export default function App() {
           </div>
         ) : (
           <>
-            {/* 4. SÉLECTEUR DE CYCLE PRINCIPAL : ONGLETS SEGMENTÉS MODERNES & VISUELS */}
+            {/* 4. SÉLECTEUR DE CYCLE PRINCIPAL : ONGLETS SEGMENTÉS MODERNES */}
             <div className="mb-6">
               <div className="flex items-center justify-between mb-3 text-left">
                 <div className="flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center shadow-xs">
                     1
                   </span>
-                  <h3 className="text-sm sm:text-base font-extrabold text-gray-900 uppercase tracking-wide">
+                  <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white uppercase tracking-wide">
                     Étape 1 : Sélectionnez votre cycle d'études
                   </h3>
                 </div>
-                <span className="text-xs font-semibold text-gray-500 hidden sm:inline">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 hidden sm:inline">
                   Cliquez sur un cycle pour basculer
                 </span>
               </div>
 
-              {/* Barre d'onglets segmentés de haute précision */}
-              <div className="grid grid-cols-2 p-1.5 rounded-2xl bg-gray-200/80 border border-gray-300/70 mb-4 gap-1.5">
+              {/* Barre d'onglets segmentés épurée et tactile */}
+              <div className="grid grid-cols-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700/80 mb-4 gap-1.5" role="tablist" aria-label="Cycle scolaire">
                 <button
                   type="button"
+                  role="tab"
+                  aria-selected={selectedCategory === 'Collège'}
                   onClick={() => {
                     setSelectedCategory('Collège');
                     setSelectedSeries(null);
                   }}
-                  className={`py-3 px-3 sm:px-5 rounded-xl font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`min-h-[48px] py-2.5 px-3 sm:px-5 rounded-xl font-black text-xs sm:text-sm transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer ${
                     selectedCategory === 'Collège'
-                      ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25 ring-2 ring-blue-600'
-                      : 'text-gray-700 hover:text-gray-900 hover:bg-white/60'
+                      ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 shadow-sm ring-1 ring-slate-200/80 dark:ring-blue-500/40'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800'
                   }`}
                 >
                   <School className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                   <span>Cycle Moyen (Collège)</span>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold hidden md:inline ${
-                    selectedCategory === 'Collège' ? 'bg-white/20 text-white' : 'bg-gray-300 text-gray-700'
+                    selectedCategory === 'Collège' ? 'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300' : 'bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                   }`}>
                     6e à 3e • BFEM
                   </span>
@@ -2371,19 +2448,21 @@ export default function App() {
 
                 <button
                   type="button"
+                  role="tab"
+                  aria-selected={selectedCategory === 'Lycée'}
                   onClick={() => {
                     setSelectedCategory('Lycée');
                   }}
-                  className={`py-3 px-3 sm:px-5 rounded-xl font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`min-h-[48px] py-2.5 px-3 sm:px-5 rounded-xl font-black text-xs sm:text-sm transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer ${
                     selectedCategory === 'Lycée'
-                      ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/25 ring-2 ring-indigo-600'
-                      : 'text-gray-700 hover:text-gray-900 hover:bg-white/60'
+                      ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-400 shadow-sm ring-1 ring-slate-200/80 dark:ring-indigo-500/40'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800'
                   }`}
                 >
                   <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                   <span>Cycle Secondaire (Lycée)</span>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold hidden md:inline ${
-                    selectedCategory === 'Lycée' ? 'bg-white/20 text-white' : 'bg-gray-300 text-gray-700'
+                    selectedCategory === 'Lycée' ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300' : 'bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                   }`}>
                     2nde à Tle • Bac S &amp; L
                   </span>
@@ -2400,8 +2479,8 @@ export default function App() {
                   }}
                   className={`cursor-pointer p-4 sm:p-5 rounded-2xl border-2 transition-all text-left relative flex flex-col justify-between ${
                     selectedCategory === 'Collège'
-                      ? 'bg-blue-50/90 border-blue-600 shadow-md ring-4 ring-blue-600/15'
-                      : 'bg-white border-gray-200 hover:border-blue-300 hover:shadow-xs opacity-75 hover:opacity-100'
+                      ? 'bg-blue-50/90 dark:bg-blue-950/35 border-blue-600 dark:border-blue-500 shadow-md ring-4 ring-blue-600/15'
+                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-xs opacity-80 hover:opacity-100'
                   }`}
                 >
                   <div>
@@ -2410,7 +2489,7 @@ export default function App() {
                         className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors ${
                           selectedCategory === 'Collège'
                             ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25'
-                            : 'bg-gray-100 text-gray-600'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                         }`}
                       >
                         <School className="w-6 h-6" />
@@ -2420,20 +2499,20 @@ export default function App() {
                           <CheckCircle2 className="w-3.5 h-3.5" /> Cycle Actif
                         </span>
                       ) : (
-                        <span className="text-xs font-bold text-gray-500">Cliquer pour activer</span>
+                        <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Cliquer pour activer</span>
                       )}
                     </div>
-                    <h4 className="text-xl font-black text-gray-900">
+                    <h4 className="text-xl font-black text-slate-900 dark:text-white">
                       Cycle Moyen (Collège)
                     </h4>
-                    <p className="text-xs text-blue-700 font-bold mt-0.5">
+                    <p className="text-xs text-blue-700 dark:text-blue-400 font-bold mt-0.5">
                       6ème, 5ème, 4ème &amp; 3ème • 4 classes officielles
                     </p>
-                    <p className="text-xs text-gray-600 mt-2 leading-relaxed">
-                      Programme officiel complet préparant à l'examen d'État du <strong>Brevet de fin d'études moyennes (BFEM)</strong> avec les 11 matières fondamentales.
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                      Programme officiel complet préparant à l'examen d'État du <strong>Brevet de fin d'études moyennes (BFEM)</strong> avec toutes les disciplines (y compris Espagnol LV2 dès la 4ème).
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-gray-200/80 flex items-center justify-between text-xs font-black text-blue-600">
+                  <div className="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between text-xs font-black text-blue-600 dark:text-blue-400">
                     <span>4 classes disponibles</span>
                     <span>{selectedCategory === 'Collège' ? 'Classes affichées ci-dessous ↓' : 'Basculer vers Collège →'}</span>
                   </div>
@@ -2446,8 +2525,8 @@ export default function App() {
                   }}
                   className={`cursor-pointer p-4 sm:p-5 rounded-2xl border-2 transition-all text-left relative flex flex-col justify-between ${
                     selectedCategory === 'Lycée'
-                      ? 'bg-indigo-50/90 border-indigo-600 shadow-md ring-4 ring-indigo-600/15'
-                      : 'bg-white border-gray-200 hover:border-indigo-300 hover:shadow-xs opacity-75 hover:opacity-100'
+                      ? 'bg-indigo-50/90 dark:bg-indigo-950/35 border-indigo-600 dark:border-indigo-500 shadow-md ring-4 ring-indigo-600/15'
+                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-xs opacity-80 hover:opacity-100'
                   }`}
                 >
                   <div>
@@ -2456,7 +2535,7 @@ export default function App() {
                         className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors ${
                           selectedCategory === 'Lycée'
                             ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25'
-                            : 'bg-gray-100 text-gray-600'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                         }`}
                       >
                         <GraduationCap className="w-6 h-6" />
@@ -2466,20 +2545,20 @@ export default function App() {
                           <CheckCircle2 className="w-3.5 h-3.5" /> Cycle Actif
                         </span>
                       ) : (
-                        <span className="text-xs font-bold text-gray-500">Cliquer pour activer</span>
+                        <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Cliquer pour activer</span>
                       )}
                     </div>
-                    <h4 className="text-xl font-black text-gray-900">
+                    <h4 className="text-xl font-black text-slate-900 dark:text-white">
                       Cycle Secondaire (Lycée)
                     </h4>
-                    <p className="text-xs text-indigo-700 font-bold mt-0.5">
+                    <p className="text-xs text-indigo-700 dark:text-indigo-400 font-bold mt-0.5">
                       Seconde, Première &amp; Terminale • Séries S &amp; L
                     </p>
-                    <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
                       Spécialisations en <strong>Séries Scientifiques (S1, S2)</strong> et <strong>Séries Littéraires (L1, L2)</strong> pour réussir l'examen du <strong>Baccalauréat</strong>.
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-gray-200/80 flex items-center justify-between text-xs font-black text-indigo-600">
+                  <div className="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between text-xs font-black text-indigo-600 dark:text-indigo-400">
                     <span>Séries S1, S2, L1 &amp; L2</span>
                     <span>{selectedCategory === 'Lycée' ? 'Classes affichées ci-dessous ↓' : 'Basculer vers Lycée →'}</span>
                   </div>
@@ -2488,13 +2567,13 @@ export default function App() {
             </div>
 
             {/* 5. ÉTAPE 2 : CHOIX DE LA CLASSE SPÉCIFIQUE DANS LE CYCLE CHOISI */}
-            <div className="pt-5 border-t border-gray-200 text-left">
+            <div className="pt-5 border-t border-slate-200 dark:border-slate-800 text-left">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-3">
                 <div className="flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center shadow-xs">
                     2
                   </span>
-                  <h3 className="text-sm sm:text-base font-extrabold text-gray-900 uppercase tracking-wide">
+                  <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white uppercase tracking-wide">
                     Étape 2 : Cliquez sur votre classe en {selectedCategory}
                   </h3>
                 </div>
@@ -2503,43 +2582,43 @@ export default function App() {
                 {selectedCategory === 'Lycée' && (
                   <div className="flex flex-wrap items-center gap-2">
                     {/* Filtre par niveau */}
-                    <div className="flex items-center gap-1 bg-gray-100 p-1 rounded-xl border border-gray-200 text-xs font-bold">
+                    <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">
                       <button
                         onClick={() => setLyceeLevelFilter('all')}
-                        className={`px-2.5 py-1 rounded-lg transition ${
+                        className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer ${
                           lyceeLevelFilter === 'all'
-                            ? 'bg-white text-gray-900 shadow-xs'
-                            : 'text-gray-600 hover:text-gray-900'
+                            ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         Tous niveaux
                       </button>
                       <button
                         onClick={() => setLyceeLevelFilter('2nde')}
-                        className={`px-2.5 py-1 rounded-lg transition ${
+                        className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer ${
                           lyceeLevelFilter === '2nde'
                             ? 'bg-blue-600 text-white shadow-xs'
-                            : 'text-gray-600 hover:text-blue-700'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-400'
                         }`}
                       >
                         2nde
                       </button>
                       <button
                         onClick={() => setLyceeLevelFilter('1ere')}
-                        className={`px-2.5 py-1 rounded-lg transition ${
+                        className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer ${
                           lyceeLevelFilter === '1ere'
                             ? 'bg-blue-600 text-white shadow-xs'
-                            : 'text-gray-600 hover:text-blue-700'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-400'
                         }`}
                       >
                         1ère
                       </button>
                       <button
                         onClick={() => setLyceeLevelFilter('tle')}
-                        className={`px-2.5 py-1 rounded-lg transition ${
+                        className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer ${
                           lyceeLevelFilter === 'tle'
                             ? 'bg-amber-600 text-white shadow-xs'
-                            : 'text-gray-600 hover:text-amber-700'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-400'
                         }`}
                       >
                         Terminale 🎓
@@ -2547,33 +2626,33 @@ export default function App() {
                     </div>
 
                     {/* Filtre par filière (S vs L) */}
-                    <div className="flex items-center gap-1 bg-gray-100 p-1 rounded-xl border border-gray-200 text-xs font-bold">
+                    <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">
                       <button
                         onClick={() => setLyceeSeriesFilter('all')}
-                        className={`px-2.5 py-1 rounded-lg transition ${
+                        className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer ${
                           lyceeSeriesFilter === 'all'
-                            ? 'bg-white text-gray-900 shadow-xs'
-                            : 'text-gray-600 hover:text-gray-900'
+                            ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         Toutes séries
                       </button>
                       <button
                         onClick={() => setLyceeSeriesFilter('sciences')}
-                        className={`px-2.5 py-1 rounded-lg transition flex items-center gap-1 ${
+                        className={`px-2.5 py-1.5 rounded-lg transition flex items-center gap-1 cursor-pointer ${
                           lyceeSeriesFilter === 'sciences'
                             ? 'bg-emerald-600 text-white shadow-xs'
-                            : 'text-gray-600 hover:text-emerald-700'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-400'
                         }`}
                       >
                         <span>🔬 Séries S</span>
                       </button>
                       <button
                         onClick={() => setLyceeSeriesFilter('lettres')}
-                        className={`px-2.5 py-1 rounded-lg transition flex items-center gap-1 ${
+                        className={`px-2.5 py-1.5 rounded-lg transition flex items-center gap-1 cursor-pointer ${
                           lyceeSeriesFilter === 'lettres'
                             ? 'bg-purple-600 text-white shadow-xs'
-                            : 'text-gray-600 hover:text-purple-700'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-purple-700 dark:hover:text-purple-400'
                         }`}
                       >
                         <span>📚 Séries L</span>
@@ -2594,25 +2673,25 @@ export default function App() {
                       isExam: false,
                       desc: 'Entrée au collège, acquisition des méthodes et consolidation des bases.',
                       subjects: 'Maths, SVT, Français, Anglais, HG, Éduc. Civique...',
-                      detail: '11 matières officielles'
+                      detail: '8 matières officielles'
                     },
                     {
                       name: '5ème',
                       badge: 'Cycle central',
                       color: 'sky',
                       isExam: false,
-                      desc: 'Approfondissement des sciences naturelles, du vivant et de la Terre.',
-                      subjects: 'SVT (18 leçons complètes sans résumé), Maths, Anglais...',
-                      detail: '11 matières officielles'
+                      desc: 'Approfondissement des sciences naturelles, du vivant et des langues (+240 verbes en Anglais).',
+                      subjects: 'SVT (18 leçons), Maths, Anglais (+240 verbes)...',
+                      detail: '8 matières officielles'
                     },
                     {
                       name: '4ème',
-                      badge: 'Sciences & Langues',
+                      badge: 'Sciences & Langues (LV2)',
                       color: 'teal',
                       isExam: false,
-                      desc: 'Introduction officielle de la Physique-Chimie et géologie.',
-                      subjects: 'Physique-Chimie, Anglais (30 leçons structurées), Maths...',
-                      detail: 'Physique-Chimie incluse'
+                      desc: 'Introduction officielle de la Physique-Chimie et de l’Espagnol LV2.',
+                      subjects: 'Physique-Chimie, Espagnol LV2, Anglais (+240 verbes), Maths...',
+                      detail: 'PC & Espagnol inclus'
                     },
                     {
                       name: '3ème',
@@ -2620,7 +2699,7 @@ export default function App() {
                       color: 'amber',
                       isExam: true,
                       desc: 'Année du diplôme d’État du Brevet ! Préparation intensive avec annales et fiches.',
-                      subjects: 'Toutes les matières du BFEM avec synthèses & sujets types',
+                      subjects: 'Toutes les matières du BFEM (y compris Espagnol & Anglais +240 verbes)',
                       detail: 'Diplôme d’État BFEM'
                     }
                   ].map((colClass) => {
@@ -2631,50 +2710,52 @@ export default function App() {
                         onClick={() => handleSaveAndSelectClass('Collège', colClass.name, null)}
                         className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
                           isSaved
-                            ? 'bg-blue-50/90 border-blue-600 shadow-md ring-4 ring-blue-500/15'
+                            ? 'bg-blue-50/90 dark:bg-blue-950/50 border-blue-600 dark:border-blue-500 shadow-md ring-4 ring-blue-500/15'
                             : colClass.isExam
-                            ? 'bg-gradient-to-b from-amber-50/40 to-white border-amber-300 hover:border-amber-500 hover:shadow-md'
-                            : 'bg-white border-gray-200 hover:border-blue-400 hover:shadow-md'
+                            ? 'bg-gradient-to-b from-amber-50/40 to-white dark:from-amber-950/30 dark:to-slate-900 border-amber-300 dark:border-amber-700/80 hover:border-amber-500 hover:shadow-md'
+                            : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md'
                         }`}
                       >
                         <div>
                           <div className="flex items-center justify-between mb-3">
                             <span className={`text-[11px] font-black px-2.5 py-0.5 rounded-full ${
                               colClass.isExam
-                                ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                                : 'bg-blue-100 text-blue-800'
+                                ? 'bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700'
+                                : 'bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-200'
                             }`}>
                               {colClass.badge}
                             </span>
                             {isSaved && (
-                              <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                              <span className="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full flex items-center gap-1">
                                 <CheckCircle2 className="w-3 h-3" /> Enregistrée
                               </span>
                             )}
                           </div>
 
                           <h4 className={`text-2xl font-black transition-colors ${
-                            colClass.isExam ? 'text-amber-950 group-hover:text-amber-700' : 'text-gray-900 group-hover:text-blue-600'
+                            colClass.isExam
+                              ? 'text-amber-950 dark:text-amber-200 group-hover:text-amber-700 dark:group-hover:text-amber-300'
+                              : 'text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400'
                           }`}>
                             Classe de {colClass.name}
                           </h4>
 
-                          <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+                          <p className="text-xs text-gray-600 dark:text-slate-400 mt-2 leading-relaxed">
                             {colClass.desc}
                           </p>
 
-                          <div className="mt-3 p-2 rounded-xl bg-gray-50 border border-gray-100 text-[11px] font-medium text-gray-600">
-                            <span className="font-bold text-gray-800">Au programme : </span>
+                          <div className="mt-3 p-2 rounded-xl bg-gray-50 dark:bg-slate-800/80 border border-gray-100 dark:border-slate-700/80 text-[11px] font-medium text-gray-600 dark:text-slate-300">
+                            <span className="font-bold text-gray-800 dark:text-slate-100">Au programme : </span>
                             {colClass.subjects}
                           </div>
                         </div>
 
-                        <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
-                          <span className="text-[11px] font-bold text-gray-400 group-hover:text-blue-600 transition-colors">
+                        <div className="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
+                          <span className="text-[11px] font-bold text-gray-400 dark:text-slate-500 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                             {colClass.detail}
                           </span>
                           <span className={`text-xs font-black flex items-center gap-1 group-hover:translate-x-1 transition-transform ${
-                            colClass.isExam ? 'text-amber-700' : 'text-blue-600'
+                            colClass.isExam ? 'text-amber-700 dark:text-amber-400' : 'text-blue-600 dark:text-blue-400'
                           }`}>
                             <span>Ouvrir</span>
                             <ChevronRight className="w-4 h-4 stroke-[3]" />
@@ -2693,10 +2774,10 @@ export default function App() {
                   {(lyceeLevelFilter === 'all' || lyceeLevelFilter === '2nde') && (
                     <div>
                       <div className="flex items-center gap-2 mb-3">
-                        <span className="text-xs font-black text-gray-500 uppercase tracking-wider bg-gray-100 px-2.5 py-1 rounded-md">
+                        <span className="text-xs font-black text-gray-500 dark:text-slate-400 uppercase tracking-wider bg-gray-100 dark:bg-slate-800 px-2.5 py-1 rounded-md">
                           Niveau Seconde (2nde) • Tronc Commun
                         </span>
-                        <div className="flex-1 h-px bg-gray-200" />
+                        <div className="flex-1 h-px bg-gray-200 dark:bg-slate-800" />
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
@@ -2705,29 +2786,29 @@ export default function App() {
                             onClick={() => handleSaveAndSelectClass('Lycée', 'Seconde', 'S')}
                             className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
                               savedClass?.className === 'Seconde' && savedClass?.series === 'S' && savedClass?.category === 'Lycée'
-                                ? 'bg-emerald-50/90 border-emerald-600 shadow-md ring-4 ring-emerald-500/15'
-                                : 'bg-white border-gray-200 hover:border-emerald-400 hover:shadow-md'
+                                ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-600 dark:border-emerald-500 shadow-md ring-4 ring-emerald-500/15'
+                                : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500 hover:shadow-md'
                             }`}
                           >
                             <div>
                               <div className="flex items-center justify-between mb-2">
-                                <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200">
                                   🔬 Série S (Scientifique)
                                 </span>
                                 {savedClass?.className === 'Seconde' && savedClass?.series === 'S' && savedClass?.category === 'Lycée' && (
-                                  <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                                  <span className="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full flex items-center gap-1">
                                     <CheckCircle2 className="w-3 h-3" /> Enregistrée
                                   </span>
                                 )}
                               </div>
-                              <h4 className="text-xl font-black text-gray-900 group-hover:text-emerald-600 transition-colors">
+                              <h4 className="text-xl font-black text-gray-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                                 2nde S
                               </h4>
-                              <p className="text-xs text-gray-500 mt-1">
-                                Sciences Exactes &amp; Expérimentales (Maths, Physique-Chimie, SVT, Français, HG, Anglais)
+                              <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">
+                                Sciences Exactes &amp; Expérimentales (Maths, Physique-Chimie, SVT, Français, HG, Anglais +240 verbes, Espagnol)
                               </p>
                             </div>
-                            <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-black text-emerald-600">
+                            <div className="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between text-xs font-black text-emerald-600 dark:text-emerald-400">
                               <span>Tronc commun scientifique</span>
                               <span className="flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                                 <span>Accéder aux cours</span>
@@ -2742,29 +2823,29 @@ export default function App() {
                             onClick={() => handleSaveAndSelectClass('Lycée', 'Seconde', 'L')}
                             className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
                               savedClass?.className === 'Seconde' && savedClass?.series === 'L' && savedClass?.category === 'Lycée'
-                                ? 'bg-purple-50/90 border-purple-600 shadow-md ring-4 ring-purple-500/15'
-                                : 'bg-white border-gray-200 hover:border-purple-400 hover:shadow-md'
+                                ? 'bg-purple-50/90 dark:bg-purple-950/40 border-purple-600 dark:border-purple-500 shadow-md ring-4 ring-purple-500/15'
+                                : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-500 hover:shadow-md'
                             }`}
                           >
                             <div>
                               <div className="flex items-center justify-between mb-2">
-                                <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">
+                                <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200">
                                   📚 Série L (Littéraire)
                                 </span>
                                 {savedClass?.className === 'Seconde' && savedClass?.series === 'L' && savedClass?.category === 'Lycée' && (
-                                  <span className="text-[10px] font-extrabold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                                  <span className="text-[10px] font-extrabold text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-900/60 px-2 py-0.5 rounded-full flex items-center gap-1">
                                     <CheckCircle2 className="w-3 h-3" /> Enregistrée
                                   </span>
                                 )}
                               </div>
-                              <h4 className="text-xl font-black text-gray-900 group-hover:text-purple-600 transition-colors">
+                              <h4 className="text-xl font-black text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
                                 2nde L
                               </h4>
-                              <p className="text-xs text-gray-500 mt-1">
-                                Lettres, Langues &amp; Sciences Humaines (Français renforcé, HG, Anglais, Arabe/LV2, Maths L, SVT L)
+                              <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">
+                                Lettres, Langues &amp; Sciences Humaines (Français renforcé, HG, Anglais +240 verbes, Espagnol LV2, Maths L, SVT L)
                               </p>
                             </div>
-                            <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-black text-purple-600">
+                            <div className="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between text-xs font-black text-purple-600 dark:text-purple-400">
                               <span>Tronc commun littéraire</span>
                               <span className="flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                                 <span>Accéder aux cours</span>
@@ -2781,10 +2862,10 @@ export default function App() {
                   {(lyceeLevelFilter === 'all' || lyceeLevelFilter === '1ere') && (
                     <div>
                       <div className="flex items-center gap-2 mb-3">
-                        <span className="text-xs font-black text-gray-500 uppercase tracking-wider bg-gray-100 px-2.5 py-1 rounded-md">
+                        <span className="text-xs font-black text-gray-500 dark:text-slate-400 uppercase tracking-wider bg-gray-100 dark:bg-slate-800 px-2.5 py-1 rounded-md">
                           Niveau Première (1ère) • Spécialisations S1, S2, L1, L2
                         </span>
-                        <div className="flex-1 h-px bg-gray-200" />
+                        <div className="flex-1 h-px bg-gray-200 dark:bg-slate-800" />
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -2794,27 +2875,27 @@ export default function App() {
                               onClick={() => handleSaveAndSelectClass('Lycée', 'Première', 'S2')}
                               className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
                                 savedClass?.className === 'Première' && (savedClass?.series === 'S2' || savedClass?.series === 'S') && savedClass?.category === 'Lycée'
-                                  ? 'bg-emerald-50/90 border-emerald-600 shadow-md ring-4 ring-emerald-500/15'
-                                  : 'bg-white border-gray-200 hover:border-emerald-400 hover:shadow-md'
+                                  ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-600 dark:border-emerald-500 shadow-md ring-4 ring-emerald-500/15'
+                                  : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500 hover:shadow-md'
                               }`}
                             >
                               <div>
                                 <div className="flex items-center justify-between mb-2">
-                                  <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                  <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200">
                                     🔬 1ère S2
                                   </span>
                                   {savedClass?.className === 'Première' && (savedClass?.series === 'S2' || savedClass?.series === 'S') && savedClass?.category === 'Lycée' && (
-                                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                                   )}
                                 </div>
-                                <h4 className="text-lg font-black text-gray-900 group-hover:text-emerald-600">
+                                <h4 className="text-lg font-black text-gray-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
                                   Sciences Exp. (S2)
                                 </h4>
-                                <p className="text-xs text-gray-500 mt-1">
-                                  Programme SVT intégral (28 chapitres), Physique-Chimie &amp; Maths
+                                <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">
+                                  Programme SVT intégral (28 chapitres), Physique-Chimie, Maths &amp; Langues
                                 </p>
                               </div>
-                              <div className="mt-4 pt-2 text-xs font-black text-emerald-600 flex items-center justify-between">
+                              <div className="mt-4 pt-2 text-xs font-black text-emerald-600 dark:text-emerald-400 flex items-center justify-between">
                                 <span>Biologie &amp; PC</span>
                                 <ChevronRight className="w-4 h-4 stroke-[3]" />
                               </div>
@@ -2824,27 +2905,27 @@ export default function App() {
                               onClick={() => handleSaveAndSelectClass('Lycée', 'Première', 'S1')}
                               className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
                                 savedClass?.className === 'Première' && savedClass?.series === 'S1' && savedClass?.category === 'Lycée'
-                                  ? 'bg-blue-50/90 border-blue-600 shadow-md ring-4 ring-blue-500/15'
-                                  : 'bg-white border-gray-200 hover:border-blue-400 hover:shadow-md'
+                                  ? 'bg-blue-50/90 dark:bg-blue-950/40 border-blue-600 dark:border-blue-500 shadow-md ring-4 ring-blue-500/15'
+                                  : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md'
                               }`}
                             >
                               <div>
                                 <div className="flex items-center justify-between mb-2">
-                                  <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">
+                                  <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-200">
                                     📐 1ère S1
                                   </span>
                                   {savedClass?.className === 'Première' && savedClass?.series === 'S1' && savedClass?.category === 'Lycée' && (
-                                    <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+                                    <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                                   )}
                                 </div>
-                                <h4 className="text-lg font-black text-gray-900 group-hover:text-blue-600">
+                                <h4 className="text-lg font-black text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
                                   Sciences Exactes (S1)
                                 </h4>
-                                <p className="text-xs text-gray-500 mt-1">
+                                <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">
                                   Mathématiques approfondies et Sciences Physiques rigoureuses
                                 </p>
                               </div>
-                              <div className="mt-4 pt-2 text-xs font-black text-blue-600 flex items-center justify-between">
+                              <div className="mt-4 pt-2 text-xs font-black text-blue-600 dark:text-blue-400 flex items-center justify-between">
                                 <span>Maths &amp; Physiques</span>
                                 <ChevronRight className="w-4 h-4 stroke-[3]" />
                               </div>
@@ -2858,28 +2939,28 @@ export default function App() {
                               onClick={() => handleSaveAndSelectClass('Lycée', 'Première', 'L1')}
                               className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
                                 savedClass?.className === 'Première' && (savedClass?.series === 'L1' || savedClass?.series === 'L') && savedClass?.category === 'Lycée'
-                                  ? 'bg-amber-50/90 border-amber-600 shadow-md ring-4 ring-amber-500/15'
-                                  : 'bg-white border-gray-200 hover:border-amber-400 hover:shadow-md'
+                                  ? 'bg-amber-50/90 dark:bg-amber-950/40 border-amber-600 dark:border-amber-500 shadow-md ring-4 ring-amber-500/15'
+                                  : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500 hover:shadow-md'
                               }`}
                             >
                               <div>
                                 <div className="flex items-center justify-between mb-2">
-                                  <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                                  <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200">
                                     📖 1ère L1
                                   </span>
                                   {savedClass?.className === 'Première' && (savedClass?.series === 'L1' || savedClass?.series === 'L') && savedClass?.category === 'Lycée' && (
-                                    <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
+                                    <CheckCircle2 className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                                   )}
                                 </div>
-                                <h4 className="text-lg font-black text-gray-900 group-hover:text-amber-600">
+                                <h4 className="text-lg font-black text-gray-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400">
                                   Langues, Lettres &amp; Économie (L1)
                                 </h4>
-                                <p className="text-xs text-gray-500 mt-1">
-                                  Français approfondi, Économie générale, Langues Vivantes, Philosophie &amp; Littérature
+                                <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">
+                                  Français approfondi, Économie, Anglais (+240 verbes), Espagnol LV2, Philosophie &amp; Littérature
                                 </p>
                               </div>
-                              <div className="mt-4 pt-2 text-xs font-black text-amber-600 flex items-center justify-between">
-                                <span>Lettres &amp; Économie</span>
+                              <div className="mt-4 pt-2 text-xs font-black text-amber-600 dark:text-amber-400 flex items-center justify-between">
+                                <span>Lettres, Langues &amp; Éco</span>
                                 <ChevronRight className="w-4 h-4 stroke-[3]" />
                               </div>
                             </button>
@@ -2888,27 +2969,27 @@ export default function App() {
                               onClick={() => handleSaveAndSelectClass('Lycée', 'Première', 'L2')}
                               className={`p-4 sm:p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
                                 savedClass?.className === 'Première' && savedClass?.series === 'L2' && savedClass?.category === 'Lycée'
-                                  ? 'bg-purple-50/90 border-purple-600 shadow-md ring-4 ring-purple-500/15'
-                                  : 'bg-white border-gray-200 hover:border-purple-400 hover:shadow-md'
+                                  ? 'bg-purple-50/90 dark:bg-purple-950/40 border-purple-600 dark:border-purple-500 shadow-md ring-4 ring-purple-500/15'
+                                  : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-500 hover:shadow-md'
                               }`}
                             >
                               <div>
                                 <div className="flex items-center justify-between mb-2">
-                                  <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">
+                                  <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200">
                                     🏛️ 1ère L2
                                   </span>
                                   {savedClass?.className === 'Première' && savedClass?.series === 'L2' && savedClass?.category === 'Lycée' && (
-                                    <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0" />
+                                    <CheckCircle2 className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" />
                                   )}
                                 </div>
-                                <h4 className="text-lg font-black text-gray-900 group-hover:text-purple-600">
+                                <h4 className="text-lg font-black text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400">
                                   Sciences Humaines &amp; Économie (L2)
                                 </h4>
-                                <p className="text-xs text-gray-500 mt-1">
-                                  Histoire-Géo, Économie, Sciences Sociales, Philosophie &amp; Littérature
+                                <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">
+                                  Histoire-Géo, Économie, Anglais, Espagnol LV2, Philosophie &amp; Littérature
                                 </p>
                               </div>
-                              <div className="mt-4 pt-2 text-xs font-black text-purple-600 flex items-center justify-between">
+                              <div className="mt-4 pt-2 text-xs font-black text-purple-600 dark:text-purple-400 flex items-center justify-between">
                                 <span>Sciences Sociales &amp; Éco</span>
                                 <ChevronRight className="w-4 h-4 stroke-[3]" />
                               </div>
@@ -2923,10 +3004,10 @@ export default function App() {
                   {(lyceeLevelFilter === 'all' || lyceeLevelFilter === 'tle') && (
                     <div>
                       <div className="flex items-center gap-2 mb-3">
-                        <span className="text-xs font-black text-amber-900 uppercase tracking-wider bg-amber-100 px-2.5 py-1 rounded-md border border-amber-300">
+                        <span className="text-xs font-black text-amber-900 dark:text-amber-200 uppercase tracking-wider bg-amber-100 dark:bg-amber-900/50 px-2.5 py-1 rounded-md border border-amber-300 dark:border-amber-700/80">
                           🏆 Niveau Terminale (Tle) • Examen National du Baccalauréat
                         </span>
-                        <div className="flex-1 h-px bg-amber-200" />
+                        <div className="flex-1 h-px bg-amber-200 dark:bg-amber-800/60" />
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
@@ -2935,32 +3016,32 @@ export default function App() {
                             onClick={() => handleSaveAndSelectClass('Lycée', 'Terminale', 'S')}
                             className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
                               savedClass?.className === 'Terminale' && savedClass?.series === 'S' && savedClass?.category === 'Lycée'
-                                ? 'bg-emerald-50/90 border-emerald-600 shadow-md ring-4 ring-emerald-500/15'
-                                : 'bg-gradient-to-b from-emerald-50/40 to-white border-emerald-300 hover:border-emerald-500 hover:shadow-md'
+                                ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-600 dark:border-emerald-500 shadow-md ring-4 ring-emerald-500/15'
+                                : 'bg-gradient-to-b from-emerald-50/40 to-white dark:from-emerald-950/20 dark:to-slate-900 border-emerald-300 dark:border-emerald-800 hover:border-emerald-500 hover:shadow-md'
                             }`}
                           >
                             <div>
                               <div className="flex items-center justify-between mb-2">
-                                <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700">
                                   🎓 Baccalauréat Scientifique (S1 / S2)
                                 </span>
                                 {savedClass?.className === 'Terminale' && savedClass?.series === 'S' && savedClass?.category === 'Lycée' && (
-                                  <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                                  <span className="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full flex items-center gap-1">
                                     <CheckCircle2 className="w-3 h-3" /> Enregistrée
                                   </span>
                                 )}
                               </div>
-                              <h4 className="text-2xl font-black text-gray-900 group-hover:text-emerald-700 transition-colors">
+                              <h4 className="text-2xl font-black text-gray-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
                                 Terminale S
                               </h4>
-                              <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
-                                Programme officiel du Bac S : Mathématiques S, Physique-Chimie, SVT S, Philosophie, Français, Histoire-Géo &amp; Anglais.
+                              <p className="text-xs text-gray-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                                Programme officiel du Bac S : Mathématiques S, Physique-Chimie, SVT S, Philosophie, Français, Histoire-Géo, Anglais (+240 verbes) &amp; Espagnol.
                               </p>
-                              <div className="mt-3 p-2 rounded-xl bg-emerald-100/40 text-[11px] font-bold text-emerald-900 border border-emerald-200/60">
+                              <div className="mt-3 p-2 rounded-xl bg-emerald-100/40 dark:bg-emerald-900/30 text-[11px] font-bold text-emerald-900 dark:text-emerald-200 border border-emerald-200/60 dark:border-emerald-800/60">
                                 ✓ Épreuves complètes et fiches de révision Bac S
                               </div>
                             </div>
-                            <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-black text-emerald-700">
+                            <div className="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between text-xs font-black text-emerald-700 dark:text-emerald-400">
                               <span>Candidats Bac Scientifique</span>
                               <span className="flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                                 <span>Accéder aux cours</span>
@@ -2975,32 +3056,32 @@ export default function App() {
                             onClick={() => handleSaveAndSelectClass('Lycée', 'Terminale', 'L')}
                             className={`p-5 rounded-2xl border-2 transition-all text-left flex flex-col justify-between group relative cursor-pointer active:scale-98 ${
                               savedClass?.className === 'Terminale' && savedClass?.series === 'L' && savedClass?.category === 'Lycée'
-                                ? 'bg-purple-50/90 border-purple-600 shadow-md ring-4 ring-purple-500/15'
-                                : 'bg-gradient-to-b from-purple-50/40 to-white border-purple-300 hover:border-purple-500 hover:shadow-md'
+                                ? 'bg-purple-50/90 dark:bg-purple-950/40 border-purple-600 dark:border-purple-500 shadow-md ring-4 ring-purple-500/15'
+                                : 'bg-gradient-to-b from-purple-50/40 to-white dark:from-purple-950/20 dark:to-slate-900 border-purple-300 dark:border-purple-800 hover:border-purple-500 hover:shadow-md'
                             }`}
                           >
                             <div>
                               <div className="flex items-center justify-between mb-2">
-                                <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-300">
+                                <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200 border border-purple-300 dark:border-purple-700">
                                   🎓 Baccalauréat Littéraire &amp; Économie (L1 / L2)
                                 </span>
                                 {savedClass?.className === 'Terminale' && savedClass?.series === 'L' && savedClass?.category === 'Lycée' && (
-                                  <span className="text-[10px] font-extrabold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                                  <span className="text-[10px] font-extrabold text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-900/60 px-2 py-0.5 rounded-full flex items-center gap-1">
                                     <CheckCircle2 className="w-3 h-3" /> Enregistrée
                                   </span>
                                 )}
                               </div>
-                              <h4 className="text-2xl font-black text-gray-900 group-hover:text-purple-700 transition-colors">
+                              <h4 className="text-2xl font-black text-gray-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-400 transition-colors">
                                 Terminale L
                               </h4>
-                              <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
-                                Programme officiel du Bac L : Philosophie, Économie (8 leçons Bac), Littérature, Histoire-Géo, Anglais, Mathématiques L &amp; SVT L.
+                              <p className="text-xs text-gray-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                                Programme officiel du Bac L : Philosophie, Économie (16 leçons Bac), Littérature, HG, Anglais (+240 verbes), Espagnol LV2, Maths L &amp; SVT L.
                               </p>
-                              <div className="mt-3 p-2 rounded-xl bg-purple-100/40 text-[11px] font-bold text-purple-900 border border-purple-200/60">
-                                ✓ Économie approfondie, dissertation &amp; sujets types Bac L
+                              <div className="mt-3 p-2 rounded-xl bg-purple-100/40 dark:bg-purple-900/30 text-[11px] font-bold text-purple-900 dark:text-purple-200 border border-purple-200/60 dark:border-purple-800/60">
+                                ✓ Économie approfondie, Espagnol Bac &amp; sujets types Bac L
                               </div>
                             </div>
-                            <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-black text-purple-700">
+                            <div className="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between text-xs font-black text-purple-700 dark:text-purple-400">
                               <span>Candidats Bac Littéraire &amp; Économie</span>
                               <span className="flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                                 <span>Accéder aux cours</span>
@@ -3018,24 +3099,24 @@ export default function App() {
           </>
         )}
 
-        {/* 6. ENCADRÉ D'AIDE ET ORIENTATION SCOLAIRE AVEC IBKANE IA 70 775 37 76 */}
-        <div className="mt-8 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-emerald-50 border border-blue-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
+        {/* 6. ENCADRÉ D'AIDE ET ORIENTATION SCOLAIRE SUR WHATSAPP 70 775 37 76 */}
+        <div className="mt-8 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-emerald-50 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/30 border border-blue-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-xs">
               <MessageCircle className="w-5 h-5 fill-white" />
             </div>
             <div>
-              <h4 className="text-sm font-black text-gray-900">
+              <h4 className="text-sm font-black text-gray-900 dark:text-white">
                 Besoin d'orientation ou d'aide scolaire ?
               </h4>
-              <p className="text-xs text-gray-600 mt-0.5">
-                Vous hésitez entre une filière ou avez une question de cours ? Échangez directement avec <strong>Ibkane IA</strong> sur WhatsApp au <strong>70 775 37 76</strong>.
+              <p className="text-xs text-gray-600 dark:text-slate-300 mt-0.5">
+                Vous hésitez entre une filière ou avez une question de cours ? Échangez directement avec notre équipe pédagogique sur WhatsApp au <strong>70 775 37 76</strong>.
               </p>
             </div>
           </div>
 
           <a
-            href="https://wa.me/221707753776?text=Bonjour%20Ibkane%20IA%2C%20j%27ai%20une%20question%20d%27orientation%20scolaire%20ou%20de%20cours"
+            href="https://wa.me/221707753776?text=Bonjour%2C%20j%27ai%20une%20question%20d%27orientation%20scolaire%20ou%20de%20cours%20sur%20Kaay%20Jang"
             target="_blank"
             rel="noopener noreferrer"
             className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-extrabold text-xs transition shadow-xs flex items-center justify-center gap-2 cursor-pointer active:scale-95 shrink-0"
@@ -3062,9 +3143,6 @@ export default function App() {
             <div className="flex-1 bg-amber-400" />
             <div className="flex-1 bg-rose-500" />
           </div>
-
-          {/* Halo lumineux */}
-          <div className="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-blue-500/15 blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-2 text-left max-w-2xl">
@@ -3101,14 +3179,14 @@ export default function App() {
               </button>
 
               <a
-                href="https://wa.me/221707753776?text=Bonjour%20Ibkane%20IA%2C%20j%27ai%20une%20question%20sur%20les%20cours%20de%20"
+                href={`https://wa.me/221707753776?text=${encodeURIComponent(`Bonjour, j'ai une question sur les cours de ${selectedClass} sur Kaay Jang.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs transition shadow-xs cursor-pointer active:scale-95"
-                title="Aide WhatsApp avec Ibkane IA (70 775 37 76)"
+                title="Assistance pédagogique WhatsApp (70 775 37 76)"
               >
                 <MessageCircle className="w-4 h-4 fill-white shrink-0" />
-                <span>WhatsApp Ibkane IA</span>
+                <span>Assistance WhatsApp</span>
               </a>
             </div>
           </div>
@@ -3119,20 +3197,20 @@ export default function App() {
             <button
               key={subject.name}
               onClick={() => handleSelectSubject(subject.name)}
-              className="p-4 bg-white rounded-2xl border border-gray-100 hover:border-blue-400 hover:shadow-lg transition-all flex items-center justify-between group"
+              className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-lg transition-all flex items-center justify-between group cursor-pointer"
             >
               <div className="flex items-center gap-3">
-                <span className="text-2xl p-2.5 rounded-xl bg-gray-50 group-hover:bg-blue-50 transition-colors">
+                <span className="text-2xl p-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 group-hover:bg-blue-50 dark:group-hover:bg-blue-950/60 transition-colors">
                   {subject.icon}
                 </span>
                 <div className="text-left">
-                  <h3 className="font-bold text-gray-900 text-sm sm:text-base group-hover:text-blue-600">
+                  <h3 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base group-hover:text-blue-600 dark:group-hover:text-blue-400">
                     {subject.name}
                   </h3>
-                  <span className="text-xs text-gray-400 font-medium">Cours & Leçons</span>
+                  <span className="text-xs text-gray-400 dark:text-slate-500 font-medium">Cours &amp; Leçons</span>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-gray-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />
+              <ChevronRight className="w-4 h-4 text-gray-400 dark:text-slate-500 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all" />
             </button>
           ))}
         </div>
@@ -3147,95 +3225,115 @@ export default function App() {
       <div className="mb-3 flex items-center justify-between gap-2 flex-wrap">
         <button
           onClick={() => setScreen('subject')}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-blue-50 text-gray-700 hover:text-blue-800 font-bold text-xs sm:text-sm border border-gray-200 hover:border-blue-200 transition shadow-2xs cursor-pointer group"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-slate-800 text-gray-700 dark:text-slate-200 hover:text-blue-800 dark:hover:text-blue-400 font-bold text-xs sm:text-sm border border-gray-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-slate-700 transition shadow-2xs cursor-pointer group"
           title="Retour au choix des matières"
         >
-          <ArrowLeft className="w-4 h-4 text-blue-600 stroke-[2.5] group-hover:-translate-x-0.5 transition-transform" />
+          <ArrowLeft className="w-4 h-4 text-blue-600 dark:text-blue-400 stroke-[2.5] group-hover:-translate-x-0.5 transition-transform" />
           <span>← Retour aux matières ({selectedSubject})</span>
         </button>
       </div>
 
       <div className="mb-4 sm:mb-6">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500 mb-1">
-          <button onClick={() => setScreen('choose-class')} className="hover:text-blue-600 transition">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500 dark:text-slate-400 mb-1">
+          <button onClick={() => setScreen('choose-class')} className="hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer">
             {selectedCategory}
           </button>
           <span>›</span>
           <button
             onClick={() => setScreen('choose-class')}
-            className="text-gray-700 hover:text-blue-600 font-medium underline-offset-2 hover:underline transition flex items-center gap-1"
+            className="text-gray-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium underline-offset-2 hover:underline transition flex items-center gap-1 cursor-pointer"
             title="Changer de classe"
           >
             <span>Classe de {selectedClass} {selectedSeries ? `(Série ${selectedSeries})` : ''}</span>
-            <span className="text-[10px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded-sm border border-blue-200">Changer</span>
+            <span className="text-[10px] text-blue-600 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded-sm border border-blue-200 dark:border-blue-800">Changer</span>
           </button>
           <span>›</span>
-          <span className="text-blue-600 font-bold">{selectedSubject}</span>
+          <span className="text-blue-600 dark:text-blue-400 font-bold">{selectedSubject}</span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
-          Cours & Leçons en {selectedSubject}
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+          Cours &amp; Leçons en {selectedSubject}
         </h2>
       </div>
 
       {/* Barre de Recherche */}
       <div className="relative mb-4">
-        <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+        <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500" />
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Rechercher une leçon, un chapitre..."
-          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-gray-200 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 shadow-xs"
+          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 text-sm text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400 shadow-xs transition-colors"
         />
       </div>
 
-      {/* Onglets principaux : Cours vs Ressources */}
-      <div className="flex space-x-2 mb-4 sm:mb-5 border-b border-gray-200">
+      {/* Onglets principaux : Navigation segmentée tactile */}
+      <div
+        role="tablist"
+        aria-label="Sections du programme"
+        className="grid grid-cols-3 gap-1.5 p-1.5 mb-5 rounded-2xl bg-slate-100/95 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 shadow-2xs"
+      >
         <button
+          role="tab"
+          aria-selected={activeTab === 'cours'}
           onClick={() => setActiveTab('cours')}
-          className={`pb-3 px-4 font-semibold text-xs sm:text-sm transition-colors border-b-2 flex items-center gap-2 ${
+          className={`min-h-[44px] px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer ${
             activeTab === 'cours'
-              ? 'border-blue-600 text-blue-600 font-bold'
-              : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-900/40'
           }`}
         >
-          <BookOpen className="w-4 h-4" />
-          <span>Leçons intégrales</span>
-          <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${
-            activeTab === 'cours' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-600'
+          <BookOpen className="w-4 h-4 shrink-0" />
+          <span className="truncate">Leçons</span>
+          <span className="hidden md:inline">intégrales</span>
+          <span className={`text-[11px] px-2 py-0.5 rounded-lg font-extrabold tabular-nums shrink-0 ${
+            activeTab === 'cours'
+              ? 'bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/70'
+              : 'bg-slate-200/75 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
           }`}>
             {coursCount}
           </span>
         </button>
+
         <button
+          role="tab"
+          aria-selected={activeTab === 'ressources'}
           onClick={() => setActiveTab('ressources')}
-          className={`pb-3 px-4 font-semibold text-xs sm:text-sm transition-colors border-b-2 flex items-center gap-2 ${
+          className={`min-h-[44px] px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer ${
             activeTab === 'ressources'
-              ? 'border-blue-600 text-blue-600 font-bold'
-              : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-900/40'
           }`}
         >
-          <Download className="w-4 h-4" />
-          <span>Ressources (PDF)</span>
-          <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${
-            activeTab === 'ressources' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-600'
+          <Download className="w-4 h-4 shrink-0" />
+          <span className="truncate">Ressources</span>
+          <span className="hidden md:inline">(PDF)</span>
+          <span className={`text-[11px] px-2 py-0.5 rounded-lg font-extrabold tabular-nums shrink-0 ${
+            activeTab === 'ressources'
+              ? 'bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70'
+              : 'bg-slate-200/75 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
           }`}>
             {resCount}
           </span>
         </button>
+
         <button
+          role="tab"
+          aria-selected={activeTab === 'favoris'}
           onClick={() => setActiveTab('favoris')}
-          className={`pb-3 px-4 font-semibold text-xs sm:text-sm transition-colors border-b-2 flex items-center gap-2 cursor-pointer ${
+          className={`min-h-[44px] px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer ${
             activeTab === 'favoris'
-              ? 'border-amber-500 text-amber-600 font-bold'
-              : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              ? 'bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-900/40'
           }`}
           title="Consulter vos leçons favorites sauvegardées"
         >
-          <Bookmark className={`w-4 h-4 ${activeTab === 'favoris' ? 'fill-amber-500 text-amber-500' : ''}`} />
-          <span>Favoris</span>
-          <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${
-            activeTab === 'favoris' ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-600'
+          <Bookmark className={`w-4 h-4 shrink-0 ${activeTab === 'favoris' ? 'fill-amber-500 text-amber-500' : ''}`} />
+          <span className="truncate">Favoris</span>
+          <span className={`text-[11px] px-2 py-0.5 rounded-lg font-extrabold tabular-nums shrink-0 ${
+            activeTab === 'favoris'
+              ? 'bg-amber-50 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70'
+              : 'bg-slate-200/75 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
           }`}>
             {favCount}
           </span>
@@ -5100,10 +5198,10 @@ export default function App() {
             <div>
               <span className="text-xs font-black text-emerald-950 dark:text-emerald-200 uppercase tracking-wider flex items-center gap-1.5">
                 <TrendingUp className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-                Programme officiel sénégalais : 7 leçons complètes d'Économie Première L (Série L1 &amp; L2)
+                Programme officiel sénégalais : 7 chapitres distincts d'Économie Première L (14 leçons intégrales)
               </span>
               <p className="text-[11px] text-emerald-800/90 dark:text-emerald-300/80 mt-0.5">
-                Cours exhaustifs sans résumé : Fondements &amp; Rareté, Agents &amp; Circuit économique, Production &amp; Facteurs, Répartition des Revenus &amp; Lorenz, Consommation (Engel &amp; Keynes), Marchés &amp; Système Monétaire (BCEAO).
+                Cours exhaustifs sans résumé : I. Fondements &amp; Besoins, II. Agents &amp; Circuit, III. Production &amp; Facteurs, IV. Revenus &amp; Inégalités, V. Consommation &amp; Épargne, VI. Marché &amp; Prix, VII. Monnaie &amp; BCEAO.
               </p>
             </div>
             <span className="self-start sm:self-auto text-[11px] font-bold text-emerald-900 dark:text-emerald-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-700 shadow-2xs">
@@ -5146,10 +5244,10 @@ export default function App() {
             <div>
               <span className="text-xs font-black text-teal-950 dark:text-teal-200 uppercase tracking-wider flex items-center gap-1.5">
                 <TrendingUp className="w-4 h-4 text-teal-700 dark:text-teal-400" />
-                Programme officiel Baccalauréat Sénégal : 8 grands chapitres d'Économie Terminale L (Série L1 &amp; L2)
+                Programme officiel Baccalauréat Sénégal : 8 grands chapitres d'Économie Terminale L (16 leçons intégrales)
               </span>
               <p className="text-[11px] text-teal-800/90 dark:text-teal-300/80 mt-0.5">
-                Programme intégral de l'Office du Bac : Croissance (PIB réel), Développement (IDH, PSE), Crises (1929, subprimes), Inflation &amp; Chômage (BIT, secteur informel), Politiques (Carré de Kaldor), Commerce international &amp; ZLECAf / UEMOA.
+                Programme intégral de l'Office du Bac : I. Croissance (PIB), II. Développement &amp; PSE, III. Crises &amp; Fluctuations, IV. Inflation &amp; BCEAO, V. Emploi &amp; Informel, VI. Politiques (Kaldor), VII. Commerce international, VIII. Intégration (UEMOA, ZLECAf).
               </p>
             </div>
             <span className="self-start sm:self-auto text-[11px] font-bold text-teal-900 dark:text-teal-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-teal-200 dark:border-teal-700 shadow-2xs">
@@ -5176,6 +5274,221 @@ export default function App() {
                       isSelected ? 'bg-white/20 text-white' : 'bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-200'
                     }`}
                   >
+                    {part.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Organisation officielle pour l'Espagnol 4ème (LV2 - Niveau A1 Initiation) */}
+      {selectedSubject === 'Espagnol' && selectedClass === '4ème' && activeTab === 'cours' && (
+        <div className="mb-5 bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 dark:from-amber-950/40 dark:via-orange-950/35 dark:to-rose-950/35 border border-amber-200/80 dark:border-amber-800/70 rounded-2xl p-3.5 sm:p-4 shadow-xs transition-colors">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <span className="text-xs font-black text-amber-950 dark:text-amber-200 uppercase tracking-wider flex items-center gap-1.5">
+                <Bookmark className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                Programme officiel Espagnol LV2 — Classe de 4ème (Niveau A1 Initiation)
+              </span>
+              <p className="text-[11px] text-amber-900/80 dark:text-amber-300/80 mt-0.5">
+                Alphabet, phonétique, accentuation, salutations, articles, SER &amp; ESTAR, présent de l'indicatif, diphtongues et expression des goûts (gustar).
+              </p>
+            </div>
+            <span className="self-start sm:self-auto text-[11px] font-bold text-amber-900 dark:text-amber-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-amber-200 dark:border-amber-700 shadow-2xs">
+              4ème • LV2 Initiation
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {ESPAGNOL_4EME_PARTS.map(part => {
+              const isSelected = selectedEspagnol4emePart === part.id;
+              return (
+                <button
+                  key={part.id}
+                  onClick={() => setSelectedEspagnol4emePart(part.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                    isSelected
+                      ? 'bg-rose-700 text-white shadow-sm ring-2 ring-rose-700/20'
+                      : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-rose-100/70 dark:hover:bg-slate-700 border border-amber-200/70 dark:border-slate-700'
+                  }`}
+                >
+                  <span>{part.label}</span>
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold tabular-nums ${
+                    isSelected ? 'bg-white/20 text-white' : 'bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200'
+                  }`}>
+                    {part.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Organisation officielle pour l'Espagnol 3ème (LV2 - Niveau A2 BFEM) */}
+      {selectedSubject === 'Espagnol' && selectedClass === '3ème' && activeTab === 'cours' && (
+        <div className="mb-5 bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 dark:from-amber-950/40 dark:via-orange-950/35 dark:to-rose-950/35 border border-amber-200/80 dark:border-amber-800/70 rounded-2xl p-3.5 sm:p-4 shadow-xs transition-colors">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <span className="text-xs font-black text-amber-950 dark:text-amber-200 uppercase tracking-wider flex items-center gap-1.5">
+                <Bookmark className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                Programme officiel Espagnol LV2 — Classe de 3ème (Préparation BFEM • Niveau A2)
+              </span>
+              <p className="text-[11px] text-amber-900/80 dark:text-amber-300/80 mt-0.5">
+                Gérondif (estar + gerundio), futur proche &amp; simple, obligation, comparatifs, passé simple (pretérito indefinido) vs imparfait, culture hispanique &amp; méthodologie BFEM.
+              </p>
+            </div>
+            <span className="self-start sm:self-auto text-[11px] font-bold text-amber-900 dark:text-amber-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-amber-200 dark:border-amber-700 shadow-2xs">
+              3ème • Examen BFEM
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {ESPAGNOL_3EME_PARTS.map(part => {
+              const isSelected = selectedEspagnol3emePart === part.id;
+              return (
+                <button
+                  key={part.id}
+                  onClick={() => setSelectedEspagnol3emePart(part.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                    isSelected
+                      ? 'bg-rose-700 text-white shadow-sm ring-2 ring-rose-700/20'
+                      : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-rose-100/70 dark:hover:bg-slate-700 border border-amber-200/70 dark:border-slate-700'
+                  }`}
+                >
+                  <span>{part.label}</span>
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold tabular-nums ${
+                    isSelected ? 'bg-white/20 text-white' : 'bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200'
+                  }`}>
+                    {part.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Organisation officielle pour l'Espagnol Seconde (L & S - Niveau A2+/B1) */}
+      {selectedSubject === 'Espagnol' && (selectedClass === 'Seconde' || selectedClass === '2nde') && activeTab === 'cours' && (
+        <div className="mb-5 bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 dark:from-amber-950/40 dark:via-orange-950/35 dark:to-rose-950/35 border border-amber-200/80 dark:border-amber-800/70 rounded-2xl p-3.5 sm:p-4 shadow-xs transition-colors">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <span className="text-xs font-black text-amber-950 dark:text-amber-200 uppercase tracking-wider flex items-center gap-1.5">
+                <Bookmark className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                Programme officiel Espagnol LV2 — Classe de Seconde (Niveau A2+ / B1)
+              </span>
+              <p className="text-[11px] text-amber-900/80 dark:text-amber-300/80 mt-0.5">
+                Nuances SER/ESTAR, POR vs PARA, impératif positif/négatif et enclise, subjonctif présent, passé composé/plus-que-parfait, thèmes de société et compréhension lycée.
+              </p>
+            </div>
+            <span className="self-start sm:self-auto text-[11px] font-bold text-amber-900 dark:text-amber-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-amber-200 dark:border-amber-700 shadow-2xs">
+              Seconde (L &amp; S)
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {ESPAGNOL_2NDE_PARTS.map(part => {
+              const isSelected = selectedEspagnol2ndePart === part.id;
+              return (
+                <button
+                  key={part.id}
+                  onClick={() => setSelectedEspagnol2ndePart(part.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                    isSelected
+                      ? 'bg-rose-700 text-white shadow-sm ring-2 ring-rose-700/20'
+                      : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-rose-100/70 dark:hover:bg-slate-700 border border-amber-200/70 dark:border-slate-700'
+                  }`}
+                >
+                  <span>{part.label}</span>
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold tabular-nums ${
+                    isSelected ? 'bg-white/20 text-white' : 'bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200'
+                  }`}>
+                    {part.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Organisation officielle pour l'Espagnol Première (L & S - Niveau B1) */}
+      {selectedSubject === 'Espagnol' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && (
+        <div className="mb-5 bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 dark:from-amber-950/40 dark:via-orange-950/35 dark:to-rose-950/35 border border-amber-200/80 dark:border-amber-800/70 rounded-2xl p-3.5 sm:p-4 shadow-xs transition-colors">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <span className="text-xs font-black text-amber-950 dark:text-amber-200 uppercase tracking-wider flex items-center gap-1.5">
+                <Bookmark className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                Programme officiel Espagnol LV2 — Classe de Première (Niveau B1)
+              </span>
+              <p className="text-[11px] text-amber-900/80 dark:text-amber-300/80 mt-0.5">
+                Conditionnel, imparfait du subjonctif et concordance des temps, discours indirect, voix passive, périphrases verbales, monde afro-hispanique et essai argumenté.
+              </p>
+            </div>
+            <span className="self-start sm:self-auto text-[11px] font-bold text-amber-900 dark:text-amber-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-amber-200 dark:border-amber-700 shadow-2xs">
+              Première (L &amp; S)
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {ESPAGNOL_1ERE_PARTS.map(part => {
+              const isSelected = selectedEspagnol1erePart === part.id;
+              return (
+                <button
+                  key={part.id}
+                  onClick={() => setSelectedEspagnol1erePart(part.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                    isSelected
+                      ? 'bg-rose-700 text-white shadow-sm ring-2 ring-rose-700/20'
+                      : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-rose-100/70 dark:hover:bg-slate-700 border border-amber-200/70 dark:border-slate-700'
+                  }`}
+                >
+                  <span>{part.label}</span>
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold tabular-nums ${
+                    isSelected ? 'bg-white/20 text-white' : 'bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200'
+                  }`}>
+                    {part.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Organisation officielle pour l'Espagnol Terminale (Baccalauréat - Niveau B1+/B2) */}
+      {selectedSubject === 'Espagnol' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && (
+        <div className="mb-5 bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 dark:from-amber-950/40 dark:via-orange-950/35 dark:to-rose-950/35 border border-amber-200/80 dark:border-amber-800/70 rounded-2xl p-3.5 sm:p-4 shadow-xs transition-colors">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <span className="text-xs font-black text-amber-950 dark:text-amber-200 uppercase tracking-wider flex items-center gap-1.5">
+                <Bookmark className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                Programme officiel Espagnol — Terminale (Préparation Baccalauréat • Niveau B1+/B2)
+              </span>
+              <p className="text-[11px] text-amber-900/80 dark:text-amber-300/80 mt-0.5">
+                Subordonnées temporelles/concessives/finales, traduction thème &amp; version du Bac, place des femmes et littérature engagée, écologie, mondialisation et sujet Bac blanc corrigé.
+              </p>
+            </div>
+            <span className="self-start sm:self-auto text-[11px] font-bold text-amber-900 dark:text-amber-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-amber-200 dark:border-amber-700 shadow-2xs">
+              Terminale • Examen du Bac
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {ESPAGNOL_TLE_PARTS.map(part => {
+              const isSelected = selectedEspagnolTlePart === part.id;
+              return (
+                <button
+                  key={part.id}
+                  onClick={() => setSelectedEspagnolTlePart(part.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                    isSelected
+                      ? 'bg-rose-700 text-white shadow-sm ring-2 ring-rose-700/20'
+                      : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-rose-100/70 dark:hover:bg-slate-700 border border-amber-200/70 dark:border-slate-700'
+                  }`}
+                >
+                  <span>{part.label}</span>
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold tabular-nums ${
+                    isSelected ? 'bg-white/20 text-white' : 'bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200'
+                  }`}>
                     {part.count}
                   </span>
                 </button>
@@ -5872,18 +6185,18 @@ export default function App() {
 
       {/* Organisation officielle pour l'Anglais Seconde (Séries L & S) */}
       {selectedSubject === 'Anglais' && (selectedClass === 'Seconde' || selectedClass === '2nde') && activeTab === 'cours' && (
-        <div className="mb-5 bg-gradient-to-r from-sky-50 via-teal-50 to-sky-50 border border-sky-200/80 rounded-2xl p-3.5 sm:p-4 shadow-xs">
+        <div className="mb-5 bg-gradient-to-r from-sky-50 via-teal-50 to-sky-50 dark:from-sky-950/40 dark:via-teal-950/40 dark:to-sky-950/40 border border-sky-200/80 dark:border-sky-800/70 rounded-2xl p-3.5 sm:p-4 shadow-xs transition-colors">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div>
-              <span className="text-xs font-black text-sky-900 uppercase tracking-wider flex items-center gap-1.5">
-                <Bookmark className="w-4 h-4 text-sky-700" />
-                Programme officiel national APC : 14 Units &amp; Modules exhaustifs (Séries L &amp; S)
+              <span className="text-xs font-black text-sky-900 dark:text-sky-200 uppercase tracking-wider flex items-center gap-1.5">
+                <Bookmark className="w-4 h-4 text-sky-700 dark:text-sky-400" />
+                Programme officiel national APC : 16 Modules &amp; +240 Verbes (Séries L &amp; S)
               </span>
-              <p className="text-[11px] text-sky-800/80 mt-0.5">
-                Anglais Seconde (L &amp; S) : Thèmes de société, Conjugaison de tous les temps, Quantifieurs &amp; déterminants, Auxiliaires modaux &amp; passé, Voix passive, Discours rapporté, Orthographe &amp; Verbes irréguliers.
+              <p className="text-[11px] text-sky-800/80 dark:text-sky-300/80 mt-0.5">
+                Anglais Seconde (L &amp; S) : Thèmes de société, Conjugaison, Quantifieurs, Modaux, Voix passive, Discours rapporté, +120 Verbes Réguliers &amp; +120 Verbes Irréguliers.
               </p>
             </div>
-            <span className="self-start sm:self-auto text-[11px] font-bold text-sky-800 bg-white px-2.5 py-1 rounded-full border border-sky-200 shadow-2xs">
+            <span className="self-start sm:self-auto text-[11px] font-bold text-sky-800 dark:text-sky-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-sky-200 dark:border-sky-700 shadow-2xs">
               Classe de Seconde (L &amp; S)
             </span>
           </div>
@@ -5894,16 +6207,16 @@ export default function App() {
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                 selectedAnglais2ndePart === 'all'
                   ? 'bg-sky-700 text-white shadow-sm ring-2 ring-sky-700/20'
-                  : 'bg-white text-gray-700 hover:bg-sky-100/70 border border-sky-200/70'
+                  : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-sky-100/70 dark:hover:bg-slate-700 border border-sky-200/70 dark:border-slate-700'
               }`}
             >
               <span>Toutes les Units</span>
               <span
-                className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold ${
-                  selectedAnglais2ndePart === 'all' ? 'bg-white/20 text-white' : 'bg-sky-100 text-sky-800'
+                className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold tabular-nums ${
+                  selectedAnglais2ndePart === 'all' ? 'bg-white/20 text-white' : 'bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-200'
                 }`}
               >
-                14
+                16
               </span>
             </button>
             {ANGLAIS_2NDE_PARTS.slice(1).map(part => {
@@ -5915,13 +6228,13 @@ export default function App() {
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                     isSelected
                       ? 'bg-sky-700 text-white shadow-sm ring-2 ring-sky-700/20'
-                      : 'bg-white text-gray-700 hover:bg-sky-100/70 border border-sky-200/70'
+                      : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-sky-100/70 dark:hover:bg-slate-700 border border-sky-200/70 dark:border-slate-700'
                   }`}
                 >
                   <span>{part.label}</span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-sky-100 text-sky-800'
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold tabular-nums ${
+                      isSelected ? 'bg-white/20 text-white' : 'bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-200'
                     }`}
                   >
                     {part.count}
@@ -5935,18 +6248,18 @@ export default function App() {
 
       {/* Organisation officielle pour l'Anglais Première (Séries L & S) */}
       {selectedSubject === 'Anglais' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && (
-        <div className="mb-5 bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 border border-sky-200/90 rounded-2xl p-3.5 sm:p-4 shadow-xs">
+        <div className="mb-5 bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 dark:from-sky-950/40 dark:via-blue-950/40 dark:to-indigo-950/40 border border-sky-200/90 dark:border-sky-800/70 rounded-2xl p-3.5 sm:p-4 shadow-xs transition-colors">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div>
-              <span className="text-xs font-black text-sky-950 uppercase tracking-wider flex items-center gap-1.5">
-                <Bookmark className="w-4 h-4 text-sky-700" />
-                Manuel Complet d'Anglais — Première (Séries L &amp; S) — 26 Units Intégrales
+              <span className="text-xs font-black text-sky-950 dark:text-sky-200 uppercase tracking-wider flex items-center gap-1.5">
+                <Bookmark className="w-4 h-4 text-sky-700 dark:text-sky-400" />
+                Manuel Complet d'Anglais — Première (Séries L &amp; S) — 28 Units &amp; +240 Verbes
               </span>
-              <p className="text-[11px] text-sky-900/80 mt-0.5">
-                Cours intégraux sans résumé : Système verbal complet (Simple Present, Continuous, Past, Perfect, Futurs), Déterminants, Modaux, Passif, Discours rapporté, Conditionnels, Thématiques de société, Expression écrite, Phonologie &amp; Évaluation.
+              <p className="text-[11px] text-sky-900/80 dark:text-sky-300/80 mt-0.5">
+                Système verbal complet, Déterminants, Modaux, Passif, Discours rapporté, Conditionnels, +120 Verbes Réguliers &amp; +120 Verbes Irréguliers, Expression écrite &amp; Phonologie.
               </p>
             </div>
-            <span className="self-start sm:self-auto text-[11px] font-bold text-sky-800 bg-white px-2.5 py-1 rounded-full border border-sky-200 shadow-2xs">
+            <span className="self-start sm:self-auto text-[11px] font-bold text-sky-800 dark:text-sky-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-sky-200 dark:border-sky-700 shadow-2xs">
               Classe de Première (L &amp; S)
             </span>
           </div>
@@ -5957,16 +6270,16 @@ export default function App() {
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                 selectedAnglais1erePart === 'all'
                   ? 'bg-sky-700 text-white shadow-sm ring-2 ring-sky-700/20'
-                  : 'bg-white text-gray-700 hover:bg-sky-100/70 border border-sky-200/70'
+                  : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-sky-100/70 dark:hover:bg-slate-700 border border-sky-200/70 dark:border-slate-700'
               }`}
             >
-              <span>Toutes les 26 Units</span>
+              <span>Toutes les 28 Units</span>
               <span
-                className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold ${
-                  selectedAnglais1erePart === 'all' ? 'bg-white/20 text-white' : 'bg-sky-100 text-sky-800'
+                className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold tabular-nums ${
+                  selectedAnglais1erePart === 'all' ? 'bg-white/20 text-white' : 'bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-200'
                 }`}
               >
-                26
+                28
               </span>
             </button>
             {ANGLAIS_1ERE_PARTS.slice(1).map(part => {
@@ -5978,13 +6291,13 @@ export default function App() {
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                     isSelected
                       ? 'bg-sky-700 text-white shadow-sm ring-2 ring-sky-700/20'
-                      : 'bg-white text-gray-700 hover:bg-sky-100/70 border border-sky-200/70'
+                      : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-sky-100/70 dark:hover:bg-slate-700 border border-sky-200/70 dark:border-slate-700'
                   }`}
                 >
                   <span>{part.label}</span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-sky-100 text-sky-800'
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold tabular-nums ${
+                      isSelected ? 'bg-white/20 text-white' : 'bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-200'
                     }`}
                   >
                     {part.count}
@@ -5998,18 +6311,18 @@ export default function App() {
 
       {/* Organisation officielle pour l'Anglais Terminale (Séries L & S - Préparation Bac) */}
       {selectedSubject === 'Anglais' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && (
-        <div className="mb-5 bg-gradient-to-r from-indigo-50 via-purple-50 to-blue-50 border border-indigo-200/90 rounded-2xl p-3.5 sm:p-4 shadow-xs">
+        <div className="mb-5 bg-gradient-to-r from-indigo-50 via-purple-50 to-blue-50 dark:from-indigo-950/40 dark:via-purple-950/40 dark:to-blue-950/40 border border-indigo-200/90 dark:border-indigo-800/70 rounded-2xl p-3.5 sm:p-4 shadow-xs transition-colors">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div>
-              <span className="text-xs font-black text-indigo-950 uppercase tracking-wider flex items-center gap-1.5">
-                <Bookmark className="w-4 h-4 text-indigo-700" />
-                Manuel Officiel d'Anglais — Terminale (Séries L &amp; S) — Préparation Complète au Baccalauréat
+              <span className="text-xs font-black text-indigo-950 dark:text-indigo-200 uppercase tracking-wider flex items-center gap-1.5">
+                <Bookmark className="w-4 h-4 text-indigo-700 dark:text-indigo-400" />
+                Manuel Officiel d'Anglais — Terminale (Séries L &amp; S) — 20 Modules &amp; +240 Verbes Bac
               </span>
-              <p className="text-[11px] text-indigo-900/80 mt-0.5">
-                Programme officiel complet sans résumé : Masterclass Grammaire &amp; 12 temps, Les 30 Grands Thèmes du Bac, Phonologie &amp; Accentuation, Méthodologie des Transformations, Essay argumentatif (200–250 mots) &amp; Sujet blanc officiel avec corrigé intégral.
+              <p className="text-[11px] text-indigo-900/80 dark:text-indigo-300/80 mt-0.5">
+                Masterclass Grammaire &amp; 12 temps, Les 30 Grands Thèmes du Bac, Phonologie, +120 Verbes Réguliers &amp; +120 Verbes Irréguliers, Essay &amp; Sujet Bac blanc corrigé.
               </p>
             </div>
-            <span className="self-start sm:self-auto text-[11px] font-bold text-indigo-800 bg-white px-2.5 py-1 rounded-full border border-indigo-200 shadow-2xs">
+            <span className="self-start sm:self-auto text-[11px] font-bold text-indigo-800 dark:text-indigo-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-indigo-200 dark:border-indigo-700 shadow-2xs">
               Classe de Terminale (L &amp; S)
             </span>
           </div>
@@ -6020,16 +6333,16 @@ export default function App() {
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                 selectedAnglaisTlePart === 'all'
                   ? 'bg-indigo-700 text-white shadow-sm ring-2 ring-indigo-700/20'
-                  : 'bg-white text-gray-700 hover:bg-indigo-100/70 border border-indigo-200/70'
+                  : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-indigo-100/70 dark:hover:bg-slate-700 border border-indigo-200/70 dark:border-slate-700'
               }`}
             >
-              <span>Tous les 18 Modules du Bac</span>
+              <span>Tous les 20 Modules du Bac</span>
               <span
-                className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold ${
-                  selectedAnglaisTlePart === 'all' ? 'bg-white/20 text-white' : 'bg-indigo-100 text-indigo-800'
+                className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold tabular-nums ${
+                  selectedAnglaisTlePart === 'all' ? 'bg-white/20 text-white' : 'bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200'
                 }`}
               >
-                18
+                20
               </span>
             </button>
             {ANGLAIS_TLE_PARTS.slice(1).map(part => {
@@ -6041,13 +6354,13 @@ export default function App() {
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                     isSelected
                       ? 'bg-indigo-700 text-white shadow-sm ring-2 ring-indigo-700/20'
-                      : 'bg-white text-gray-700 hover:bg-indigo-100/70 border border-indigo-200/70'
+                      : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-indigo-100/70 dark:hover:bg-slate-700 border border-indigo-200/70 dark:border-slate-700'
                   }`}
                 >
                   <span>{part.label}</span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-indigo-100 text-indigo-800'
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold tabular-nums ${
+                      isSelected ? 'bg-white/20 text-white' : 'bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200'
                     }`}
                   >
                     {part.count}
@@ -6060,18 +6373,18 @@ export default function App() {
       )}
 
       {selectedSubject === 'Anglais' && selectedClass === '5ème' && activeTab === 'cours' && (
-        <div className="mb-5 bg-gradient-to-r from-sky-50 via-blue-50 to-sky-50 border border-sky-200/80 rounded-2xl p-3.5 sm:p-4 shadow-xs">
+        <div className="mb-5 bg-gradient-to-r from-sky-50 via-blue-50 to-sky-50 dark:from-sky-950/40 dark:via-blue-950/40 dark:to-sky-950/40 border border-sky-200/80 dark:border-sky-800/70 rounded-2xl p-3.5 sm:p-4 shadow-xs transition-colors">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div>
-              <span className="text-xs font-black text-sky-900 uppercase tracking-wider flex items-center gap-1.5">
-                <Bookmark className="w-4 h-4 text-sky-700" />
-                Programme officiel complet (Ibrahima Kane) : 33 leçons (Volumes 1 & 2)
+              <span className="text-xs font-black text-sky-900 dark:text-sky-200 uppercase tracking-wider flex items-center gap-1.5">
+                <Bookmark className="w-4 h-4 text-sky-700 dark:text-sky-400" />
+                Programme officiel complet (Ibrahima Kane) : 35 leçons &amp; +240 Verbes
               </span>
-              <p className="text-[11px] text-sky-800/80 mt-0.5">
-                Cours intégraux sans résumé — Conjugaisons, modaux, grammaire, comparatifs, orthographe, introduction et conclusion
+              <p className="text-[11px] text-sky-800/80 dark:text-sky-300/80 mt-0.5">
+                Cours intégraux sans résumé — Conjugaisons, modaux, grammaire, +120 Verbes Réguliers &amp; +120 Verbes Irréguliers, orthographe et expression écrite.
               </p>
             </div>
-            <span className="self-start sm:self-auto text-[11px] font-bold text-sky-800 bg-white px-2.5 py-1 rounded-full border border-sky-200 shadow-2xs">
+            <span className="self-start sm:self-auto text-[11px] font-bold text-sky-800 dark:text-sky-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-sky-200 dark:border-sky-700 shadow-2xs">
               Classe de 5ème uniquement
             </span>
           </div>
@@ -6083,16 +6396,16 @@ export default function App() {
                 <button
                   key={part.id}
                   onClick={() => setSelectedAnglaisPart(part.id)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                     isSelected
                       ? 'bg-sky-700 text-white shadow-sm ring-2 ring-sky-700/20'
-                      : 'bg-white text-gray-700 hover:bg-sky-100/70 border border-sky-200/70'
+                      : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-sky-100/70 dark:hover:bg-slate-700 border border-sky-200/70 dark:border-slate-700'
                   }`}
                 >
                   <span>{part.label}</span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-sky-100 text-sky-800'
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold tabular-nums ${
+                      isSelected ? 'bg-white/20 text-white' : 'bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-200'
                     }`}
                   >
                     {part.count}
@@ -6104,20 +6417,20 @@ export default function App() {
         </div>
       )}
 
-      {/* Organisation officielle par parties pour Anglais 4ème (Programme officiel complet - 30 leçons) */}
+      {/* Organisation officielle par parties pour Anglais 4ème (Programme officiel complet - 32 modules) */}
       {selectedSubject === 'Anglais' && selectedClass === '4ème' && activeTab === 'cours' && (
-        <div className="mb-5 bg-gradient-to-r from-teal-50 via-cyan-50 to-teal-50 border border-teal-200/80 rounded-2xl p-3.5 sm:p-4 shadow-xs">
+        <div className="mb-5 bg-gradient-to-r from-teal-50 via-cyan-50 to-teal-50 dark:from-teal-950/40 dark:via-cyan-950/40 dark:to-teal-950/40 border border-teal-200/80 dark:border-teal-800/70 rounded-2xl p-3.5 sm:p-4 shadow-xs transition-colors">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div>
-              <span className="text-xs font-black text-teal-900 uppercase tracking-wider flex items-center gap-1.5">
-                <Bookmark className="w-4 h-4 text-teal-700" />
-                Programme officiel complet d'Anglais 4ème : 30 leçons intégrales
+              <span className="text-xs font-black text-teal-900 dark:text-teal-200 uppercase tracking-wider flex items-center gap-1.5">
+                <Bookmark className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+                Programme officiel complet d'Anglais 4ème : 32 leçons &amp; +240 Verbes
               </span>
-              <p className="text-[11px] text-teal-800/80 mt-0.5">
-                Cours exhaustifs rédigés en français — Règles claires, tableaux comparatifs, structures verbales, exemples bilingues et exercices corrigés
+              <p className="text-[11px] text-teal-800/80 dark:text-teal-300/80 mt-0.5">
+                Cours exhaustifs rédigés en français — Règles claires, structures verbales, +120 Verbes Réguliers &amp; +120 Verbes Irréguliers, et exercices corrigés.
               </p>
             </div>
-            <span className="self-start sm:self-auto text-[11px] font-bold text-teal-800 bg-white px-2.5 py-1 rounded-full border border-teal-200 shadow-2xs">
+            <span className="self-start sm:self-auto text-[11px] font-bold text-teal-800 dark:text-teal-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-teal-200 dark:border-teal-700 shadow-2xs">
               Classe de 4ème uniquement
             </span>
           </div>
@@ -6129,16 +6442,16 @@ export default function App() {
                 <button
                   key={part.id}
                   onClick={() => setSelectedAnglais4emePart(part.id)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                     isSelected
                       ? 'bg-teal-700 text-white shadow-sm ring-2 ring-teal-700/20'
-                      : 'bg-white text-gray-700 hover:bg-teal-100/70 border border-teal-200/70'
+                      : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-teal-100/70 dark:hover:bg-slate-700 border border-teal-200/70 dark:border-slate-700'
                   }`}
                 >
                   <span>{part.label}</span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-teal-100 text-teal-800'
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold tabular-nums ${
+                      isSelected ? 'bg-white/20 text-white' : 'bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-200'
                     }`}
                   >
                     {part.count}
@@ -6146,6 +6459,26 @@ export default function App() {
                 </button>
               );
             })}
+          </div>
+        </div>
+      )}
+
+      {/* Bandeau d'information pour Anglais 3ème / BFEM (18 leçons + 2 répertoires de +240 verbes) */}
+      {selectedSubject === 'Anglais' && selectedClass === '3ème' && activeTab === 'cours' && (
+        <div className="mb-5 bg-gradient-to-r from-sky-50 via-indigo-50 to-amber-50 dark:from-sky-950/40 dark:via-indigo-950/40 dark:to-amber-950/30 border border-sky-200/80 dark:border-sky-800/70 rounded-2xl p-3.5 sm:p-4 shadow-xs transition-colors">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span className="text-xs font-black text-sky-950 dark:text-sky-200 uppercase tracking-wider flex items-center gap-1.5">
+                <Bookmark className="w-4 h-4 text-sky-700 dark:text-sky-400" />
+                Programme officiel Anglais 3ème (BFEM) : 18 Leçons &amp; +240 Verbes Réguliers/Irréguliers
+              </span>
+              <p className="text-[11px] text-sky-900/80 dark:text-sky-300/80 mt-0.5">
+                Grammaire approfondie (Leçons 1-9), Thématiques d'argumentation BFEM (Leçons 10-18) et Répertoires complets de +120 verbes réguliers et +120 verbes irréguliers.
+              </p>
+            </div>
+            <span className="self-start sm:self-auto text-[11px] font-bold text-sky-900 dark:text-sky-200 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-sky-200 dark:border-sky-700 shadow-2xs shrink-0">
+              3ème • Examen BFEM
+            </span>
           </div>
         </div>
       )}
@@ -6858,54 +7191,126 @@ export default function App() {
               </div>
             )}
 
-            {/* Séparateurs thématiques pour Économie Première L (Série L1 & L2) */}
+            {/* Séparateurs de Chapitres pour Économie Première L (Série L1 & L2) */}
             {selectedSubject === 'Économie' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEconomie1erePart === 'all' && item.id === 'eco-1ere-cours-1' && (
               <div className="pt-2 pb-1">
                 <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-100/80 dark:bg-emerald-950/70 rounded-xl border border-emerald-300/80 dark:border-emerald-800/70 text-emerald-950 dark:text-emerald-200 font-black text-xs sm:text-sm uppercase tracking-wide">
-                  <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
-                  <span>PARTIE 1 : LES FONDEMENTS DE L'ÉCONOMIE ET LES FACTEURS DE PRODUCTION (Leçons 1 à 3)</span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                  <span>CHAPITRE I : LES FONDEMENTS DE L'ÉCONOMIE ET LES BESOINS HUMAINS (Leçons 1 et 2)</span>
                 </div>
               </div>
             )}
-            {selectedSubject === 'Économie' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEconomie1erePart === 'all' && item.id === 'eco-1ere-cours-4' && (
+            {selectedSubject === 'Économie' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEconomie1erePart === 'all' && item.id === 'eco-1ere-cours-3' && (
               <div className="pt-4 pb-1">
                 <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-100/80 dark:bg-emerald-950/70 rounded-xl border border-emerald-300/80 dark:border-emerald-800/70 text-emerald-950 dark:text-emerald-200 font-black text-xs sm:text-sm uppercase tracking-wide">
-                  <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
-                  <span>PARTIE 2 : REVENUS, CONSOMMATION DES MÉNAGES ET ÉPARGNE (Leçons 4 et 5)</span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                  <span>CHAPITRE II : LES AGENTS ÉCONOMIQUES ET LE CIRCUIT ÉCONOMIQUE (Leçons 3 et 4)</span>
                 </div>
               </div>
             )}
-            {selectedSubject === 'Économie' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEconomie1erePart === 'all' && item.id === 'eco-1ere-cours-6' && (
+            {selectedSubject === 'Économie' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEconomie1erePart === 'all' && item.id === 'eco-1ere-cours-5' && (
               <div className="pt-4 pb-1">
                 <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-100/80 dark:bg-emerald-950/70 rounded-xl border border-emerald-300/80 dark:border-emerald-800/70 text-emerald-950 dark:text-emerald-200 font-black text-xs sm:text-sm uppercase tracking-wide">
-                  <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
-                  <span>PARTIE 3 : LES MÉCANISMES DU MARCHÉ ET LE SYSTÈME BANCAIRE (Leçons 6 et 7)</span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                  <span>CHAPITRE III : LA PRODUCTION ET LES FACTEURS DE PRODUCTION (Leçons 5 et 6)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Économie' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEconomie1erePart === 'all' && item.id === 'eco-1ere-cours-7' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-100/80 dark:bg-emerald-950/70 rounded-xl border border-emerald-300/80 dark:border-emerald-800/70 text-emerald-950 dark:text-emerald-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                  <span>CHAPITRE IV : LA FORMATION ET LA RÉPARTITION DES REVENUS (Leçons 7 et 8)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Économie' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEconomie1erePart === 'all' && item.id === 'eco-1ere-cours-9' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-100/80 dark:bg-emerald-950/70 rounded-xl border border-emerald-300/80 dark:border-emerald-800/70 text-emerald-950 dark:text-emerald-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                  <span>CHAPITRE V : LA CONSOMMATION DES MÉNAGES ET L'ÉPARGNE (Leçons 9 et 10)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Économie' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEconomie1erePart === 'all' && item.id === 'eco-1ere-cours-11' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-100/80 dark:bg-emerald-950/70 rounded-xl border border-emerald-300/80 dark:border-emerald-800/70 text-emerald-950 dark:text-emerald-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                  <span>CHAPITRE VI : LE MARCHÉ ET LA DÉTERMINATION DES PRIX (Leçons 11 et 12)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Économie' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEconomie1erePart === 'all' && item.id === 'eco-1ere-cours-13' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-100/80 dark:bg-emerald-950/70 rounded-xl border border-emerald-300/80 dark:border-emerald-800/70 text-emerald-950 dark:text-emerald-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                  <span>CHAPITRE VII : LA MONNAIE ET LE SYSTÈME BANCAIRE (Leçons 13 et 14)</span>
                 </div>
               </div>
             )}
 
-            {/* Séparateurs thématiques pour Économie Terminale L (Série L1 & L2 - Examen du Baccalauréat) */}
+            {/* Séparateurs de Chapitres pour Économie Terminale L (Série L1 & L2 - Examen du Baccalauréat) */}
             {selectedSubject === 'Économie' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEconomieTlePart === 'all' && item.id === 'eco-tle-cours-1' && (
               <div className="pt-2 pb-1">
                 <div className="flex items-center gap-2 px-3.5 py-2 bg-teal-100/80 dark:bg-teal-950/70 rounded-xl border border-teal-300/80 dark:border-teal-800/70 text-teal-950 dark:text-teal-200 font-black text-xs sm:text-sm uppercase tracking-wide">
-                  <span className="w-2 h-2 rounded-full bg-teal-600"></span>
-                  <span>PREMIÈRE PARTIE : CROISSANCE ÉCONOMIQUE, CRISES ET DÉVELOPPEMENT AU SÉNÉGAL (Leçons 1 à 3)</span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+                  <span>CHAPITRE I : LA CROISSANCE ÉCONOMIQUE ET SES MESURES (Leçons 1 et 2)</span>
                 </div>
               </div>
             )}
-            {selectedSubject === 'Économie' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEconomieTlePart === 'all' && item.id === 'eco-tle-cours-4' && (
+            {selectedSubject === 'Économie' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEconomieTlePart === 'all' && item.id === 'eco-tle-cours-3' && (
               <div className="pt-4 pb-1">
                 <div className="flex items-center gap-2 px-3.5 py-2 bg-teal-100/80 dark:bg-teal-950/70 rounded-xl border border-teal-300/80 dark:border-teal-800/70 text-teal-950 dark:text-teal-200 font-black text-xs sm:text-sm uppercase tracking-wide">
-                  <span className="w-2 h-2 rounded-full bg-teal-600"></span>
-                  <span>DEUXIÈME PARTIE : DÉSÉQUILIBRES MACROÉCONOMIQUES ET POLITIQUES DE RÉGULATION (Leçons 4 à 6)</span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+                  <span>CHAPITRE II : CROISSANCE, DÉVELOPPEMENT ET DÉVELOPPEMENT DURABLE AU SÉNÉGAL (Leçons 3 et 4)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Économie' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEconomieTlePart === 'all' && item.id === 'eco-tle-cours-5' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-teal-100/80 dark:bg-teal-950/70 rounded-xl border border-teal-300/80 dark:border-teal-800/70 text-teal-950 dark:text-teal-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+                  <span>CHAPITRE III : LES FLUCTUATIONS ET LES CRISES ÉCONOMIQUES MONDIALES (Leçons 5 et 6)</span>
                 </div>
               </div>
             )}
             {selectedSubject === 'Économie' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEconomieTlePart === 'all' && item.id === 'eco-tle-cours-7' && (
               <div className="pt-4 pb-1">
                 <div className="flex items-center gap-2 px-3.5 py-2 bg-teal-100/80 dark:bg-teal-950/70 rounded-xl border border-teal-300/80 dark:border-teal-800/70 text-teal-950 dark:text-teal-200 font-black text-xs sm:text-sm uppercase tracking-wide">
-                  <span className="w-2 h-2 rounded-full bg-teal-600"></span>
-                  <span>TROISIÈME PARTIE : COMMERCE INTERNATIONAL, MONDIALISATION ET INTÉGRATION AFRICAINE (Leçons 7 et 8)</span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+                  <span>CHAPITRE IV : L'INFLATION ET LA RÉGULATION MONÉTAIRE (Leçons 7 et 8)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Économie' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEconomieTlePart === 'all' && item.id === 'eco-tle-cours-9' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-teal-100/80 dark:bg-teal-950/70 rounded-xl border border-teal-300/80 dark:border-teal-800/70 text-teal-950 dark:text-teal-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+                  <span>CHAPITRE V : L'EMPLOI, LE CHÔMAGE ET LE MARCHÉ DU TRAVAIL AU SÉNÉGAL (Leçons 9 et 10)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Économie' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEconomieTlePart === 'all' && item.id === 'eco-tle-cours-11' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-teal-100/80 dark:bg-teal-950/70 rounded-xl border border-teal-300/80 dark:border-teal-800/70 text-teal-950 dark:text-teal-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+                  <span>CHAPITRE VI : LES POLITIQUES ÉCONOMIQUES CONJONCTURELLES ET STRUCTURELLES (Leçons 11 et 12)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Économie' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEconomieTlePart === 'all' && item.id === 'eco-tle-cours-13' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-teal-100/80 dark:bg-teal-950/70 rounded-xl border border-teal-300/80 dark:border-teal-800/70 text-teal-950 dark:text-teal-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+                  <span>CHAPITRE VII : LE COMMERCE INTERNATIONAL ET LA MONDIALISATION (Leçons 13 et 14)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Économie' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEconomieTlePart === 'all' && item.id === 'eco-tle-cours-15' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-teal-100/80 dark:bg-teal-950/70 rounded-xl border border-teal-300/80 dark:border-teal-800/70 text-teal-950 dark:text-teal-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+                  <span>CHAPITRE VIII : L'INTÉGRATION ÉCONOMIQUE RÉGIONALE ET LE PANAFRICANISME (Leçons 15 et 16)</span>
                 </div>
               </div>
             )}
@@ -7183,9 +7588,17 @@ export default function App() {
             )}
             {selectedSubject === 'Anglais' && (selectedClass === 'Seconde' || selectedClass === '2nde') && activeTab === 'cours' && selectedAnglais2ndePart === 'all' && item.id === 'anglais-2nde-cours-14' && (
               <div className="pt-4 pb-1">
-                <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-100/80 rounded-xl border border-emerald-300/80 text-emerald-950 font-black text-xs sm:text-sm uppercase tracking-wide">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-100/80 dark:bg-emerald-950/60 rounded-xl border border-emerald-300/80 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200 font-black text-xs sm:text-sm uppercase tracking-wide">
                   <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
                   <span>PARTIE 7 : ORTHOGRAPHE, LETTRES MUETTES, FORMATION DES MOTS &amp; VERBES IRRÉGULIERS (Unit 14)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Anglais' && (selectedClass === 'Seconde' || selectedClass === '2nde') && activeTab === 'cours' && selectedAnglais2ndePart === 'all' && item.id === 'anglais-2nde-verbes-reguliers' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-blue-100/80 dark:bg-blue-950/60 rounded-xl border border-blue-300/80 dark:border-blue-800 text-blue-950 dark:text-blue-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-blue-600"></span>
+                  <span>PARTIE 8 (ANNEXE) : +120 VERBES RÉGULIERS &amp; +120 VERBES IRRÉGULIERS ESSENTIELS</span>
                 </div>
               </div>
             )}
@@ -7231,6 +7644,14 @@ export default function App() {
                 </div>
               </div>
             )}
+            {selectedSubject === 'Anglais' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedAnglais1erePart === 'all' && item.id === 'anglais-1ere-verbes-reguliers' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-blue-100/80 dark:bg-blue-950/60 rounded-xl border border-blue-300/80 dark:border-blue-800 text-blue-950 dark:text-blue-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-blue-600"></span>
+                  <span>PARTIE 6 (ANNEXE) : +120 VERBES RÉGULIERS &amp; +120 VERBES IRRÉGULIERS ESSENTIELS</span>
+                </div>
+              </div>
+            )}
 
             {/* Séparateurs thématiques pour Anglais Terminale (Séries L & S - Préparation Bac) */}
             {selectedSubject === 'Anglais' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedAnglaisTlePart === 'all' && item.id === 'anglais-tle-unit-01' && (
@@ -7262,6 +7683,14 @@ export default function App() {
                 <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-100/80 rounded-xl border border-emerald-300/80 text-emerald-950 font-black text-xs sm:text-sm uppercase tracking-wide">
                   <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
                   <span>PARTIE V : MÉTHODOLOGIE INTÉGRALE DES ÉPREUVES DU BACCALAURÉAT &amp; BAC BLANC (Modules 14 à 18)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Anglais' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedAnglaisTlePart === 'all' && item.id === 'anglais-tle-verbes-reguliers' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-blue-100/80 dark:bg-blue-950/60 rounded-xl border border-blue-300/80 dark:border-blue-800 text-blue-950 dark:text-blue-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-blue-600"></span>
+                  <span>PARTIE VI (ANNEXE BAC) : +120 VERBES RÉGULIERS &amp; +120 VERBES IRRÉGULIERS</span>
                 </div>
               </div>
             )}
@@ -7651,9 +8080,17 @@ export default function App() {
             )}
             {selectedSubject === 'Anglais' && selectedClass === '5ème' && activeTab === 'cours' && selectedAnglaisPart === 'all' && item.id === 'anglais-5eme-lecon-30' && (
               <div className="pt-4 pb-1">
-                <div className="flex items-center gap-2 px-3.5 py-2 bg-sky-100/80 rounded-xl border border-sky-300/80 text-sky-950 font-black text-xs sm:text-sm uppercase tracking-wide">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-sky-100/80 dark:bg-sky-950/60 rounded-xl border border-sky-300/80 dark:border-sky-800 text-sky-950 dark:text-sky-200 font-black text-xs sm:text-sm uppercase tracking-wide">
                   <span className="w-2 h-2 rounded-full bg-sky-600"></span>
-                  <span>VOLUME 2 • PARTIE 4 : EXPRESSION ÉCRITE, MÉTHODOLOGIE & ORAL (Leçons 30 à 33)</span>
+                  <span>VOLUME 2 • PARTIE 4 : EXPRESSION ÉCRITE, MÉTHODOLOGIE &amp; ORAL (Leçons 30 à 33)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Anglais' && selectedClass === '5ème' && activeTab === 'cours' && selectedAnglaisPart === 'all' && item.id === 'anglais-5eme-verbes-reguliers' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-blue-100/80 dark:bg-blue-950/60 rounded-xl border border-blue-300/80 dark:border-blue-800 text-blue-950 dark:text-blue-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-blue-600"></span>
+                  <span>ANNEXE COMPLÈTE : +120 VERBES RÉGULIERS &amp; +120 VERBES IRRÉGULIERS</span>
                 </div>
               </div>
             )}
@@ -7663,7 +8100,7 @@ export default function App() {
               <div className="pt-2 pb-1">
                 <div className="flex items-center gap-2 px-3.5 py-2 bg-teal-100/80 rounded-xl border border-teal-300/80 text-teal-950 font-black text-xs sm:text-sm uppercase tracking-wide">
                   <span className="w-2 h-2 rounded-full bg-teal-600"></span>
-                  <span>PARTIE 1 : GRAMMAIRE FONDAMENTALE & SYSTÈME DU PRÉSENT (Leçons 1 à 8)</span>
+                  <span>PARTIE 1 : GRAMMAIRE FONDAMENTALE &amp; SYSTÈME DU PRÉSENT (Leçons 1 à 8)</span>
                 </div>
               </div>
             )}
@@ -7687,7 +8124,167 @@ export default function App() {
               <div className="pt-4 pb-1">
                 <div className="flex items-center gap-2 px-3.5 py-2 bg-teal-100/80 rounded-xl border border-teal-300/80 text-teal-950 font-black text-xs sm:text-sm uppercase tracking-wide">
                   <span className="w-2 h-2 rounded-full bg-teal-600"></span>
-                  <span>PARTIE 4 : THÉMATIQUES, CULTURE, VOCABULAIRE & PRÉPARATION AUX EXAMENS (Leçons 22 à 30)</span>
+                  <span>PARTIE 4 : THÉMATIQUES, CULTURE, VOCABULAIRE &amp; PRÉPARATION AUX EXAMENS (Leçons 22 à 30)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Anglais' && selectedClass === '4ème' && activeTab === 'cours' && selectedAnglais4emePart === 'all' && item.id === 'anglais-4eme-verbes-reguliers' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-blue-100/80 dark:bg-blue-950/60 rounded-xl border border-blue-300/80 dark:border-blue-800 text-blue-950 dark:text-blue-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-blue-600"></span>
+                  <span>ANNEXE COMPLÈTE : +120 VERBES RÉGULIERS &amp; +120 VERBES IRRÉGULIERS</span>
+                </div>
+              </div>
+            )}
+
+            {/* Séparateurs thématiques pour Anglais 3ème / BFEM */}
+            {selectedSubject === 'Anglais' && selectedClass === '3ème' && activeTab === 'cours' && item.id === 'anglais-3eme-lecon-1' && (
+              <div className="pt-2 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-sky-100/80 dark:bg-sky-950/60 rounded-xl border border-sky-300/80 dark:border-sky-800 text-sky-950 dark:text-sky-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-sky-600"></span>
+                  <span>SECTION 1 : GRAMMAIRE FONDAMENTALE &amp; SYSTÈMES VERBAUX BFEM (Leçons 1 à 9)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Anglais' && selectedClass === '3ème' && activeTab === 'cours' && item.id === 'anglais-3eme-lecon-10' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-indigo-100/80 dark:bg-indigo-950/60 rounded-xl border border-indigo-300/80 dark:border-indigo-800 text-indigo-950 dark:text-indigo-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-indigo-600"></span>
+                  <span>SECTION 2 : THÉMATIQUES D'ARGUMENTATION, VOCABULAIRE &amp; CIVILISATION (Leçons 10 à 18)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Anglais' && selectedClass === '3ème' && activeTab === 'cours' && item.id === 'anglais-3eme-verbes-reguliers' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-blue-100/80 dark:bg-blue-950/60 rounded-xl border border-blue-300/80 dark:border-blue-800 text-blue-950 dark:text-blue-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-blue-600"></span>
+                  <span>SECTION 3 (ANNEXE BFEM) : +120 VERBES RÉGULIERS &amp; +120 VERBES IRRÉGULIERS</span>
+                </div>
+              </div>
+            )}
+
+            {/* Séparateurs thématiques de chapitres pour Espagnol (4ème à Terminale) */}
+            {selectedSubject === 'Espagnol' && selectedClass === '4ème' && activeTab === 'cours' && selectedEspagnol4emePart === 'all' && item.id === 'esp-4eme-lecon-1' && (
+              <div className="pt-2 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE I : ALPHABET, PRONONCIATION &amp; COMMUNICATION DE BASE (Leçons 1 &amp; 2)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Espagnol' && selectedClass === '4ème' && activeTab === 'cours' && selectedEspagnol4emePart === 'all' && item.id === 'esp-4eme-lecon-3' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE II : NOMS, ARTICLES, POSSESSIFS &amp; VERBES SER / ESTAR (Leçons 3 &amp; 4)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Espagnol' && selectedClass === '4ème' && activeTab === 'cours' && selectedEspagnol4emePart === 'all' && item.id === 'esp-4eme-lecon-5' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE III : PRÉSENT DE L'INDICATIF, DIPHTONGUES &amp; GOÛTS (Leçons 5 &amp; 6)</span>
+                </div>
+              </div>
+            )}
+
+            {selectedSubject === 'Espagnol' && selectedClass === '3ème' && activeTab === 'cours' && selectedEspagnol3emePart === 'all' && item.id === 'esp-3eme-lecon-1' && (
+              <div className="pt-2 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE I : GÉRONDIF, FUTUR, OBLIGATION &amp; COMPARATIFS (Leçons 1 &amp; 2)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Espagnol' && selectedClass === '3ème' && activeTab === 'cours' && selectedEspagnol3emePart === 'all' && item.id === 'esp-3eme-lecon-3' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE II : LES TEMPS DU PASSÉ — PASSÉ SIMPLE &amp; IMPARFAIT (Leçons 3 &amp; 4)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Espagnol' && selectedClass === '3ème' && activeTab === 'cours' && selectedEspagnol3emePart === 'all' && item.id === 'esp-3eme-lecon-5' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE III : CULTURE HISPANIQUE &amp; MÉTHODOLOGIE BFEM (Leçons 5 &amp; 6)</span>
+                </div>
+              </div>
+            )}
+
+            {selectedSubject === 'Espagnol' && (selectedClass === 'Seconde' || selectedClass === '2nde') && activeTab === 'cours' && selectedEspagnol2ndePart === 'all' && item.id === 'esp-2nde-lecon-1' && (
+              <div className="pt-2 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE I : SER/ESTAR AVANCÉ, POR/PARA &amp; IMPÉRATIF (Leçons 1 &amp; 2)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Espagnol' && (selectedClass === 'Seconde' || selectedClass === '2nde') && activeTab === 'cours' && selectedEspagnol2ndePart === 'all' && item.id === 'esp-2nde-lecon-3' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE II : SUBJONCTIF PRÉSENT &amp; RÉCITS AU PASSÉ (Leçons 3 &amp; 4)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Espagnol' && (selectedClass === 'Seconde' || selectedClass === '2nde') && activeTab === 'cours' && selectedEspagnol2ndePart === 'all' && item.id === 'esp-2nde-lecon-5' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE III : SOCIÉTÉ CONTEMPORAINE &amp; MÉTHODOLOGIE LYCÉE (Leçons 5 &amp; 6)</span>
+                </div>
+              </div>
+            )}
+
+            {selectedSubject === 'Espagnol' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEspagnol1erePart === 'all' && item.id === 'esp-1ere-lecon-1' && (
+              <div className="pt-2 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE I : CONDITIONNEL, HYPOTHÈSES &amp; CONCORDANCE DES TEMPS (Leçons 1 &amp; 2)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Espagnol' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEspagnol1erePart === 'all' && item.id === 'esp-1ere-lecon-3' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE II : DISCOURS INDIRECT, PASSIF &amp; PÉRIPHRASES VERBALES (Leçons 3 &amp; 4)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Espagnol' && (selectedClass === 'Première' || selectedClass === '1ère') && activeTab === 'cours' && selectedEspagnol1erePart === 'all' && item.id === 'esp-1ere-lecon-5' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE III : MONDE AFRO-HISPANIQUE &amp; ESSAI ARGUMENTÉ (Leçons 5 &amp; 6)</span>
+                </div>
+              </div>
+            )}
+
+            {selectedSubject === 'Espagnol' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEspagnolTlePart === 'all' && item.id === 'esp-tle-lecon-1' && (
+              <div className="pt-2 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE I : SUBORDONNÉES COMPLEXES &amp; TRADUCTION DU BAC (Leçons 1 &amp; 2)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Espagnol' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEspagnolTlePart === 'all' && item.id === 'esp-tle-lecon-3' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE II : ENJEUX CONTEMPORAINS, FEMMES &amp; LITTÉRATURE (Leçons 3 &amp; 4)</span>
+                </div>
+              </div>
+            )}
+            {selectedSubject === 'Espagnol' && (selectedClass === 'Terminale' || selectedClass === 'Tle') && activeTab === 'cours' && selectedEspagnolTlePart === 'all' && item.id === 'esp-tle-lecon-5' && (
+              <div className="pt-4 pb-1">
+                <div className="flex items-center gap-2 px-3.5 py-2 bg-rose-100/80 dark:bg-rose-950/60 rounded-xl border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>CHAPITRE III : ÉCOLOGIE, MONDIALISATION &amp; SUJET BAC BLANC CORRIGÉ (Leçons 5 &amp; 6)</span>
                 </div>
               </div>
             )}
@@ -7751,7 +8348,7 @@ export default function App() {
             )}
 
             <div
-              className={`bg-white p-4 sm:p-6 rounded-2xl shadow-xs border border-gray-100 hover:border-blue-200 transition ${
+              className={`bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl shadow-xs border border-gray-100 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-700 transition ${
                 item.lessonData ? 'cursor-pointer hover:shadow-md group' : ''
               }`}
               onClick={() => {
@@ -7761,7 +8358,7 @@ export default function App() {
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="flex-1">
                   <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
-                    <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100">
+                    <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-800">
                       {item.badge || (item.type === 'cours' ? 'Cours' : 'PDF')}
                     </span>
 
@@ -7773,36 +8370,36 @@ export default function App() {
                       }}
                       className={`p-1.5 px-2.5 rounded-xl transition flex items-center gap-1.5 text-xs font-bold border cursor-pointer ${
                         favoriteLessonIds.includes(item.id)
-                          ? 'bg-amber-100 text-amber-900 border-amber-300 ring-2 ring-amber-400/20 shadow-2xs'
-                          : 'bg-gray-50 hover:bg-amber-50 text-gray-600 hover:text-amber-700 border-gray-200'
+                          ? 'bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-700 ring-2 ring-amber-400/20 shadow-2xs'
+                          : 'bg-gray-50 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-gray-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-300 border-gray-200 dark:border-slate-700'
                       }`}
                       title={favoriteLessonIds.includes(item.id) ? 'Retirer des favoris' : 'Ajouter cette leçon aux favoris'}
                     >
-                      <Bookmark className={`w-3.5 h-3.5 ${favoriteLessonIds.includes(item.id) ? 'fill-amber-500 text-amber-500' : 'text-gray-400'}`} />
+                      <Bookmark className={`w-3.5 h-3.5 ${favoriteLessonIds.includes(item.id) ? 'fill-amber-500 text-amber-500' : 'text-gray-400 dark:text-slate-500'}`} />
                       <span>{favoriteLessonIds.includes(item.id) ? 'Favori ⭐' : 'Favori'}</span>
                     </button>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-bold text-gray-900 group-hover:text-blue-600 transition-colors leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-400 mt-2 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
                 <div className="shrink-0 pt-2 sm:pt-0 flex flex-col xs:flex-row sm:flex-col gap-2">
-                  {/* Bouton Aide avec Ibkane IA directement sur WhatsApp 707753776 */}
+                  {/* Bouton Aide pédagogique directement sur WhatsApp 707753776 */}
                   <a
                     href={getWhatsAppHelpUrl(item.title, selectedSubject, selectedClass)}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="w-full sm:w-auto px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer hover:scale-102"
-                    title="Demander de l'aide sur cette leçon avec Ibkane IA sur WhatsApp : 70 775 37 76"
+                    className="w-full sm:w-auto px-3.5 py-2 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
+                    title="Demander de l'aide sur cette leçon via WhatsApp : 70 775 37 76"
                   >
-                    <MessageCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>Aide Ibkane IA</span>
+                    <MessageCircle className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <span>Aide WhatsApp</span>
                   </a>
 
                   {item.type === 'cours' && item.lessonData ? (
@@ -7867,7 +8464,7 @@ export default function App() {
 
               {/* Aperçu rapide pour la leçon dans la liste */}
               {item.lessonData && (
-                <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                <div className="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between text-xs text-gray-500 dark:text-slate-400">
                   <span>
                     {item.lessonData.id.startsWith('civique-6eme')
                       ? 'Comprend : Introduction officielle • Texte intégral sans abréviation • Schéma de synthèse • Conclusion'
@@ -7888,7 +8485,7 @@ export default function App() {
                       : item.description ? `Objectif : ${item.description}` : 'Consulter le contenu officiel'}
                   </span>
                   <span
-                    className="text-blue-600 font-semibold cursor-pointer hover:underline"
+                    className="text-blue-600 dark:text-blue-400 font-semibold cursor-pointer hover:underline shrink-0 ml-2"
                     onClick={(e) => {
                       e.stopPropagation();
                       handleOpenLesson(item.lessonData!);
@@ -7903,18 +8500,18 @@ export default function App() {
         ))}
 
         {activeTab === 'favoris' && filteredContent.length === 0 ? (
-          <div className="text-center py-12 bg-white rounded-2xl border-2 border-dashed border-amber-200 p-6">
-            <div className="w-12 h-12 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center mx-auto mb-3">
+          <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border-2 border-dashed border-amber-200 dark:border-amber-800/60 p-6">
+            <div className="w-12 h-12 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-500 flex items-center justify-center mx-auto mb-3">
               <Bookmark className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-bold text-gray-800">Aucune leçon favorite dans cette matière</h3>
-            <p className="text-xs sm:text-sm text-gray-500 mt-1 max-w-md mx-auto">
+            <h3 className="text-base font-bold text-gray-800 dark:text-white">Aucune leçon favorite dans cette matière</h3>
+            <p className="text-xs sm:text-sm text-gray-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
               Cliquez sur le bouton <strong>⭐ Favori</strong> sur n'importe quelle leçon pour la retrouver ici en un clic !
             </p>
           </div>
         ) : filteredContent.length === 0 && (
-          <div className="text-center py-12 bg-white rounded-2xl border border-dashed border-gray-300">
-            <p className="text-gray-500 font-medium text-sm">
+          <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-gray-300 dark:border-slate-700">
+            <p className="text-gray-500 dark:text-slate-400 font-medium text-sm">
               Aucun document correspondant trouvé pour cette recherche.
             </p>
           </div>
@@ -8031,16 +8628,16 @@ export default function App() {
                 <span className="hidden md:inline font-bold">l'App</span>
               </button>
 
-              {/* Discussion directe WhatsApp avec Ibkane IA 70 775 37 76 */}
+              {/* Discussion directe WhatsApp (70 775 37 76) */}
               <a
-                href="https://wa.me/221707753776?text=Bonjour%20Ibkane%20IA%2C%20je%20vous%20contacte%20depuis%20l%27application%20Kaay%20Jang"
+                href="https://wa.me/221707753776?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20l%27application%20Kaay%20Jang"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-xs transition cursor-pointer shrink-0 active:scale-95"
-                title="Discussion WhatsApp directe avec Ibkane IA (70 775 37 76)"
+                title="Assistance pédagogique directe sur WhatsApp (70 775 37 76)"
               >
                 <MessageCircle className="w-4 h-4 fill-white shrink-0" />
-                <span className="hidden sm:inline">WhatsApp Ibkane IA</span>
+                <span className="hidden sm:inline">Assistance WhatsApp</span>
                 <span className="sm:hidden font-mono text-[11px] font-bold">70 775 37 76</span>
               </a>
 
@@ -8099,19 +8696,19 @@ export default function App() {
         )}
       </main>
 
-      {/* Bouton Flottant WhatsApp Ibkane IA 70 775 37 76 */}
+      {/* Bouton Flottant Assistance WhatsApp 70 775 37 76 */}
       {screen !== 'welcome' && (
         <a
-          href="https://wa.me/221707753776?text=Bonjour%20Ibkane%20IA%2C%20j%27utilise%20l%27application%20Kaay%20Jang"
+          href="https://wa.me/221707753776?text=Bonjour%2C%20j%27utilise%20l%27application%20Kaay%20Jang"
           target="_blank"
           rel="noopener noreferrer"
           className="fixed bottom-4 right-4 z-40 p-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2 group border-2 border-white/20 cursor-pointer"
-          title="Discussion WhatsApp directe avec Ibkane IA (70 775 37 76)"
-          aria-label="Discussion WhatsApp Ibkane IA"
+          title="Assistance pédagogique directe sur WhatsApp (70 775 37 76)"
+          aria-label="Assistance WhatsApp"
         >
           <MessageCircle className="w-5 h-5 fill-white shrink-0" />
           <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 ease-in-out whitespace-nowrap text-xs font-black">
-            WhatsApp Ibkane IA (70 775 37 76)
+            Aide WhatsApp (70 775 37 76)
           </span>
         </a>
       )}
@@ -8148,8 +8745,8 @@ export default function App() {
 
       {/* Notification Toast */}
       {toastMessage && (
-        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-xl flex items-center gap-2 border border-white/10 animate-fade-in">
-          <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-gray-900 dark:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-xl flex items-center gap-2 border border-white/10 dark:border-slate-700 animate-fade-in">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}

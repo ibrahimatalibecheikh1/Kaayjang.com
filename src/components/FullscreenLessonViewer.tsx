@@ -10,7 +10,6 @@ import {
   Printer,
   ChevronLeft,
   Eye,
-  Sparkles,
   TreePine,
   Building2,
   ArrowDown,
@@ -962,16 +961,16 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
               </button>
             )}
 
-            {/* Bouton Aide Ibkane IA sur WhatsApp 707753776 */}
+            {/* Bouton Aide Pédagogique sur WhatsApp 707753776 */}
             <a
-              href={`https://wa.me/221707753776?text=${encodeURIComponent(`Bonjour Ibkane IA, j'ai besoin d'aide pour comprendre la leçon : "${lesson.title}" (${lesson.number || ''}). Pouvez-vous m'expliquer ?`)}`}
+              href={`https://wa.me/221707753776?text=${encodeURIComponent(`Bonjour, j'ai besoin d'aide pour comprendre la leçon : "${lesson.title}" (${lesson.number || ''}). Pouvez-vous m'expliquer ?`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs transition flex items-center gap-1.5 shadow-xs shrink-0 cursor-pointer"
-              title="Aide avec Ibkane IA sur WhatsApp : 70 775 37 76"
+              title="Aide pédagogique sur WhatsApp : 70 775 37 76"
             >
               <MessageCircle className="w-3.5 h-3.5" />
-              <span className="hidden xs:inline">Aide Ibkane IA</span>
+              <span className="hidden xs:inline">Aide WhatsApp</span>
             </a>
 
             {/* View Mode Toggle */}
@@ -1055,59 +1054,99 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
             </p>
           </div>
 
-          {/* Onglets de la leçon */}
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-6 pb-4 border-b border-current/15">
-            <button
-              onClick={() => setLessonTab('structured')}
-              className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
-                lessonTab === 'structured'
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 opacity-80'
+          {/* Onglets de la leçon — barre segmentée épurée et tactile */}
+          <div className="mb-6">
+            <div
+              className={`inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl border w-full sm:w-auto ${
+                theme === 'dark'
+                  ? 'bg-slate-800/90 border-slate-700/80'
+                  : theme === 'sepia'
+                  ? 'bg-[#e8decb] border-[#d3c4a9]'
+                  : 'bg-slate-100/90 border-slate-200/80'
               }`}
+              role="tablist"
+              aria-label="Sections de la leçon"
             >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Cours Structuré</span>
-            </button>
-
-            {(lesson.diagram || lesson.image) && (
               <button
-                onClick={() => setLessonTab('diagram')}
-                className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
-                  lessonTab === 'diagram'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 opacity-80'
+                type="button"
+                role="tab"
+                aria-selected={lessonTab === 'structured'}
+                onClick={() => setLessonTab('structured')}
+                className={`flex-1 sm:flex-initial min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
+                  lessonTab === 'structured'
+                    ? theme === 'dark'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-white text-blue-700 shadow-sm ring-1 ring-slate-200/80'
+                    : theme === 'dark'
+                    ? 'text-slate-300 hover:text-white hover:bg-slate-700/60'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
                 }`}
               >
-                <Network className="w-3.5 h-3.5" />
-                <span>Figure & Schéma</span>
+                <BookOpen className="w-4 h-4 shrink-0" />
+                <span>Cours Structuré</span>
               </button>
-            )}
 
-            {lesson.sections.some(s => s.title.toLowerCase().includes('exercice') || s.subsections?.some(sub => sub.subtitle.toLowerCase().includes('corrigé'))) && (
+              {(lesson.diagram || lesson.image) && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={lessonTab === 'diagram'}
+                  onClick={() => setLessonTab('diagram')}
+                  className={`flex-1 sm:flex-initial min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
+                    lessonTab === 'diagram'
+                      ? theme === 'dark'
+                        ? 'bg-indigo-600 text-white shadow-sm'
+                        : 'bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200/80'
+                      : theme === 'dark'
+                      ? 'text-slate-300 hover:text-white hover:bg-slate-700/60'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                  }`}
+                >
+                  <Network className="w-4 h-4 shrink-0" />
+                  <span>Figure &amp; Schéma</span>
+                </button>
+              )}
+
+              {(lesson.sections.some(s => s.title.toLowerCase().includes('exercice') || s.subsections?.some(sub => sub.subtitle.toLowerCase().includes('corrigé'))) || (lesson.exercises && lesson.exercises.length > 0)) && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={lessonTab === 'exercises'}
+                  onClick={() => setLessonTab('exercises')}
+                  className={`flex-1 sm:flex-initial min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
+                    lessonTab === 'exercises'
+                      ? theme === 'dark'
+                        ? 'bg-emerald-600 text-white shadow-sm'
+                        : 'bg-white text-emerald-700 shadow-sm ring-1 ring-slate-200/80'
+                      : theme === 'dark'
+                      ? 'text-slate-300 hover:text-white hover:bg-slate-700/60'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                  }`}
+                >
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>Exercices &amp; Corrigés</span>
+                </button>
+              )}
+
               <button
-                onClick={() => setLessonTab('exercises')}
-                className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
-                  lessonTab === 'exercises'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 opacity-80'
+                type="button"
+                role="tab"
+                aria-selected={lessonTab === 'raw'}
+                onClick={() => setLessonTab('raw')}
+                className={`flex-1 sm:flex-initial min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
+                  lessonTab === 'raw'
+                    ? theme === 'dark'
+                      ? 'bg-slate-700 text-white shadow-sm'
+                      : 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/80'
+                    : theme === 'dark'
+                    ? 'text-slate-300 hover:text-white hover:bg-slate-700/60'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
                 }`}
               >
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Exercices & Corrigés</span>
+                <FileText className="w-4 h-4 shrink-0" />
+                <span>Texte Brut</span>
               </button>
-            )}
-
-            <button
-              onClick={() => setLessonTab('raw')}
-              className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
-                lessonTab === 'raw'
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 opacity-80'
-              }`}
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Texte Brut</span>
-            </button>
+            </div>
           </div>
 
           {lessonTab === 'raw' ? (
@@ -1375,6 +1414,36 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                     )}
                   </div>
                 ))}
+
+              {lesson.exercises && lesson.exercises.length > 0 && (
+                <div className="space-y-5">
+                  <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-extrabold text-base">
+                    <Award className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                    <span>Exercices d'Application &amp; Sujets d'Examen avec Corrigés Détaillés</span>
+                  </div>
+                  {lesson.exercises.map((exo, eIdx) => (
+                    <div key={eIdx} className="p-4 sm:p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-3.5">
+                      <div className="flex items-start gap-2.5">
+                        <span className="w-6 h-6 rounded-lg bg-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+                          {eIdx + 1}
+                        </span>
+                        <div className="font-bold text-sm sm:text-base text-gray-900 dark:text-slate-100">
+                          {exo.question}
+                        </div>
+                      </div>
+                      <div className="p-3.5 sm:p-4 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-emerald-500/20 text-xs sm:text-sm leading-relaxed text-emerald-950 dark:text-emerald-100">
+                        <div className="font-extrabold text-emerald-700 dark:text-emerald-400 text-xs uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          Corrigé Détaillé :
+                        </div>
+                        <div className="whitespace-pre-line">
+                          {exo.correction}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           ) : (
             /* Structured, Rich & Professional View, 100% compliant with the original text */
@@ -1383,7 +1452,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
               {lesson.introduction && (
                 <section className="p-4 sm:p-5 rounded-xl bg-blue-500/10 border border-blue-500/20">
                   <h2 className="text-base sm:text-lg font-bold tracking-wide uppercase text-blue-600 dark:text-blue-400 mb-2 flex items-center gap-2">
-                    <Sparkles className="w-4 h-4" />
+                    <BookOpen className="w-4 h-4" />
                     INTRODUCTION
                   </h2>
                   <div className="leading-relaxed opacity-95">
@@ -1407,7 +1476,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                 <div className="my-5 overflow-hidden rounded-2xl border-2 border-indigo-200 dark:border-indigo-850 shadow-md bg-white dark:bg-slate-900/95">
                   <div className="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 dark:from-indigo-950/70 dark:to-slate-900 px-4 py-2.5 border-b border-indigo-200/80 dark:border-indigo-800/80 flex items-center justify-between">
                     <span className="text-xs font-black uppercase tracking-wider text-indigo-900 dark:text-indigo-200 flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                      <Award className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                       Figure Scientifique Officielle Obligatoire
                     </span>
                     <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-600 text-white shadow-2xs">
@@ -1756,29 +1825,79 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                 </section>
               )}
 
-              {/* Assistance pédagogique avec Ibkane IA directement sur WhatsApp 70 775 37 76 */}
-              <div className="mt-8 p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-100 border-2 border-emerald-300 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-gray-900">
+              {/* VOCABULAIRE & NOTIONS CLÉS */}
+              {lesson.vocabulary && lesson.vocabulary.length > 0 && (
+                <section className="p-4 sm:p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 space-y-3">
+                  <h2 className="text-base sm:text-lg font-black tracking-wide uppercase text-indigo-700 dark:text-indigo-400 flex items-center gap-2">
+                    <BookOpen className="w-5 h-5 text-indigo-600" />
+                    VOCABULAIRE &amp; NOTIONS CLÉS À MAÎTRISER
+                  </h2>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                    {lesson.vocabulary.map((vocab, vIdx) => (
+                      <div key={vIdx} className="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-indigo-200 dark:border-indigo-800/60 shadow-2xs">
+                        <div className="font-black text-xs sm:text-sm text-indigo-700 dark:text-indigo-300">
+                          {vocab.word}
+                        </div>
+                        <div className="text-xs text-slate-700 dark:text-slate-300 mt-1 leading-relaxed">
+                          {vocab.definition}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {/* EXERCICES D'APPLICATION & SUJETS D'EXAMEN */}
+              {lesson.exercises && lesson.exercises.length > 0 && (
+                <section className="p-4 sm:p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-4">
+                  <h2 className="text-base sm:text-lg font-black tracking-wide uppercase text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
+                    <Award className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                    EXERCICES D'APPLICATION &amp; SUJETS DU BACCALAURÉAT
+                  </h2>
+                  <div className="space-y-4">
+                    {lesson.exercises.map((exo, eIdx) => (
+                      <div key={eIdx} className="p-3.5 sm:p-4 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-emerald-300/60 dark:border-emerald-800/60 space-y-2.5">
+                        <div className="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 flex items-start gap-2">
+                          <span className="w-5 h-5 rounded-md bg-emerald-600 text-white text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">
+                            {eIdx + 1}
+                          </span>
+                          <span>{exo.question}</span>
+                        </div>
+                        <div className="p-3 rounded-lg bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-xs sm:text-sm text-emerald-950 dark:text-emerald-100 leading-relaxed">
+                          <span className="font-extrabold text-emerald-700 dark:text-emerald-400 block mb-1 uppercase text-[10px] tracking-wider">
+                            Corrigé et Éléments de réponse :
+                          </span>
+                          <span className="whitespace-pre-line">{exo.correction}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {/* Assistance pédagogique directe sur WhatsApp 70 775 37 76 */}
+              <div className="mt-8 p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-100 dark:from-emerald-950/50 dark:via-teal-950/40 dark:to-slate-900 border-2 border-emerald-300 dark:border-emerald-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-gray-900 dark:text-slate-100">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md">
                     <MessageCircle className="w-6 h-6" />
                   </div>
                   <div>
-                    <h4 className="text-base sm:text-lg font-black text-emerald-950">
+                    <h4 className="text-base sm:text-lg font-black text-emerald-950 dark:text-emerald-200">
                       Besoin d'aide sur cette leçon ?
                     </h4>
-                    <p className="text-xs sm:text-sm text-emerald-800">
-                      Discutez avec <strong>Ibkane IA</strong> directement sur WhatsApp au <strong>70 775 37 76</strong> pour des explications approfondies, un résumé ou des exercices corrigés.
+                    <p className="text-xs sm:text-sm text-emerald-800 dark:text-emerald-300">
+                      Échangez directement avec notre équipe pédagogique sur WhatsApp au <strong>70 775 37 76</strong> pour des explications complémentaires ou des exercices corrigés.
                     </p>
                   </div>
                 </div>
                 <a
-                  href={`https://wa.me/221707753776?text=${encodeURIComponent(`Bonjour Ibkane IA, j'ai besoin d'aide pour comprendre la leçon : "${lesson.title}" (${lesson.number || ''}). Pouvez-vous m'expliquer ?`)}`}
+                  href={`https://wa.me/221707753776?text=${encodeURIComponent(`Bonjour, j'ai besoin d'aide pour comprendre la leçon : "${lesson.title}" (${lesson.number || ''}). Pouvez-vous m'expliquer ?`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm rounded-xl transition flex items-center justify-center gap-2 shadow-sm hover:scale-102 shrink-0 cursor-pointer"
+                  className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm rounded-xl transition flex items-center justify-center gap-2 shadow-sm shrink-0 cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>Aide avec Ibkane IA sur WhatsApp</span>
+                  <span>Aide pédagogique WhatsApp</span>
                 </a>
               </div>
             </div>

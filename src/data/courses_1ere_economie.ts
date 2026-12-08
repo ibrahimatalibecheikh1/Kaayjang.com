@@ -1,664 +1,1333 @@
 // =========================================================================
 // COURS COMPLETS D'ÉCONOMIE - CLASSE DE PREMIÈRE L (SÉRIE L1, L2, L)
-// Conforme au programme officiel national de l'Éducation Nationale du Sénégal
-// Leçons exhaustives, claires, structurées et pédagogiques sans résumé tronqué
+// Conforme au programme officiel de l'Éducation Nationale de la République du Sénégal
+// 7 Chapitres distincts comprenant chacun leurs leçons intégrales SANS RÉSUMÉ
 // =========================================================================
 
 import { ContentData, LessonContent } from './courses';
 
+// -------------------------------------------------------------------------
+// CHAPITRE I : FONDEMENTS DE L'ÉCONOMIE ET BESOINS HUMAINS
+// -------------------------------------------------------------------------
+
 export const LESSON_1_ECO_1ERE: LessonContent = {
-  id: 'eco-1ere-lecon-1',
+  id: 'eco-1ere-ch1-lecon-1',
   number: 'Leçon 1',
-  title: 'Objet, Méthode et Notions Fondamentales de la Science Économique',
+  title: 'Objet, Méthode et Définitions de la Science Économique',
   subject: 'Économie',
   classLevel: 'Première L',
-  module: 'Module 1 : Les Fondements de l\'Économie',
+  module: 'Chapitre I : Les Fondements de la Science Économique',
   level: 'Première (Série L)',
-  readTime: '22 min',
-  description: 'Comprendre ce qu\'est la science économique, le problème central de la rareté face aux besoins illimités, la distinction entre biens libres et biens économiques, et les deux grandes branches : microéconomie et macroéconomie.',
-  introduction: 'L\'économie fait partie intégrante de notre quotidien : chaque fois qu\'un individu achète du pain à la boutique du quartier à Dakar ou à Saint-Louis, chaque fois qu\'une entreprise investit dans de nouvelles machines ou que l\'État sénégalais vote le budget national, des décisions économiques sont prises. Mais qu\'est-ce que la science économique ? Pourquoi est-elle indispensable pour comprendre le monde moderne ? Cette première leçon pose les fondements conceptuels, épistémologiques et méthodologiques indispensables pour tout élève de Première L.',
+  readTime: '24 min',
+  description: 'Étymologie, objet d\'étude de la science économique, problème central de la rareté des ressources face aux besoins illimités, coût d\'opportunité, et distinctions micro/macroéconomie et économie positive/normative.',
+  introduction: 'L\'économie est omniprésente dans la vie quotidienne des Sénégalais : dans la gestion du budget d\'un ménage à la Médina, dans les décisions d\'investissement d\'une entreprise de télécommunications ou dans le vote du budget de l\'État à l\'Assemblée Nationale. Mais qu\'est-ce que l\'économie en tant que science sociale ? Cette leçon introductive explicite les origines, l\'objet et les démarches scientifiques propres aux économistes.',
   sections: [
     {
       title: 'I. Définition et objet de la science économique',
       subsections: [
         {
-          subtitle: 'A. Étymologie et évolution historique du terme',
+          subtitle: 'A. Étymologie et évolution historique du concept',
           content: [
-            'Le mot « économie » provient du grec ancien « oikonomia », composé de « oikos » (la maison, le domaine) et de « nomos » (la règle, la loi). À l\'origine chez Aristote et Xénophon, l\'économie désignait l\'art de bien gérer les affaires de la maisonnée.',
-            'Au XVIIe siècle, l\'économiste français Antoine de Montchrestien (1615) forge l\'expression « Économie politique », étendant cette gestion à l\'échelle de la cité, de la nation et de l\'État tout entier.',
-            'Définition classique de Raymond Barre : « La science économique est la science de l\'administration des ressources rares dans une société humaine ; elle étudie les formes que prend le comportement humain dans l\'aménagement de ces ressources ; elle analyse et explique les modalités selon lesquelles un individu ou une société affecte des moyens limités à la satisfaction de besoins nombreux et illimités ».'
+            'Le terme « économie » trouve son origine dans le grec ancien « oikonomia », formé des racines « oikos » (la maison, le domaine familial) et « nomos » (la règle, la loi, l\'administration). Initialement chez Aristote et Xénophon, l\'économie désignait l\'art de bien gérer les affaires domestiques.',
+            'Au XVIIe siècle (1615), l\'économiste mercantiliste français Antoine de Montchrestien publie le « Traité de l\'économie politique », élargissant cette gestion à l\'échelle de la cité, de la nation et du souverain.',
+            'Définition de référence de Raymond Barre : « La science économique est la science de l\'administration des ressources rares dans une société humaine ; elle étudie les formes que prend le comportement humain dans l\'aménagement de ces ressources ; elle analyse et explique les modalités selon lesquelles un individu ou une société affecte des moyens limités à la satisfaction de besoins nombreux et illimités ».'
           ]
         },
         {
-          subtitle: 'B. Le problème économique central : La Rareté',
+          subtitle: 'B. Le problème économique fondamental : La Rareté',
           content: [
-            'Le problème économique fondamental repose sur une contradiction universelle : d\'un côté, les besoins humains sont infinis, multiples et en constante expansion ; de l\'autre côté, les ressources disponibles pour les satisfaire (matières premières, temps, travail, argent, terres cultivables) sont limitées et rares.',
-            'La rareté oblige donc chaque individu et chaque société à faire des choix. Choisir d\'utiliser une ressource pour un objectif signifie renoncer à un autre objectif : c\'est la notion fondamentale de « coût d\'opportunité » (ou coût d\'option).'
+            'Le problème économique mondial résulte d\'un paradoxe incontournable : les besoins humains sont illimités, variés et en expansion continue, tandis que les ressources terrestres (matières premières, terres arables, capitaux, énergie, temps) sont strictement limitées et rares.',
+            'Face à cette rareté, l\'homme est contraint de faire des arbitrages et des choix rationnels.',
+            'La notion clé de Coût d\'opportunité (ou coût d\'option) : La valeur de la meilleure alternative à laquelle on a renoncé pour effectuer un choix donné. Exemple : si un agriculteur de la vallée du fleuve Sénégal consacre un hectare de terre à la culture du riz, le coût d\'opportunité est la récolte de maïs ou de tomates qu\'il aurait pu obtenir sur cette même parcelle.'
           ]
         }
       ]
     },
     {
-      title: 'II. Les besoins humains et les biens économiques',
-      subsections: [
-        {
-          subtitle: 'A. Analyse et classification des besoins',
-          content: [
-            'Un besoin est un sentiment de manque ou de privation ressenti par un individu, accompagné du désir de le faire disparaître par la consommation d\'un bien ou d\'un service.',
-            'On classe traditionnellement les besoins selon plusieurs typologies complémentaires :',
-            '1. Besoins primaires (ou vitaux) : Indispensables à la survie biologique de l\'être humain (se nourrir, boire de l\'eau potable, se loger, se vêtir, se soigner).',
-            '2. Besoins secondaires (ou sociaux / civilisationnels) : Nécessaires à une vie décente et intégrée dans la société (éducation, communication téléphonique, transports, loisirs, électricité).',
-            '3. Besoins tertiaires (ou de luxe) : Superflus, liés au prestige, à la distinction sociale ou à l\'ostentation (voiture de grand luxe, bijoux de valeur exceptionnelle).',
-            'Caractéristiques fondamentales des besoins : ils sont subjectifs (propres à chaque individu), illimités en nombre, saturables individuellement (l\'intensité diminue au fur et à mesure de la consommation) et interdépendants.'
-          ]
-        },
-        {
-          subtitle: 'B. La pyramide des besoins d\'Abraham Maslow',
-          content: [
-            'Le psychologue Abraham Maslow a hiérarchisé les besoins humains sous forme pyramidale en 5 niveaux successifs :',
-            '• Niveau 1 (Base) : Besoins physiologiques (faim, soif, sommeil).',
-            '• Niveau 2 : Besoins de sécurité (protection contre le danger, emploi stable, logement sécurisé).',
-            '• Niveau 3 : Besoins d\'appartenance et d\'amour (famille, amis, communauté scolaire ou religieuse).',
-            '• Niveau 4 : Besoins d\'estime (reconnaissance, respect des autres, statut social).',
-            '• Niveau 5 (Sommet) : Besoin d\'accomplissement personnel (réalisation de son potentiel, créativité).'
-          ]
-        },
-        {
-          subtitle: 'C. Les biens : définition, typologie et caractéristiques',
-          content: [
-            'Un bien est tout moyen matériel ou immatériel permettant de satisfaire directement ou indirectement un besoin humain.',
-            'On distingue rigoureusement deux grandes catégories de biens :'
-          ],
-          table: {
-            headers: ['Catégorie de Biens', 'Définition & Caractéristiques', 'Exemples concrets'],
-            rows: [
-              ['Biens libres (non économiques)', 'Fournis abondamment par la nature, disponibles sans effort humain ni coût monétaire, non exclusifs.', 'L\'air que l\'on respire, la lumière naturelle du soleil, l\'eau de mer non traitée.'],
-              ['Biens économiques', 'Produits par l\'activité humaine, rares, nécessitant un effort et ayant un coût de production ainsi qu\'un prix.', 'Un sac de riz sénégalais, un cahier d\'écolier, un smartphone, un vélo.'],
-              ['Biens matériels vs Services immatériels', 'Les biens sont palpables, stockables et transmissibles. Les services sont des prestations immatérielles consommées au moment de leur production.', 'Bien : du pain. Service : une consultation médicale, un trajet en bus Dakar Dem Dikk.'],
-              ['Biens de consommation finale', 'Détruits ou utilisés directement par le consommateur pour satisfaire un besoin immédiat.', 'Un vêtement, une mangue, une paire de chaussures.'],
-              ['Biens de production (ou d\'investissement)', 'Utilisés par les entreprises pour fabriquer d\'autres biens sans être détruits au premier usage.', 'Un tracteur agricole dans la vallée du fleuve Sénégal, un métier à tisser, un ordinateur.'],
-              ['Biens intermédiaires', 'Matières premières et fournitures transformées ou totalement détruites au cours du cycle de production.', 'Le coton transformé en fil, la farine servant à confectionner le pain, le carburant.']
-            ]
-          }
-        }
-      ]
-    },
-    {
-      title: 'III. Les grandes branches et méthodes de l\'analyse économique',
+      title: 'II. Les grandes branches et approches méthodologiques',
       subsections: [
         {
           subtitle: 'A. Microéconomie versus Macroéconomie',
           content: [
-            '1. La Microéconomie : Étudie les comportements individuels des agents économiques (un consommateur, un travailleur, une entreprise spécifique) et la manière dont ils prennent leurs décisions d\'allocation de ressources limitées, notamment sur un marché particulier pour déterminer un prix.',
-            '2. La Macroéconomie : Étudie l\'économie dans sa globalité au niveau d\'un pays ou d\'une région, à travers des grandeurs globales appelées « agrégats » économiques (le Produit Intérieur Brut ou PIB, le taux de chômage national, le niveau général des prix et l\'inflation, la balance commerciale).'
+            '1. La Microéconomie : Étudie les comportements individuels des agents économiques (un consommateur, une famille, une entreprise spécifique, un marché particulier comme celui de l\'arachide à Kaolack). Elle analyse comment se forment les prix d\'équilibre et comment l\'agent maximise son utilité ou son profit sous contrainte budgétaire.',
+            '2. La Macroéconomie : Analyse l\'économie dans sa globalité à travers des grandeurs agrégées au niveau national ou international : le Produit Intérieur Brut (PIB), le taux de chômage national, le niveau général des prix (inflation), la balance commerciale et les investissements publics de l\'État.'
           ]
         },
         {
           subtitle: 'B. Économie positive versus Économie normative',
           content: [
-            '• L\'Économie positive s\'attache à décrire, expliquer et modéliser les faits économiques tels qu\'ils sont en réalité (« ce qui est »). Exemple : « Une hausse du prix du carburant entraîne une hausse des coûts de transport ».',
-            '• L\'Économie normative formule des jugements de valeur, des prescriptions et des recommandations sur ce que l\'économie devrait être (« ce qui devrait être »). Exemple : « L\'État sénégalais devrait subventionner les engrais pour soutenir les petits paysans de Kaolack et Fatick ».'
+            'L\'Économie positive décrit et analyse le monde économique tel qu\'il est réellement sans porter de jugement moral. Elle établit des lois de cause à effet vérifiables (Exemple : « Si la récolte d\'oignons diminue de 40%, leur prix sur le marché de Castors va augmenter »).',
+            'L\'Économie normative formule des préconisations, des jugements de valeur et des recommandations sur ce qui devrait être (Exemple : « L\'État sénégalais doit subventionner les engrais pour soutenir les petits producteurs ruraux »).'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'III. Les grandes questions économiques fondamentales',
+      subsections: [
+        {
+          subtitle: 'A. Les trois interrogations centrales de Paul Samuelson',
+          content: [
+            'Toute société humaine organisée, qu\'elle soit capitaliste, socialiste ou mixte, doit répondre à trois questions universelles :',
+            '1. Que produire et en quelles quantités ? (Biens agricoles, services numériques, infrastructures hospitalières, biens d\'équipement).',
+            '2. Comment produire ? (Par quelles techniques, avec quel ratio entre main-d\'œuvre humaine et machines automatisées, dans le respect de l\'environnement).',
+            '3. Pour qui produire ? (Comment les richesses créées sont-elles réparties entre les salariés, les propriétaires du capital et l\'État pour les dépenses sociales).'
           ]
         }
       ]
     }
   ],
-  conclusion: 'En résumé, la science économique naît de la tension universelle entre la rareté des ressources et le caractère infini des besoins humains. Elle cherche à comprendre comment les hommes s\'organisent pour produire, répartir et consommer les richesses afin d\'assurer le bien-être individuel et collectif. Maîtriser ces notions fondamentales est le prérequis indispensable pour aborder l\'étude des agents économiques et du circuit économique national.'
+  summary: [
+    'L\'économie étudie la gestion efficace des ressources rares pour satisfaire des besoins illimités.',
+    'La rareté impose des choix et donne naissance au concept fondamental de coût d\'opportunité.',
+    'La microéconomie observe les agents individuels ; la macroéconomie analyse les grands agrégats nationaux.',
+    'L\'approche positive décrit les faits économiques réels ; l\'approche normative émet des recommandations politiques et éthiques.'
+  ],
+  vocabulary: [
+    { word: 'Rareté', definition: 'Caractère limité des ressources disponibles par rapport aux besoins humains illimités.' },
+    { word: 'Coût d\'opportunité', definition: 'Perte de gain ou avantage auquel on renonce lorsqu\'on choisit une option parmi plusieurs alternatives possibles.' },
+    { word: 'Microéconomie', definition: 'Branche de l\'économie qui analyse les comportements individuels et les décisions des agents (consommateur, producteur) sur des marchés spécifiques.' },
+    { word: 'Macroéconomie', definition: 'Branche de l\'économie étudiant le fonctionnement global de l\'économie à travers des grandeurs agrégées (PIB, inflation, chômage, investissement).' }
+  ],
+  exercises: [
+    {
+      question: 'Expliquez pourquoi la notion de rareté est le fondement même de la science économique.',
+      correction: 'Si toutes les ressources étaient illimitées et gratuites (comme l\'air que nous respirons), aucun choix, aucun calcul de coût ni aucun échange monétaire ne seraient nécessaires. C\'est précisément parce que les ressources sont finies et rares que l\'être humain doit organiser leur production, leur répartition et leur utilisation rationnelle.'
+    },
+    {
+      question: 'Donnez un exemple concret de coût d\'opportunité pour un élève sénégalais de Première L.',
+      correction: 'Un élève dispose d\'une soirée de 3 heures. S\'il choisit de réviser sa leçon d\'économie, le coût d\'opportunité est le renoncement au temps de détente (regarder un match de football ou naviguer sur les réseaux sociaux). Inversement, s\'il choisit de se divertir, le coût d\'opportunité est la bonne note et la compréhension acquise en classe le lendemain.'
+    }
+  ]
 };
 
 export const LESSON_2_ECO_1ERE: LessonContent = {
-  id: 'eco-1ere-lecon-2',
+  id: 'eco-1ere-ch1-lecon-2',
   number: 'Leçon 2',
-  title: 'Les Agents Économiques et le Circuit Économique National',
+  title: 'Les Besoins Humains et la Typologie des Biens Économiques',
   subject: 'Économie',
   classLevel: 'Première L',
-  module: 'Module 1 : Les Fondements de l\'Économie',
+  module: 'Chapitre I : Les Fondements de la Science Économique',
   level: 'Première (Série L)',
-  readTime: '24 min',
-  description: 'Étude détaillée des 5 secteurs institutionnels (Ménages, Sociétés non financières, Institutions financières, Administrations publiques, Reste du monde) et modélisation des flux réels et monétaires au sein du circuit économique.',
-  introduction: 'Une économie nationale ne fonctionne pas de manière désordonnée : elle est animée par des millions d\'acteurs qui échangent quotidiennement du travail, des marchandises, des impôts et de la monnaie. Pour rendre cette réalité complexe intelligible, la comptabilité nationale regroupe ces millions d\'acteurs en catégories homogènes appelées « agents économiques » ou « secteurs institutionnels », et représente leurs relations réciproques sous la forme d\'un circuit économique fermé et équilibré.',
+  readTime: '23 min',
+  description: 'Définition des besoins, classification (primaires, secondaires, tertiaires), la pyramide des besoins d\'Abraham Maslow, et typologie exhaustive des biens (libres, économiques, marchands, collectifs, durables).',
+  introduction: 'L\'activité économique n\'existe que dans le but ultime de satisfaire les besoins de l\'être humain. Cependant, les besoins ne sont ni homogènes ni immuables : ils dépendent de l\'époque, de la culture, du niveau de revenu et du milieu social. Pour combler ces besoins, les hommes produisent des biens et des services. Cette leçon analyse en profondeur les besoins humains et les caractéristiques des biens économiques.',
   sections: [
     {
-      title: 'I. Les secteurs institutionnels (Agents économiques)',
+      title: 'I. La nature et la classification des besoins humains',
       subsections: [
         {
-          subtitle: 'A. Définition d\'une unité institutionnelle',
+          subtitle: 'A. Définition et propriétés des besoins',
           content: [
-            'Un agent économique (ou unité institutionnelle) est un centre élémentaire de décision autonome, caractérisé par un comportement économique homogène, qui possède un patrimoine, prend des décisions d\'affectation de ressources et tient une comptabilité complète.'
+            'Un besoin est un état de manque ou de privation physique, psychologique ou sociale, poussant l\'individu à agir pour acquérir ce qui comblera ce manque.',
+            'Les besoins présentent trois caractéristiques majeures :',
+            '1. La multiplicité et l\'illimité : Dès qu\'un besoin est satisfait, d\'autres besoins apparaissent sous l\'effet du progrès technologique, de la publicité et de l\'évolution des mœurs.',
+            '2. La satiabilité : L\'intensité d\'un besoin diminue à mesure qu\'il est assouvi (principe de l\'utilité marginale décroissante).',
+            '3. La relativité temporelle et spatiale : Les besoins varient selon les pays, les climats, les croyances et les époques historiques (un téléphone smartphone était inexistant au XIXe siècle).'
           ]
         },
         {
-          subtitle: 'B. Tableau synthétique des 5 grands secteurs institutionnels nationaux',
+          subtitle: 'B. La pyramide des besoins d\'Abraham Maslow (1943)',
           content: [
-            'La comptabilité nationale sénégalaise distingue 5 grands secteurs institutionnels résidents, plus un secteur extérieur :'
-          ],
-          table: {
-            headers: ['Agent Économique', 'Fonction Économique Principale', 'Ressources Principales', 'Dépenses Principales'],
-            rows: [
-              ['Les Ménages (y compris entreprises individuelles)', 'Consommation finale de biens et services ; fourniture des facteurs de production (travail et capital).', 'Salaires, revenus mixtes, allocations familiales, revenus de propriété.', 'Achat de biens et services de consommation, épargne, impôts directs.'],
-              ['Les Sociétés Non Financières (SNF / Entreprises)', 'Production de biens et services marchands non financiers destinés à la vente dans un but lucratif.', 'Recettes tirées de la vente des produits et services (Chiffre d\'affaires).', 'Paiement des salaires, achats de consommations intermédiaires, investissement (FBCF), impôts.'],
-              ['Les Sociétés Financières (Banques, Assurances)', 'Financement de l\'économie : collecte de l\'épargne, octroi de crédits et services d\'assurance.', 'Intérêts perçus sur les crédits, commissions bancaires, primes d\'assurance.', 'Paiement des intérêts sur les dépôts, salaires des employés, investissements.'],
-              ['Les Administrations Publiques (APU : État, Mairies, CSS)', 'Production de services non marchands collectifs et redistribution des revenus nationaux.', 'Prélèvements obligatoires (impôts, taxes comme la TVA, cotisations sociales).', 'Traitements des fonctionnaires, investissements publics (écoles, hôpitaux, routes), transferts sociaux.'],
-              ['Le Reste du Monde (Extérieur)', 'Ensemble des agents économiques non-résidents effectuant des échanges avec le Sénégal.', 'Recettes des exportations sénégalaises, transferts de fonds de la diaspora.', 'Paiement des importations du Sénégal, prêts et investissements directs étrangers (IDE).']
-            ]
-          }
+            'Le psychologue Abraham Maslow hiérarchise les besoins humains en 5 niveaux superposés :',
+            '1. Besoins physiologiques : Manger, boire, dormir, respirer, se vêtir, se protéger des intempéries (besoins primaires de survie).',
+            '2. Besoins de sécurité : Sécurité physique, sécurité de l\'emploi, protection sanitaire et médicale, stabilité juridique et financière.',
+            '3. Besoins d\'appartenance et d\'amour : Être intégré dans un groupe familial, amical, scolaire ou communautaire, tisser des liens sociaux.',
+            '4. Besoins d\'estime : Respect de soi, reconnaissance sociale, considération par ses pairs, statut et réputation.',
+            '5. Besoins d\'accomplissement personnel : Réalisation de ses talents, créativité, quête spirituelle et intellectuelle.'
+          ]
         }
       ]
     },
     {
-      title: 'II. Les flux économiques et la constitution du circuit',
+      title: 'II. La distinction entre biens libres et biens économiques',
+      subsections: [
+        {
+          subtitle: 'A. Les biens libres',
+          content: [
+            'Les biens libres sont fournis gratuitement et en abondance illimitée par la nature sans qu\'aucun travail humain ne soit nécessaire pour les produire (l\'air respirable, les rayons du soleil, l\'eau d\'un fleuve sauvage).',
+            'Toutefois, la pollution et la dégradation de l\'environnement tendent à transformer certains biens libres en biens économiques (l\'eau potable purifiée en bouteille ou en sachets vendue sur les marchés).'
+          ]
+        },
+        {
+          subtitle: 'B. Les biens économiques et leurs critères',
+          content: [
+            'Un bien économique répond à trois critères cumulatifs indispensables :',
+            '1. L\'utilité : Il doit être capable de satisfaire un besoin humain.',
+            '2. La rareté : Il est disponible en quantité finie et requiert un effort ou des ressources pour son obtention.',
+            '3. L\'accessibilité et le coût : Il est disponible sur un marché et fait l\'objet d\'une transaction ou d\'un coût de production.'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'III. Typologie approfondie des biens économiques',
+      subsections: [
+        {
+          subtitle: 'A. Biens matériels versus Services immatériels',
+          content: [
+            'Biens matériels : Objets physiques tangibles, stockables et transportables (un sac de riz, un cahier d\'écolier, un poisson vendu au quai de pêche de Soumbédioune).',
+            'Services : Prestations immatérielles non stockables, consommées instantanément au moment où elles sont produites (une coupe de cheveux chez le barbier, un transport en bus Tata, un cours dispensé par un professeur, une consultation médicale).'
+          ]
+        },
+        {
+          subtitle: 'B. Biens de consommation finale versus Biens de production',
+          content: [
+            'Biens de consommation finale : Acquis directement par les ménages pour satisfaire un besoin personnel sans transformation ultérieure (du pain, des vêtements, une montre).',
+            'Biens de production (ou biens d\'investissement / capital technique) : Utilisés par les entreprises pour produire d\'autres biens ou services :',
+            '- Capital fixe : Biens durables servant à plusieurs cycles de production sans être détruits immédiatement (bâtiments, machines-outils, tracteurs).',
+            '- Consommations intermédiaires (capital circulant) : Matières premières transformées ou détruites au cours d\'un seul cycle de production (farine pour le boulanger, carburant pour le camion de transport, tissu pour le tailleur).'
+          ]
+        },
+        {
+          subtitle: 'C. Biens complémentaires versus Biens substituables',
+          content: [
+            'Biens complémentaires : Biens dont l\'utilisation conjointe est indispensable pour satisfaire un besoin (voiture et essence, café et sucre, téléphone portable et forfait internet).',
+            'Biens substituables : Biens concurrents capables de satisfaire le même besoin (thé et café, beurre et margarine, transport en train express régional TER et transport en taxi-clando).'
+          ]
+        }
+      ]
+    }
+  ],
+  summary: [
+    'Les besoins humains sont illimités, satiables et évolutifs (hiérarchisés par la pyramide de Maslow).',
+    'Les biens libres sont gratuits et abondants ; les biens économiques sont rares, utiles et nécessitent un travail de production.',
+    'Les biens se divisent en biens matériels et services immatériels, et en biens de consommation finale ou biens de production (capital fixe et consommations intermédiaires).',
+    'Deux biens sont substituables s\'ils répondent au même besoin, complémentaires si leur usage conjoint est obligatoire.'
+  ],
+  vocabulary: [
+    { word: 'Besoin primaire', definition: 'Besoin essentiel indispensable à la survie de l\'être humain (nutrition, santé, logement, habillement).' },
+    { word: 'Bien libre', definition: 'Bien offert par la nature en quantité illimitée sans nécessiter de travail humain (lumière solaire, air).' },
+    { word: 'Bien économique', definition: 'Bien rare, utile et nécessitant un effort humain ou un coût de production pour être obtenu.' },
+    { word: 'Consommation intermédiaire', definition: 'Matière première ou service détruit ou transformé au cours du processus de production.' }
+  ],
+  exercises: [
+    {
+      question: 'Classez les éléments suivants en biens de consommation finale ou consommations intermédiaires : un sac de farine acheté par une mère de famille, ce même sac de farine acheté par une boulangerie industrielle de Dakar.',
+      correction: 'Le sac de farine acheté par la mère de famille est un bien de consommation finale (consommé directement par le ménage). Le sac acheté par la boulangerie est une consommation intermédiaire (matière première transformée et détruite lors de la fabrication du pain).'
+    }
+  ]
+};
+
+// -------------------------------------------------------------------------
+// CHAPITRE II : LES AGENTS ÉCONOMIQUES ET LE CIRCUIT ÉCONOMIQUE NATIONAL
+// -------------------------------------------------------------------------
+
+export const LESSON_3_ECO_1ERE: LessonContent = {
+  id: 'eco-1ere-ch2-lecon-3',
+  number: 'Leçon 3',
+  title: 'Les Secteurs Institutionnels et Leurs Fonctions Économiques',
+  subject: 'Économie',
+  classLevel: 'Première L',
+  module: 'Chapitre II : Les Agents Économiques et le Circuit Économique',
+  level: 'Première (Série L)',
+  readTime: '25 min',
+  description: 'Étude des 5 secteurs institutionnels résidents selon la Comptabilité Nationale : Ménages, SNF, SF/Banques, Administrations Publiques (APU), ISBLSM, et le Reste du Monde (secteur non-résident).',
+  introduction: 'Pour analyser les flux considérables qui traversent un pays comme le Sénégal, la comptabilité nationale regroupe les millions d\'acteurs individuels en catégories homogènes appelées « secteurs institutionnels » ou « agents économiques ». Chaque groupe joue un rôle précis, dispose de ressources déterminées et prend des décisions économiques majeures.',
+  sections: [
+    {
+      title: 'I. La notion d\'unité et de secteur institutionnel',
+      subsections: [
+        {
+          subtitle: 'A. Définition en comptabilité nationale',
+          content: [
+            'Une unité institutionnelle est un centre de décision autonome disposant d\'une comptabilité complète ou en mesure de gérer son patrimoine, d\'exercer des droits et de souscrire des engagements financiers.',
+            'Un secteur institutionnel regroupe l\'ensemble des unités institutionnelles résidentes sur le territoire économique national présentant un comportement économique identique caractérisé par leur fonction principale et leurs ressources principales.'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'II. Analyse des 5 secteurs institutionnels résidents',
+      subsections: [
+        {
+          subtitle: 'A. Les Ménages (y compris les entreprises individuelles)',
+          content: [
+            'Fonction principale : Consommer des biens et des services marchands et non marchands pour satisfaire leurs besoins ; fournir les facteurs de production (travail et épargne).',
+            'Ressources principales : Salaires et traitements, revenus de la propriété et du patrimoine (loyers, dividendes), transferts sociaux perçus de l\'État (allocations, bourses d\'études) et revenus mixtes des petits commerçants et artisans.',
+            'Spécificité : Les entreprises individuelles du secteur informel sénégalais (couturiers, menuisiers, petits commerçants des marchés Sandaga et Tilène) sont rattachées au secteur des Ménages car leur patrimoine professionnel ne peut être juridiquement séparé du patrimoine familial.'
+          ]
+        },
+        {
+          subtitle: 'B. Les Sociétés Non Financières (SNF)',
+          content: [
+            'Fonction principale : Produire des biens matériels et des services marchands (vendus à un prix économiquement significatif, c\'est-à-dire couvrant plus de 50% des coûts de production) dans le but de réaliser un bénéfice financier.',
+            'Ressources principales : Le chiffre d\'affaires issu de la vente des productions sur les marchés intérieurs et extérieurs.',
+            'Exemples au Sénégal : Sonatel (télécommunications), Suneor / Sonacos (huiles et arachides), Ciments du Sahel, Industries Chimiques du Sénégal (ICS).'
+          ]
+        },
+        {
+          subtitle: 'C. Les Sociétés Financières (SF - Banques, Assurances, Établissements de microfinance)',
+          content: [
+            'Fonction principale : Financer l\'économie en collectant l\'épargne des agents à capacité de financement pour la prêter aux agents à besoin de financement (intermédiation financière) ; gérer les moyens de paiement et mutualiser les risques (assurances).',
+            'Ressources principales : Les intérêts perçus sur les crédits accordés, les commissions bancaires et les primes d\'assurance versées par les souscripteurs.',
+            'Exemples au Sénégal : CBAO Groupe Attijariwafa, Société Générale Sénégal, Banque d\'Abidjan, PAMECAS, CMS (Crédit Mutuel du Sénégal).'
+          ]
+        },
+        {
+          subtitle: 'D. Les Administrations Publiques (APU)',
+          content: [
+            'Composition : L\'État central (ministères, agences nationales), les Collectivités territoriales (mairies, conseils départementaux) et les Organismes de Sécurité Sociale (IPRES, Caisse de Sécurité Sociale - CSS).',
+            'Fonction principale : Produire des services non marchands destinés à la collectivité (sécurité publique, justice, routes, éducation nationale, hôpitaux publics) et effectuer des opérations de redistribution des revenus.',
+            'Ressources principales : Les prélèvements obligatoires (impôts directs comme l\'IR, impôts indirects comme la TVA à 18%, et cotisations sociales patronales et salariales).'
+          ]
+        },
+        {
+          subtitle: 'E. Les Institutions Sans But Lucratif au Service des Ménages (ISBLSM)',
+          content: [
+            'Composition : ONG humanitaires, associations caritatives, syndicats de travailleurs, partis politiques, confréries religieuses et fondations.',
+            'Fonction principale : Produire des services non marchands d\'entraide, de culte, de formation ou de solidarité au profit des ménages.',
+            'Ressources principales : Cotisations volontaires des membres, dons, mécénats et subventions publiques.'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'III. Le secteur du Reste du Monde (secteur non-résident)',
+      subsections: [
+        {
+          subtitle: 'A. Rôle et importance des échanges avec l\'extérieur',
+          content: [
+            'Le Reste du Monde n\'est pas un secteur institutionnel résident, mais un compte fictif enregistrant l\'ensemble des opérations économiques et financières réalisées entre les agents résidents au Sénégal et les agents situés à l\'étranger.',
+            'Principales opérations : Exportations d\'arachide, de phosphates, de zircon et de mangues ; importations de riz, d\'hydrocarbures, de médicaments et de machines industrielles ; transferts de fonds de la diaspora sénégalaise.'
+          ]
+        }
+      ]
+    }
+  ],
+  summary: [
+    'La comptabilité nationale structure l\'économie en 5 secteurs institutionnels résidents et 1 compte extérieur (Reste du Monde).',
+    'Les ménages consomment et fournissent du travail ; les SNF produisent des biens et services marchands pour faire du profit.',
+    'Les sociétés financières financent l\'économie et gèrent les risques ; les APU fournissent des services non marchands financés par les impôts.',
+    'Le Reste du Monde recense toutes les interactions économiques avec l\'étranger (importations, exportations, transferts).'
+  ],
+  vocabulary: [
+    { word: 'Unité institutionnelle', definition: 'Entité économique autonome dotée d\'une comptabilité complète et capable d\'engager sa responsabilité juridique.' },
+    { word: 'Société Non Financière (SNF)', definition: 'Entreprise produisant des biens ou services marchands dans le but de dégager un profit.' },
+    { word: 'Prélèvements obligatoires', definition: 'Ensemble des impôts, taxes et cotisations sociales perçus par les administrations publiques.' },
+    { word: 'Reste du Monde', definition: 'Ensemble des agents économiques non-résidents effectuant des échanges avec l\'économie nationale.' }
+  ],
+  exercises: [
+    {
+      question: 'Pourquoi classe-t-on le tailleur du coin de rue dans le secteur des ménages et non dans celui des sociétés non financières ?',
+      correction: 'Le tailleur artisan exerce sous la forme d\'une entreprise individuelle où il n\'y a pas de séparation juridique ni comptable entre son patrimoine professionnel et son patrimoine personnel familial. Selon les règles de la comptabilité nationale, les entreprises individuelles sont rattachées au secteur institutionnel des Ménages.'
+    }
+  ]
+};
+
+export const LESSON_4_ECO_1ERE: LessonContent = {
+  id: 'eco-1ere-ch2-lecon-4',
+  number: 'Leçon 4',
+  title: 'Les Flux Économiques et l\'Équilibre Fondamental Emplois = Ressources',
+  subject: 'Économie',
+  classLevel: 'Première L',
+  module: 'Chapitre II : Les Agents Économiques et le Circuit Économique',
+  level: 'Première (Série L)',
+  readTime: '24 min',
+  description: 'Analyse des flux réels et monétaires, interconnexions du circuit économique, équilibre macroéconomique fondamental : Production + Importations = Consommation + FBCF + Variation de stocks + Exportations.',
+  introduction: 'Les secteurs institutionnels ne vivent pas isolés : ils échangent en permanence des biens, du travail, de l\'argent et des créances. La représentation synthétique de tous ces échanges forme le « circuit économique ». Ce modèle permet de visualiser la circulation de la richesse et de vérifier l\'équilibre macroéconomique global indispensable à la stabilité d\'un pays.',
+  sections: [
+    {
+      title: 'I. La typologie des flux économiques',
       subsections: [
         {
           subtitle: 'A. Flux réels versus Flux monétaires',
           content: [
-            'Les relations entre les agents économiques s\'expriment à travers deux types de flux complémentaires :',
-            '1. Les flux réels (ou physiques) : Mouvements concrets de biens matériels, de prestations de services ou de force de travail. Exemple : un ouvrier fournit 40 heures de travail hebdomadaires sur un chantier à Thiès.',
-            '2. Les flux monétaires (ou financiers) : Mouvements de monnaie qui constituent la contrepartie financière directe des flux réels. Exemple : l\'entreprise de construction verse un salaire mensuel de 180 000 FCFA à l\'ouvrier.',
-            'Principe fondamental : À chaque flux réel correspond généralement un flux monétaire de sens inverse (sauf dans le cas des dons ou transferts sans contrepartie directe).'
-          ]
-        },
-        {
-          subtitle: 'B. Les interconnexions majeures du circuit économique',
-          content: [
-            '• Ménages ⟷ Entreprises : Les ménages apportent leur force de travail aux entreprises en échange d\'un revenu salarial. Ensuite, avec ce salaire, les ménages achètent les biens et services produits par les entreprises.',
-            '• Ménages & Entreprises ⟷ Administrations publiques : Les ménages et entreprises paient des impôts, taxes et cotisations sociales à l\'État. En retour, l\'État leur fournit des infrastructures publiques (routes, éclairage public), des services publics gratuits ou quasi-gratuits (écoles, hôpitaux) et des aides sociales.',
-            '• Banques ⟷ Tous les agents : Les banques collectent l\'épargne non consommée des ménages et des entreprises et la réinjectent sous forme de crédits d\'investissement et de consommation.',
-            '• Économie nationale ⟷ Reste du Monde : Le Sénégal exporte des marchandises (arachide, poisson, phosphates, or, zircon) et importe des biens d\'équipement, du riz et des hydrocarbures.'
+            'Toute transaction économique bilatérale donne généralement naissance à deux flux de sens opposés :',
+            '1. Le flux réel (ou flux physique) : Déplacement effectif de biens matériels, de prestations de services ou de force de travail (Exemple : le travailleur effectue 40 heures de travail chez son employeur, ou le commerçant livre un sac de riz).',
+            '2. Le flux monétaire (ou flux financier) : Versement de monnaie en contrepartie du flux réel (Exemple : versement du salaire mensuel à l\'employé, paiement du sac de riz au commerçant).',
+            'Exception : Les transferts unilatéraux sans contrepartie directe, comme les bourses scolaires versées par l\'État ou les impôts payés sans fourniture immédiate d\'un bien exclusif.'
           ]
         }
       ]
     },
     {
-      title: 'III. L\'équilibre macroéconomique fondamental',
+      title: 'II. La mécanique du circuit économique national',
       subsections: [
         {
-          subtitle: 'A. L\'égalité Emplois = Ressources',
+          subtitle: 'A. Les interactions fondamentales entre Ménages et Entreprises',
           content: [
-            'Dans une économie nationale, tout ce qui est disponible (Ressources) doit obligatoirement être utilisé (Emplois).',
-            'L\'équation fondamentale d\'équilibre macroéconomique s\'écrit :',
-            'RESSOURCES = EMPLOIS',
-            'PIB + M = C + I + G + X + ΔS',
-            'Où :',
-            '• PIB : Produit Intérieur Brut (production nationale)',
-            '• M : Importations de biens et services en provenance du reste du monde',
-            '• C : Consommation finale des ménages',
-            '• I : Investissement ou Formation Brute de Capital Fixe (FBCF)',
-            '• G : Dépenses de consommation publique des Administrations publiques',
-            '• X : Exportations de biens et services vers le reste du monde',
-            '• ΔS : Variation des stocks des entreprises'
+            'Le circuit élémentaire montre une double boucle continue :',
+            '- Sur le marché des facteurs de production : Les ménages fournissent leur force de travail aux entreprises ; en retour, les entreprises versent des salaires (revenus).',
+            '- Sur le marché des biens et services : Les ménages utilisent leurs salaires pour acheter les biens produits par les entreprises ; les entreprises reçoivent les dépenses de consommation sous forme de chiffre d\'affaires.'
+          ]
+        },
+        {
+          subtitle: 'B. L\'intégration de l\'État, des Banques et de l\'Extérieur',
+          content: [
+            '1. L\'État prélève des impôts et cotisations sur les ménages et entreprises, et réinjecte des salaires de fonctionnaires, des infrastructures publiques et des aides sociales.',
+            '2. Les Banques collectent l\'épargne non consommée des ménages et accordent des crédits d\'investissement aux entreprises pour moderniser leurs outils de production.',
+            '3. Le Reste du Monde fournit des importations payées en devises et achète les exportations nationales.'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'III. L\'équilibre macroéconomique fondamental : Ressources = Emplois',
+      subsections: [
+        {
+          subtitle: 'A. La formule d\'équilibre de la Comptabilité Nationale',
+          content: [
+            'Au niveau d\'une économie nationale tout entière, la valeur totale des biens disponibles (les Ressources) doit obligatoirement être égale à la valeur totale de leur utilisation (les Emplois).',
+            'Équation fondamentale :',
+            'RESSOURCES = Production nationale (PIB) + Importations (M)',
+            'EMPLOIS = Consommation finale (C) + Investissement ou Formation Brute de Capital Fixe (FBCF) + Variation des stocks (ΔS) + Exportations (X)',
+            'Soit : PIB + M = C + FBCF + ΔS + X',
+            'Ou encore sous la forme de l\'équilibre du PIB :',
+            'PIB = C + FBCF + ΔS + (X - M), où (X - M) représente le Solde Commercial extérieur net.'
           ]
         }
       ]
     }
   ],
-  conclusion: 'Le circuit économique offre une vision systémique remarquable de la vie économique : il démontre que les agents économiques sont profondément interdépendants. Une crise frappant un secteur (comme une baisse des revenus des ménages ou une hausse brutale des cours mondiaux des hydrocarbures) se propage inévitablement à l\'ensemble du tissu national par le jeu des flux interconnectés.'
+  summary: [
+    'Le circuit économique matérialise la circulation permanente des flux réels et de leurs contreparties monétaires.',
+    'Les trois grands marchés interconnectés sont : le marché des biens et services, le marché du travail et le marché des capitaux.',
+    'L\'équation d\'équilibre fondamental de la nation est : PIB + M = C + FBCF + ΔS + X.',
+    'Tout déséquilibre entre l\'offre globale (Ressources) et la demande globale (Emplois) engendre de l\'inflation ou du chômage.'
+  ],
+  vocabulary: [
+    { word: 'Flux réel', definition: 'Mouvement physique de biens, de services ou de travail entre deux agents économiques.' },
+    { word: 'Flux monétaire', definition: 'Mouvement de monnaie constituant la contrepartie financière d\'un flux réel ou un transfert unilatéral.' },
+    { word: 'FBCF (Formation Brute de Capital Fixe)', definition: 'Agrégat comptable mesurant l\'investissement matériel et immatériel réalisé par les agents économiques durant une année.' },
+    { word: 'Solde commercial', definition: 'Différence entre la valeur des exportations et la valeur des importations d\'un pays (X - M).' }
+  ],
+  exercises: [
+    {
+      question: 'Dans une économie nationale fictive, le PIB est de 12 000 milliards de FCFA, les Importations sont de 4 000 milliards, la Consommation finale est de 10 000 milliards, la FBCF est de 3 000 milliards et la variation de stocks est nulle. Calculez le montant des Exportations.',
+      correction: 'D\'après l\'équation d\'équilibre : Ressources = Emplois => PIB + M = C + FBCF + ΔS + X. On a : 12 000 + 4 000 = 10 000 + 3 000 + 0 + X => 16 000 = 13 000 + X => X = 16 000 - 13 000 = 3 000 milliards de FCFA. Le pays a donc exporté pour 3 000 milliards de FCFA.'
+    }
+  ]
 };
 
-export const LESSON_3_ECO_1ERE: LessonContent = {
-  id: 'eco-1ere-lecon-3',
-  number: 'Leçon 3',
-  title: 'La Production et les Facteurs de Production',
+// -------------------------------------------------------------------------
+// CHAPITRE III : LA PRODUCTION ET LES FACTEURS DE PRODUCTION
+// -------------------------------------------------------------------------
+
+export const LESSON_5_ECO_1ERE: LessonContent = {
+  id: 'eco-1ere-ch3-lecon-5',
+  number: 'Leçon 5',
+  title: 'La Nature de la Production et la Création de Valeur Ajoutée',
   subject: 'Économie',
   classLevel: 'Première L',
-  module: 'Module 1 : Les Fondements de l\'Économie',
+  module: 'Chapitre III : La Production et les Facteurs de Production',
   level: 'Première (Série L)',
   readTime: '23 min',
-  description: 'Définition économique de la production marchande et non marchande, analyse approfondie des facteurs travail, capital et ressources naturelles, combinaison productive et mesure de la productivité.',
-  introduction: 'Pour survivre et prospérer, toute société humaine doit produire. Qu\'il s\'agisse d\'un atelier de couture artisanale à la Médina, d\'une usine cimentière à Bargny ou d\'un lycée public formant de futurs bacheliers, l\'activité productive est au cœur de la création de richesses. Cette leçon analyse comment les entreprises et institutions combinent divers ingrédients – les facteurs de production – pour générer des biens et services utiles.',
+  description: 'Définition économique de la production, distinction production marchande versus non marchande, calcul précis de la Valeur Ajoutée (VA) et sa différence avec le Chiffre d\'Affaires.',
+  introduction: 'La production est le moteur principal de l\'économie : sans création de biens et de services, il n\'y a ni revenus à distribuer, ni consommation possible. Mais qu\'est-ce qui est considéré comme de la production au sens économique officiel ? Comment mesure-t-on la richesse véritablement créée par une entreprise comme la Sonacos ou une boulangerie ? Cette leçon décrypte la nature de la production et la mesure clé de la Valeur Ajoutée.',
   sections: [
     {
-      title: 'I. Définition et typologie de la production',
+      title: 'I. Définition et frontières de la production',
       subsections: [
         {
-          subtitle: 'A. Qu\'est-ce que la production au sens économique ?',
+          subtitle: 'A. La définition économique stricte',
           content: [
-            'Au sens économique strict, la production est une activité humaine socialement organisée, consistant à créer des biens ou des services à partir de facteurs de production pour satisfaire des besoins individuels ou collectifs.',
-            'Attention : le travail domestique bénévole (faire la cuisine chez soi, nettoyer sa chambre, laver son propre linge) n\'est pas comptabilisé dans la production nationale car il ne fait l\'objet ni d\'une transaction sur un marché ni d\'une rémunération monétaire officielle.'
+            'En science économique, la production est l\'activité socialement organisée consistant à créer des biens et des services à partir de facteurs de production pour satisfaire des besoins humains individuels ou collectifs.',
+            'Ce qui est exclu de la production officielle : Le travail domestique non rémunéré (cuisiner pour sa propre famille, nettoyer son domicile, faire du bricolage chez soi) et le bénévolat informel, car ces activités ne font l\'objet d\'aucune rémunération monétaire déclarée.'
           ]
         },
         {
           subtitle: 'B. Production marchande versus Production non marchande',
           content: [
-            '1. La production marchande : Comprend tous les biens et services vendus sur un marché à un prix dit économiquement significatif, c\'est-à-dire couvrant plus de 50 % des coûts de production. Elle est réalisée principalement par les entreprises privées et publiques dans un but lucratif ou d\'équilibre financier.',
-            '2. La production non marchande : Comprend les services fournis gratuitement ou quasi-gratuitement (prix inférieur à 50 % du coût de revient) à la collectivité. Elle est assurée par les administrations publiques (enseignement public, police, justice, défense nationale) et les institutions sans but lucratif (ONG, associations caritatives).'
+            '1. Production marchande : Ensemble des biens et services destinés à être vendus sur un marché à un « prix économiquement significatif », c\'est-à-dire un prix supérieur à 50% du coût de revient unitaire (ex : vente de chaussures, transport en car Ndiaga Ndiaye, forfaits téléphoniques).',
+            '2. Production non marchande : Services fournis gratuitement ou quasi-gratuitement (prix inférieur à 50% du coût de production) par les administrations publiques ou les associations (ex : enseignement dans les lycées publics sénégalais, sécurité assurée par la police nationale, consultations dans les centres de santé publics). Elle est évaluée à son coût de production.'
           ]
         }
       ]
     },
     {
-      title: 'II. Les facteurs de production traditionnels',
+      title: 'II. La Valeur Ajoutée (VA) : Richesse réelle de l\'entreprise',
+      subsections: [
+        {
+          subtitle: 'A. Pourquoi le Chiffre d\'Affaires ne mesure pas la richesse créée',
+          content: [
+            'Le Chiffre d\'Affaires (CA) correspond au montant total des ventes réalisées par l\'entreprise (CA = Prix unitaire × Quantité vendue).',
+            'Cependant, pour fabriquer ses produits, l\'entreprise a dû acheter des matières premières et des services à d\'autres entreprises (consommations intermédiaires).',
+            'Si l\'on additionnait simplement les chiffres d\'affaires de toutes les entreprises du pays, on compterait plusieurs fois les mêmes matières premières : c\'est le problème du « double compte ».'
+          ]
+        },
+        {
+          subtitle: 'B. La formule de calcul de la Valeur Ajoutée',
+          content: [
+            'La Valeur Ajoutée (VA) représente la valeur économique nouvelle véritablement créée par l\'activité productive de l\'entreprise :',
+            'Valeur Ajoutée (VA) = Valeur de la Production (Chiffre d\'Affaires) - Consommations Intermédiaires (CI)',
+            'Exemple concret : Une menuiserie de Thiès vend 100 tables au prix unitaire de 40 000 FCFA (CA = 4 000 000 FCFA). Pour fabriquer ces tables, elle a acheté du bois pour 1 200 000 FCFA, des clous et de la colle pour 300 000 FCFA, et payé une facture d\'électricité Senelec de 200 000 FCFA (CI totales = 1 700 000 FCFA).',
+            'Valeur Ajoutée créée = 4 000 000 - 1 700 000 = 2 300 000 FCFA.'
+          ]
+        }
+      ]
+    }
+  ],
+  summary: [
+    'La production économique crée des biens et services pour répondre à des besoins solvables ou collectifs.',
+    'La production marchande est vendue à un prix couvrant plus de 50% des coûts ; la production non marchande est gratuite ou quasi-gratuite.',
+    'La richesse réelle créée est la Valeur Ajoutée : VA = Production - Consommations Intermédiaires.',
+    'La somme de toutes les valeurs ajoutées brutes créées sur le territoire national forme le PIB.'
+  ],
+  vocabulary: [
+    { word: 'Production marchande', definition: 'Biens et services vendus sur le marché à un prix couvrant plus de 50% de leurs coûts de production.' },
+    { word: 'Production non marchande', definition: 'Services fournis gratuitement ou à un prix inférieur à la moitié de leur coût de revient.' },
+    { word: 'Valeur Ajoutée (VA)', definition: 'Mesure de la richesse réelle créée par une unité productive obtenue en soustrayant les consommations intermédiaires du chiffre d\'affaires.' }
+  ],
+  exercises: [
+    {
+      question: 'Une couturière à Dakar confectionne 50 robes vendues à 15 000 FCFA l\'unité. Elle a acheté du tissu pour 300 000 FCFA, du fil pour 30 000 FCFA et loué une machine pour 50 000 FCFA. Calculez son Chiffre d\'Affaires et sa Valeur Ajoutée.',
+      correction: 'Chiffre d\'Affaires = 50 × 15 000 = 750 000 FCFA. Consommations Intermédiaires = 300 000 + 30 000 + 50 000 = 380 000 FCFA. Valeur Ajoutée = 750 000 - 380 000 = 370 000 FCFA.'
+    }
+  ]
+};
+
+export const LESSON_6_ECO_1ERE: LessonContent = {
+  id: 'eco-1ere-ch3-lecon-6',
+  number: 'Leçon 6',
+  title: 'Les Facteurs de Production, la Combinaison Productive et la Productivité',
+  subject: 'Économie',
+  classLevel: 'Première L',
+  module: 'Chapitre III : La Production et les Facteurs de Production',
+  level: 'Première (Série L)',
+  readTime: '25 min',
+  description: 'Étude des facteurs Travail (volume, qualification, capital humain) et Capital (technique fixe et circulant), ressources naturelles, substituabilité/complémentarité et calculs de productivité.',
+  introduction: 'Pour produire, l\'entrepreneur doit combiner des ressources humaines et matérielles. Comment choisit-il entre embaucher plus d\'ouvriers ou acheter des machines modernes ? Comment mesure-t-on l\'efficacité de ces facteurs ? Cette leçon explore la dynamique des facteurs de production, leur combinaison optimale et le concept stratégique de productivité.',
+  sections: [
+    {
+      title: 'I. Les trois grands facteurs de production traditionnels',
       subsections: [
         {
           subtitle: 'A. Le facteur Travail',
           content: [
-            'Le facteur travail désigne l\'ensemble des activités physiques et intellectuelles rémunérées déployées par l\'homme pour transformer des matières et créer de la richesse.',
-            'Deux dimensions caractérisent le facteur travail :',
-            '• L\'aspect quantitatif : Mesuré par la population active occupée, le nombre total d\'heures de travail effectuées au cours d\'une période.',
-            '• L\'aspect qualitatif : Appelé « Capital humain » (théorie développée par Gary Becker), il dépend du niveau d\'instruction, de la formation professionnelle, de la santé et de l\'expérience des travailleurs.'
+            'Le facteur travail désigne l\'activité humaine rémunérée, manuelle ou intellectuelle, consacrée à la production de richesses.',
+            'Aspect quantitatif : Mesuré par la population active occupée et la durée légale du travail (volume horaire global).',
+            'Aspect qualitatif : Le « Capital humain » (théorie de Gary Becker, prix Nobel 1992), qui représente l\'ensemble des connaissances, compétences, qualifications professionnelles et état de santé accumulés par les travailleurs.'
           ]
         },
         {
           subtitle: 'B. Le facteur Capital',
           content: [
-            'Dans l\'analyse de la production, on s\'intéresse au capital technique (ou physique) :',
-            '• Le capital fixe : Ensemble des biens durables utilisés pendant plusieurs cycles de production (plus d\'un an) sans être détruits immédiatement (bâtiments, machines, ordinateurs, camions de livraison). Il subit une usure physique et une obsolescence technologique compensées par l\'amortissement.',
-            '• Le capital circulant (ou consommations intermédiaires) : Ensemble des biens qui disparaissent ou sont incorporés dans le produit fini au cours du processus de production (énergie, carburant, matières premières, emballages en carton).'
+            'Le capital technique regroupe l\'ensemble des biens matériels et immatériels utilisés dans le processus productif :',
+            '- Capital fixe : Équipements durables servant sur plusieurs cycles de production (usines, véhicules, ordinateurs, logiciels brevetés). Il s\'use ou devient obsolète avec le temps : c\'est l\'amortissement.',
+            '- Capital circulant : Biens transformés ou détruits au cours d\'un seul cycle (matières premières, énergie).'
           ]
         },
         {
           subtitle: 'C. Les ressources naturelles et la terre',
           content: [
-            'Considérées comme le troisième facteur originel par les économistes classiques (Adam Smith, David Ricardo), les ressources naturelles regroupent les terres agricoles cultivables, les gisements miniers (phosphates de Taïba, or de Sabodala), les ressources halieutiques marines et les ressources énergétiques (gisements de gaz et de pétrole de Sangomar et Grand Tortue Ahmeyim au Sénégal).'
+            'La terre cultivable, l\'eau d\'irrigation, les gisements miniers (phosphates de Taïba, or de Sabodala) et les réserves énergétiques (gaz de Grand Tortue Ahmeyim et pétrole de Sangomar au Sénégal).'
           ]
         }
       ]
     },
     {
-      title: 'III. La combinaison productive, la productivité et les rendements',
+      title: 'II. La combinaison des facteurs et la productivité',
       subsections: [
         {
-          subtitle: 'A. La combinaison des facteurs : substituabilité et complémentarité',
+          subtitle: 'A. Substituabilité versus Complémentarité des facteurs',
           content: [
-            'Pour produire un volume donné, l\'entrepreneur doit associer une certaine quantité de travail (L) et de capital (K) :',
-            '• Facteurs substituables : L\'entrepreneur peut remplacer du travail par des machines (ou inversement). Exemple : une banque sénégalaise remplace des guichetiers par des distributeurs automatiques de billets (GAB). Le choix dépend du coût relatif du travail par rapport au coût du capital.',
-            '• Facteurs complémentaires : Les facteurs doivent obligatoirement être associés dans des proportions fixes. Exemple : un camion de transport frigorifique nécessite impérativement un chauffeur qualifié pour fonctionner.'
+            'Facteurs substituables : L\'entrepreneur peut remplacer du travail par du capital ou inversement pour obtenir la même quantité produite (ex : remplacer des caissières par des bornes automatiques). Ce choix dépend du coût relatif du travail et du capital.',
+            'Facteurs complémentaires : Les facteurs doivent obligatoirement être associés dans des proportions fixes (ex : un chauffeur pour un camion de transport).'
           ]
         },
         {
-          subtitle: 'B. La notion clé de Productivité',
+          subtitle: 'B. La mesure de la Productivité',
           content: [
-            'La productivité mesure l\'efficacité avec laquelle les facteurs de production sont utilisés. Elle rapporte la production obtenue à la quantité de facteurs mis en œuvre :',
-            '• Productivité du travail par tête = Quantité produite / Nombre de travailleurs.',
-            '• Productivité horaire du travail = Quantité produite / Nombre d\'heures travaillées.',
-            'Pourquoi les gains de productivité sont-ils capitaux ? Parce qu\'ils permettent d\'augmenter les salaires, de réduire le temps de travail, de faire baisser les prix pour les consommateurs et d\'accroître les profits des entreprises.'
+            'La productivité mesure l\'efficacité avec laquelle les facteurs de production sont utilisés pour générer des biens :',
+            '1. Productivité moyenne du travail = Production obtenue / Quantité de travail utilisée (nombre de travailleurs ou heures travaillées).',
+            '2. Gains de productivité : Augmentation de la production sans augmentation proportionnelle des facteurs utilisés, permise par l\'innovation, la formation et l\'organisation du travail.'
           ]
         }
       ]
     }
   ],
-  conclusion: 'Comprendre la production et la dynamique des facteurs de production est essentiel : c\'est par l\'accroissement de la productivité du travail et des investissements judicieux en capital que le Sénégal et les nations africaines peuvent créer des emplois durables, valoriser leurs ressources naturelles et générer la richesse nécessaire au développement économique.'
+  summary: [
+    'Les facteurs de production principaux sont le Travail, le Capital (fixe et circulant) et les Ressources naturelles.',
+    'Le capital humain représente l\'expérience, le savoir et la santé des travailleurs.',
+    'Les facteurs sont substituables si l\'un peut remplacer l\'autre, complémentaires si leur alliance est strictement proportionnelle.',
+    'La productivité mesure l\'efficacité productive ; les gains de productivité sont à l\'origine de l\'élévation du niveau de vie.'
+  ],
+  vocabulary: [
+    { word: 'Capital humain', definition: 'Ensemble des compétences, savoirs et talents productifs valorisables accumulés par un travailleur.' },
+    { word: 'Capital fixe', definition: 'Biens d\'équipement durables utilisés pendant au moins un an dans le processus de production.' },
+    { word: 'Productivité', definition: 'Rapport entre la quantité de biens produite et les quantités de facteurs de production utilisées.' }
+  ],
+  exercises: [
+    {
+      question: 'Une entreprise emploie 20 ouvriers travaillant chacun 35 heures par semaine pour fabriquer 14 000 paires de chaussures par mois (4 semaines). Calculez la productivité horaire d\'un ouvrier.',
+      correction: 'Nombre total d\'heures de travail = 20 ouvriers × 35 heures/semaine × 4 semaines = 2 800 heures. Productivité horaire = 14 000 paires / 2 800 heures = 5 paires de chaussures par heure de travail.'
+    }
+  ]
 };
 
-export const LESSON_4_ECO_1ERE: LessonContent = {
-  id: 'eco-1ere-lecon-4',
-  number: 'Leçon 4',
-  title: 'La Formation et la Répartition des Revenus',
+// -------------------------------------------------------------------------
+// CHAPITRE IV : LA FORMATION ET LA RÉPARTITION DES REVENUS
+// -------------------------------------------------------------------------
+
+export const LESSON_7_ECO_1ERE: LessonContent = {
+  id: 'eco-1ere-ch4-lecon-7',
+  number: 'Leçon 7',
+  title: 'La Formation des Revenus Primaires',
   subject: 'Économie',
   classLevel: 'Première L',
-  module: 'Module 2 : Revenus, Consommation et Épargne',
+  module: 'Chapitre IV : La Formation et la Répartition des Revenus',
   level: 'Première (Série L)',
-  readTime: '22 min',
-  description: 'Analyse des revenus primaires du travail et du capital, des mécanismes de redistribution publique par l\'État et des instruments de mesure des inégalités économiques (Courbe de Lorenz et Coefficient de Gini).',
-  introduction: 'La richesse créée par la production ne reste pas figée : elle est transformée en revenus distribués à ceux qui ont participé directement ou indirectement à cette production. Comment ces revenus sont-ils répartis entre travailleurs, propriétaires de capitaux et entrepreneurs ? Pourquoi l\'État intervient-il pour corriger les inégalités par la redistribution ? Cette leçon décortique les circuits de répartition primaire et secondaire du revenu national.',
+  readTime: '23 min',
+  description: 'Définition des revenus primaires, rémunération du travail (salaire net, brut, charges), revenus du capital/patrimoine (dividendes, intérêts, rentes) et revenus mixtes des indépendants.',
+  introduction: 'Toute production de richesse donne lieu à une distribution de revenus monétaires. Mais qui reçoit quoi ? Les revenus primaires sont directement issus de la participation à l\'activité productive. Cette leçon détaille la genèse et les catégories de revenus perçus par les agents économiques avant toute intervention redistributive de l\'État.',
   sections: [
     {
-      title: 'I. La formation des revenus primaires',
+      title: 'I. La notion de revenu primaire',
       subsections: [
         {
-          subtitle: 'A. Qu\'est-ce que le revenu primaire ?',
+          subtitle: 'A. Définition',
           content: [
-            'Les revenus primaires sont les revenus que les agents économiques perçoivent directement en contrepartie de leur participation directe ou indirecte à l\'activité productive.',
-            'On distingue trois grandes catégories de revenus primaires :'
-          ]
-        },
-        {
-          subtitle: 'B. Les composantes des revenus primaires',
-          content: [
-            '1. Les revenus du travail (ou revenus salariaux) :',
-            'Perçus par les salariés en échange de la mise à disposition de leur force de travail. Ils comprennent le salaire de base, les heures supplémentaires, les primes de rendement, les gratifications et les avantages en nature (logement de fonction, véhicule de service).',
-            '2. Les revenus de la propriété et du capital :',
-            'Perçus par les détenteurs d\'un patrimoine financier ou immobilier :',
-            '• Revenus fonciers (loyers perçus sur la location d\'appartements ou de terrains).',
-            '• Revenus mobiliers : dividendes versés aux actionnaires d\'une entreprise, intérêts perçus sur un compte d\'épargne ou une obligation d\'État.',
-            '3. Les revenus mixtes :',
-            'Revenus perçus par les travailleurs indépendants et entrepreneurs individuels (agriculteurs, commerçants de Sandaga, artisans menuisiers, médecins libéraux, avocats). Ces revenus rémunèrent à la fois le travail fourni par le professionnel et le capital investi dans son activité.'
+            'Les revenus primaires sont les revenus que reçoivent les unités institutionnelles en contrepartie directe de leur contribution au processus de production, soit par la fourniture de leur travail, soit par la mise à disposition de leurs capitaux ou de leurs biens immobiliers.'
           ]
         }
       ]
     },
     {
-      title: 'II. La redistribution et le revenu disponible',
+      title: 'II. Les trois grandes catégories de revenus primaires',
       subsections: [
         {
-          subtitle: 'A. Pourquoi l\'État opère-t-il une redistribution ?',
+          subtitle: 'A. Les revenus du Travail (Revenus salariaux)',
           content: [
-            'Laissée à elle-même, la répartition primaire des revenus engendre de profondes disparités sociales : ceux qui ne peuvent pas travailler (malades, personnes âgées, personnes handicapées, chômeurs) n\'auraient aucun revenu, tandis que les propriétaires de capitaux accumuleraient des fortunes considérables.',
-            'L\'État et les organismes de sécurité sociale (comme la Caisse de Sécurité Sociale - CSS et l\'IPRES au Sénégal) organisent donc une redistribution des revenus avec deux objectifs majeurs :',
-            '• Un objectif de justice sociale et de réduction des inégalités (redistribution verticale des plus riches vers les plus pauvres).',
-            '• Un objectif de couverture des risques sociaux (redistribution horizontale des personnes en bonne santé vers les malades, des actifs vers les retraités).'
+            'Perçus par les salariés liés à un employeur par un contrat de travail.',
+            'Composantes du salaire :',
+            '- Salaire brut : Rémunération contractuelle convenue avant toute déduction.',
+            '- Salaire net : Ce que le travailleur touche effectivement sur son compte bancaire (Salaire net = Salaire brut - Cotisations sociales salariales IPRES/CSS - Impôt sur le revenu retenu à la source).',
+            '- Coût total du travail pour l\'employeur : Salaire brut + Cotisations sociales patronales.'
           ]
         },
         {
-          subtitle: 'B. La formule du Revenu Disponible des ménages',
+          subtitle: 'B. Les revenus du Capital et du Patrimoine',
           content: [
-            'Le Revenu Disponible Brut (RDB) est le montant effectif dont dispose un ménage pour consommer et épargner après intervention de l\'État :',
-            'REVENU DISPONIBLE = Revenus Primaires + Revenus de Transfert (Prestations sociales) - Prélèvements Obligatoires (Impôts directs + Cotisations sociales)',
-            'Exemple concret : Une famille perçoit 350 000 FCFA de salaire net et 20 000 FCFA d\'allocations familiales de la CSS, et paie 15 000 FCFA d\'impôt sur le revenu. Son revenu disponible est de 355 000 FCFA.'
-          ]
-        }
-      ]
-    },
-    {
-      title: 'III. La mesure des inégalités de revenus',
-      subsections: [
-        {
-          subtitle: 'A. La Courbe de Lorenz',
-          content: [
-            'La courbe de Lorenz est une représentation graphique de la répartition des revenus dans une population. Elle place en abscisse le pourcentage cumulé de la population (ordonné des plus pauvres aux plus riches) et en ordonnée le pourcentage cumulé des revenus perçus.',
-            '• La diagonale parfaite (à 45°) représente l\'égalité absolue (les 20 % les plus pauvres perçoivent exactement 20 % du revenu national).',
-            '• Plus la courbe de Lorenz s\'éloigne de la diagonale et se creuse vers le bas, plus les inégalités de revenus sont prononcées.'
+            'Rémunèrent la propriété de biens financiers ou réels mis à la disposition d\'autres agents :',
+            '1. Les dividendes : Part des bénéfices nets distribuée chaque année aux actionnaires d\'une société de capitaux.',
+            '2. Les intérêts : Rémunération des prêts bancaires ou des obligations souscrites par les épargnants.',
+            '3. Les loyers (revenus fonciers) : Loyers perçus par les propriétaires d\'immeubles ou de terres agricoles louées à des tiers.',
+            '4. Les plus-values : Gains réalisés lors de la revente d\'un actif à un prix supérieur à son prix d\'achat.'
           ]
         },
         {
-          subtitle: 'B. Le Coefficient de Gini',
+          subtitle: 'C. Les revenus Mixtes',
           content: [
-            'Le coefficient de Gini est un indicateur synthétique dérivé de la courbe de Lorenz, compris entre 0 et 1 (ou entre 0 % et 100 %) :',
-            '• Gini = 0 : Égalité parfaite (tous les citoyens ont exactement le même revenu).',
-            '• Gini = 1 : Inégalité absolue (un seul individu capte l\'intégralité des revenus de toute la nation).',
-            'Au Sénégal, le coefficient de Gini se situe autour de 0,38 à 0,40, reflétant des écarts notables entre les zones urbaines (Dakar) et les zones rurales de l\'intérieur du pays.'
+            'Revenus perçus par les travailleurs indépendants (commerçants, avocats, médecins libéraux, agriculteurs, chauffeurs de taxi).',
+            'On les qualifie de « mixtes » car ils rémunèrent indissociablement le travail fourni par le professionnel et le capital financier/matériel qu\'il a investi dans son activité.'
           ]
         }
       ]
     }
   ],
-  conclusion: 'La répartition des revenus est un enjeu politique, social et économique majeur. Si une rémunération équitable du travail et du risque entrepreneurial est nécessaire pour stimuler l\'initiative privée, une redistribution publique efficace est indispensable pour préserver la cohésion nationale, lutter contre la pauvreté et garantir la paix sociale.'
+  summary: [
+    'Les revenus primaires rémunèrent directement la participation au processus de production.',
+    'Les salaires rémunèrent le facteur travail ; le salaire net est inférieur au salaire brut en raison des prélèvements sociaux.',
+    'Les revenus du capital regroupent dividendes, intérêts et loyers fonciers.',
+    'Les revenus mixtes rémunèrent conjointement le travail et le capital des travailleurs indépendants.'
+  ],
+  vocabulary: [
+    { word: 'Revenu primaire', definition: 'Revenu perçu directement en contrepartie d\'une participation à l\'activité de production.' },
+    { word: 'Dividende', definition: 'Part des bénéfices nets distribuée aux actionnaires propriétaires d\'une entreprise.' },
+    { word: 'Revenu mixte', definition: 'Revenu des entrepreneurs individuels rémunérant à la fois leur travail personnel et le capital investi.' }
+  ],
+  exercises: [
+    {
+      question: 'Pourquoi le revenu d\'un marchand ambulant à Dakar est-il considéré comme un revenu mixte ?',
+      correction: 'Le marchand ambulant investit son propre capital financier pour acheter son stock de marchandises (capital circulant) et fournit en même temps son temps et son effort physique (travail personnel). Son bénéfice net ne peut pas être scindé entre salaire et intérêt du capital : c\'est donc un revenu mixte.'
+    }
+  ]
 };
 
-export const LESSON_5_ECO_1ERE: LessonContent = {
-  id: 'eco-1ere-lecon-5',
-  number: 'Leçon 5',
-  title: 'La Consommation des Ménages et l\'Épargne',
+export const LESSON_8_ECO_1ERE: LessonContent = {
+  id: 'eco-1ere-ch4-lecon-8',
+  number: 'Leçon 8',
+  title: 'La Redistribution des Revenus et la Mesure des Inégalités',
   subject: 'Économie',
   classLevel: 'Première L',
-  module: 'Module 2 : Revenus, Consommation et Épargne',
+  module: 'Chapitre IV : La Formation et la Répartition des Revenus',
+  level: 'Première (Série L)',
+  readTime: '26 min',
+  description: 'Objectifs de la redistribution (verticale et horizontale), formule du Revenu Disponible, outils statistiques de mesure des inégalités : Courbe de Lorenz, déciles et Coefficient de Gini.',
+  introduction: 'La répartition primaire des revenus génère inévitablement de fortes disparités économiques et sociales. C\'est pourquoi l\'État met en œuvre des mécanismes de redistribution fiscale et sociale. Cette leçon examine la transformation des revenus primaires en revenu disponible et présente les instruments mathématiques qui permettent de mesurer objectivement les inégalités.',
+  sections: [
+    {
+      title: 'I. La redistribution opérée par l\'État',
+      subsections: [
+        {
+          subtitle: 'A. Objectifs et types de redistribution',
+          content: [
+            '1. La redistribution horizontale (logique d\'assurance) : Protège les individus contre les risques majeurs de l\'existence (maladie, vieillesse, accidents du travail) sans considération du niveau de revenu initial.',
+            '2. La redistribution verticale (logique de solidarité) : Vise à réduire l\'écart de niveau de vie entre les citoyens les plus riches et les plus démunis par le biais de l\'impôt progressif et des allocations sociales ciblées (bourses de sécurité familiale au Sénégal).'
+          ]
+        },
+        {
+          subtitle: 'B. La formule universelle du Revenu Disponible',
+          content: [
+            'Le Revenu Disponible Brut (RDB) est le montant effectif dont dispose un ménage pour consommer et épargner :',
+            'Revenu Disponible = Revenus primaires (salaires + revenus du capital + revenus mixtes) + Revenus de transfert (prestations sociales reçues) - Prélèvements obligatoires (impôts directs + cotisations sociales versées).'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'II. La mesure des inégalités économiques',
+      subsections: [
+        {
+          subtitle: 'A. La méthode des déciles et des quantiles',
+          content: [
+            'On divise la population triée par ordre croissant de revenu en 10 tranches égales de 10% (les déciles D1 à D9).',
+            'Le rapport interdécile (D9/D1) mesure combien de fois le revenu plancher des 10% les plus riches dépasse le revenu plafond des 10% les plus pauvres.'
+          ]
+        },
+        {
+          subtitle: 'B. La Courbe de Lorenz',
+          content: [
+            'Représentation graphique où l\'abscisse représente le pourcentage cumulé de la population (de 0% à 100%) et l\'ordonnée le pourcentage cumulé des revenus perçus.',
+            'La droite diagonale à 45° représente la ligne d\'égalité parfaite (10% de la population détient 10% des revenus).',
+            'Plus la courbe de Lorenz s\'éloigne de la diagonale en s\'incurvant vers le bas, plus la répartition des revenus est inégalitaire dans le pays.'
+          ]
+        },
+        {
+          subtitle: 'C. Le Coefficient de Gini (Corrado Gini)',
+          content: [
+            'Indicateur synthétique calculé à partir de la surface comprise entre la ligne d\'égalité parfaite et la courbe de Lorenz.',
+            'Il varie strictement entre 0 et 1 (ou 0% et 100%) :',
+            '- 0 indique l\'égalité absolue (chaque individu gagne exactement la même somme).',
+            '- 1 indique l\'inégalité maximale (un seul individu capte l\'intégralité des revenus nationaux).',
+            'Généralement, un coefficient supérieur à 0,40 signale un niveau élevé d\'inégalités sociales.'
+          ]
+        }
+      ]
+    }
+  ],
+  summary: [
+    'L\'État corrige les inégalités de la répartition primaire par des mécanismes de redistribution verticale et horizontale.',
+    'Le Revenu Disponible des ménages = Revenus primaires + Transferts sociaux - Prélèvements obligatoires.',
+    'La Courbe de Lorenz visualise graphiquement la concentration des revenus par rapport à la diagonale d\'égalité parfaite.',
+    'Le Coefficient de Gini quantifie cette inégalité entre 0 (égalité totale) et 1 (inégalité totale).'
+  ],
+  vocabulary: [
+    { word: 'Revenu disponible', definition: 'Part des revenus restant à la disposition d\'un ménage pour la consommation et l\'épargne après transferts et prélèvements.' },
+    { word: 'Courbe de Lorenz', definition: 'Courbe illustrant la part cumulée des revenus détenue par les différentes fractions de la population.' },
+    { word: 'Coefficient de Gini', definition: 'Indicateur compris entre 0 et 1 mesurant le degré d\'inégalité de répartition des revenus dans une société.' }
+  ],
+  exercises: [
+    {
+      question: 'Un ménage perçoit 600 000 FCFA de salaire net, 50 000 FCFA d\'intérêts d\'épargne, 40 000 FCFA d\'allocations familiales de la CSS, et paie 60 000 FCFA d\'impôt direct sur le revenu. Calculez son Revenu Disponible.',
+      correction: 'Revenus primaires = 600 000 + 50 000 = 650 000 FCFA. Revenus de transfert = 40 000 FCFA. Prélèvements obligatoires = 60 000 FCFA. Revenu Disponible = 650 000 + 40 000 - 60 000 = 630 000 FCFA.'
+    }
+  ]
+};
+
+// -------------------------------------------------------------------------
+// CHAPITRE V : LA CONSOMMATION DES MÉNAGES ET L'ÉPARGNE
+// -------------------------------------------------------------------------
+
+export const LESSON_9_ECO_1ERE: LessonContent = {
+  id: 'eco-1ere-ch5-lecon-9',
+  number: 'Leçon 9',
+  title: 'La Consommation des Ménages et les Lois d\'Ernst Engel',
+  subject: 'Économie',
+  classLevel: 'Première L',
+  module: 'Chapitre V : La Consommation des Ménages et l\'Épargne',
   level: 'Première (Série L)',
   readTime: '24 min',
-  description: 'Étude des déterminants économiques et sociologiques de la consommation, de la théorie keynésienne, des lois d\'Engel et des motifs de constitution de l\'épargne.',
-  introduction: 'Une fois son revenu disponible perçu, chaque ménage se trouve face à un arbitrage fondamental : dépenser immédiatement son argent pour acquérir des biens et services (consommation), ou en mettre une partie en réserve pour l\'avenir (épargne). Quelles sont les lois économiques qui régissent ces comportements ? Comment le niveau de vie transforme-t-il la structure des dépenses d\'un ménage sénégalais ? Cette leçon explore les ressorts de la consommation et de l\'épargne.',
+  description: 'Définition de la consommation finale, déterminants économiques (revenu, prix, élasticité-prix) et sociologiques (effets Veblen et de démonstration), et formulation des 3 lois d\'Ernst Engel.',
+  introduction: 'La consommation est l\'utilisation de biens et services dans le but de satisfaire directement les besoins humains, entraînant leur destruction immédiate ou progressive. Mais comment les ménages répartissent-ils leurs dépenses lorsque leur pouvoir d\'achat augmente ? Cette leçon analyse les ressorts économiques et sociaux de la consommation et explicite les célèbres lois d\'Ernst Engel.',
   sections: [
     {
-      title: 'I. La consommation : définition et déterminants',
+      title: 'I. La consommation : formes et déterminants fondamentaux',
       subsections: [
         {
-          subtitle: 'A. Définition et formes de la consommation',
+          subtitle: 'A. Les formes de consommation',
           content: [
-            'La consommation est l\'opération économique consistant à acquérir et utiliser des biens ou des services pour satisfaire des besoins, entraînant leur destruction immédiate (biens non durables comme les aliments) ou progressive (biens durables comme un réfrigérateur).',
-            'On distingue :',
-            '• La consommation individuelle : L\'usage du bien par une personne exclut son usage simultané par une autre (manger un plat de thiéboudienne).',
-            '• La consommation collective : Plusieurs personnes peuvent profiter simultanément du même service sans exclusion réciproque (utiliser un pont routier, écouter la radio nationale RTS).'
+            '1. Consommation individuelle : Biens ou services consommés par une seule personne de manière exclusive (un repas, un vêtement, une paire de chaussures).',
+            '2. Consommation collective : Services consommés simultanément par plusieurs usagers sans exclusion (éclairage public d\'une avenue à Dakar, sécurité nationale, émissions de télévision publiques).'
           ]
         },
         {
-          subtitle: 'B. Les déterminants économiques de la consommation',
+          subtitle: 'B. Les déterminants économiques',
           content: [
-            '1. Le niveau du revenu disponible : C\'est le principal déterminant. Lorsque le revenu augmente, la consommation globale augmente, mais dans une proportion généralement moindre (loi psychologique fondamentale de John Maynard Keynes).',
-            '2. Le niveau des prix et le pouvoir d\'achat : Le pouvoir d\'achat mesure la quantité de biens et services qu\'un revenu permet d\'acquérir. Il augmente si les revenus progressent plus vite que les prix.',
-            '3. Le taux d\'intérêt et l\'accès au crédit : Des taux de crédit bas encouragent l\'emprunt et la consommation de biens durables.'
+            '1. Le Revenu disponible : Selon la théorie keynésienne, la consommation globale d\'une nation est une fonction croissante du revenu national (Loi psychologique fondamentale de Keynes).',
+            '2. Le Niveau des prix : Lorsque le prix d\'un bien augmente, sa demande diminue généralement (sauf biens de luxe ou d\'extrême nécessité). L\'élasticité-prix de la demande mesure cette sensibilité.',
+            '3. Les taux d\'intérêt : Des taux d\'intérêt élevés renchérissent le crédit à la consommation et incitent plutôt à différer l\'achat au profit de l\'épargne.'
           ]
         },
         {
           subtitle: 'C. Les déterminants sociologiques et culturels',
           content: [
-            'La consommation n\'est pas un acte purement mathématique ; elle est fortement influencée par :',
-            '• L\'effet d\'imitation et de distinction (Thorstein Veblen) : Consommer des biens de prestige pour afficher son statut social ou appartenir à un groupe de référence (cérémonies familiales, baptêmes, mariages au Sénégal avec le phénomène des « ngente » ou « magal »).',
-            '• L\'effet de cliquet (James Duesenberry) : La difficulté psychologique pour un ménage de réduire son train de vie lorsque son revenu baisse.',
-            '• L\'âge, le milieu social, la publicité et les phénomènes de mode.'
+            'La consommation n\'est pas qu\'un calcul comptable froid, c\'est un acte social identitaire :',
+            '- L\'effet d\'imitation (ou effet de démonstration de Duesenberry) : Tendance des classes moyennes à copier les modes de consommation des classes supérieures.',
+            '- L\'effet Veblen (consommation ostentatoire) : Phénomène où la demande d\'un bien de luxe très cher augmente justement parce que son prix élevé confère du prestige social (grosses voitures de luxe, cérémonies familiales et baptêmes somptueux au Sénégal).'
           ]
         }
       ]
     },
     {
-      title: 'II. Les lois d\'Ernst Engel sur la structure de la consommation',
+      title: 'II. Les trois lois d\'Ernst Engel sur le budget familial (1857)',
       subsections: [
         {
-          subtitle: 'A. Énoncé des trois lois d\'Engel',
+          subtitle: 'A. Analyse empirique des coefficients budgétaires',
           content: [
-            'Au XIXe siècle, le statisticien allemand Ernst Engel a analysé comment la part des différentes dépenses (le coefficient budgétaire) évolue lorsque le revenu d\'un ménage augmente :',
-            '• Première loi : La part des dépenses consacrées à l\'alimentation diminue à mesure que le revenu augmente (même si la dépense alimentaire en valeur absolue augmente, son pourcentage dans le budget global baisse).',
-            '• Deuxième loi : La part des dépenses consacrées au logement, au chauffage et à l\'habillement reste relativement stable.',
-            '• Troisième loi : La part des dépenses consacrées à la santé, aux loisirs, aux transports, à la culture et à l\'éducation augmente à mesure que le revenu s\'élève.'
-          ]
-        }
-      ]
-    },
-    {
-      title: 'III. L\'épargne : définition, formes et motifs',
-      subsections: [
-        {
-          subtitle: 'A. Définition et mesure de l\'épargne',
-          content: [
-            'L\'épargne est la part non consommée du revenu disponible au cours d\'une période donnée : Épargne = Revenu disponible - Consommation finale.',
-            '• Le taux d\'épargne des ménages = (Épargne brute / Revenu disponible brut) × 100.'
-          ]
-        },
-        {
-          subtitle: 'B. Les formes de l\'épargne',
-          content: [
-            '• Épargne liquide (thésaurisation) : Argent gardé à domicile sous forme de billets ou pièces (« sous le matelas »), qui ne rapporte aucun intérêt et perd de sa valeur avec l\'inflation.',
-            '• Épargne financière : Dépôts sur des livrets bancaires rémunérés, comptes à terme, souscription d\'actions ou d\'obligations d\'emprunt.',
-            '• Épargne non financière (ou réelle) : Achat de terrains, construction de logements locatifs, achat de bétail ou de bijoux en or.',
-            '• Épargne informelle et solidaire : Très répandue en Afrique de l\'Ouest, notamment le système des tontines (« natt » en wolof), qui permet aux membres d\'une communauté de cotiser régulièrement et de financer à tour de rôle des projets sans passer par le système bancaire classique.'
-          ]
-        },
-        {
-          subtitle: 'C. Les motifs d\'épargne selon Keynes',
-          content: [
-            'Selon John Maynard Keynes, les ménages épargnent pour trois grands motifs :',
-            '1. Motif de précaution : Faire face aux imprévus de l\'existence (maladie, chômage accidentel, réparations urgentes).',
-            '2. Motif de transaction : Différer une dépense importante programmée (achat futur d\'un logement, scolarité des enfants, pèlerinage aux lieux saints).',
-            '3. Motif de spéculation : Conserver des liquidités pour profiter ultérieurement d\'opportunités d\'investissement plus rentables.'
+            'Le statisticien allemand Ernst Engel a étudié l\'évolution de la part consacrée à chaque poste de dépense (coefficient budgétaire) lorsque le revenu d\'un ménage s\'élève :',
+            '1. Première loi d\'Engel : La part relative des dépenses alimentaires dans le budget total diminue à mesure que le revenu du ménage augmente (même si la dépense alimentaire en valeur absolue augmente légèrement).',
+            '2. Deuxième loi d\'Engel : La part relative des dépenses consacrées au logement, au chauffage, à l\'électricité et à l\'habillement reste approximativement stable.',
+            '3. Troisième loi d\'Engel : La part relative des dépenses diverses (santé, loisirs, éducation, voyages, culture, transports) augmente fortement à mesure que le revenu s\'élève.'
           ]
         }
       ]
     }
   ],
-  conclusion: 'Consommation et épargne sont les deux faces d\'une même pièce. Pour une économie nationale, un juste équilibre est indispensable : une consommation dynamique soutient les carnets de commande des entreprises locales, tandis qu\'une épargne suffisante est requise pour financer les investissements productifs sans dépendre excessivement de l\'endettement extérieur.'
-};
-
-export const LESSON_6_ECO_1ERE: LessonContent = {
-  id: 'eco-1ere-lecon-6',
-  number: 'Leçon 6',
-  title: 'Les Mécanismes du Marché et la Fixation des Prix',
-  subject: 'Économie',
-  classLevel: 'Première L',
-  module: 'Module 3 : Les Marchés et la Monnaie',
-  level: 'Première (Série L)',
-  readTime: '25 min',
-  description: 'Fonctionnement de la loi de l\'offre et de la demande, détermination du prix et des quantités d\'équilibre, et comparaison des structures de marché : Concurrence Pure et Parfaite (CPP), monopole et oligopole.',
-  introduction: 'Pourquoi le prix du kilo d\'oignon ou du poisson flambe-t-il à Dakar à l\'approche de la fête de la Tabaski, pour redescendre quelques semaines plus tard ? Comment les prix des marchandises sont-ils fixés dans une économie de marché ? Le marché est le lieu de rencontre où se confrontent des vendeurs et des acheteurs. Cette leçon expose les mécanismes de fixation des prix et les différentes structures de marché qui existent dans la réalité économique.',
-  sections: [
-    {
-      title: 'I. La loi de l\'offre et de la demande',
-      subsections: [
-        {
-          subtitle: 'A. La demande et ses déterminants',
-          content: [
-            'La demande désigne la quantité d\'un bien ou d\'un service que les acheteurs sont prêts à acquérir pour un niveau de prix donné.',
-            '• La loi de la demande : Toutes choses égales par ailleurs (ceteris paribus), la demande est une fonction décroissante du prix. Lorsque le prix augmente, la quantité demandée diminue ; lorsque le prix baisse, la quantité demandée augmente.',
-            'L\'élasticité-prix de la demande mesure la sensibilité des acheteurs aux variations de prix : Élasticité = (% de variation de la demande) / (% de variation du prix).',
-            '• Pour les biens de première nécessité (pain, eau), la demande est inélastique (les consommateurs continuent d\'acheter même si le prix monte).',
-            '• Pour les biens secondaires ou substituables, la demande est très élastique.'
-          ]
-        },
-        {
-          subtitle: 'B. L\'offre et ses déterminants',
-          content: [
-            'L\'offre désigne la quantité d\'un bien ou d\'un service que les producteurs ou vendeurs sont disposés à mettre sur le marché à un prix donné.',
-            '• La loi de l\'offre : Toutes choses égales par ailleurs, l\'offre est une fonction croissante du prix. Plus le prix de vente est élevé sur le marché, plus les entreprises sont incitées à produire et vendre pour maximiser leur profit.'
-          ]
-        },
-        {
-          subtitle: 'C. Le point d\'équilibre de marché',
-          content: [
-            'L\'équilibre de marché est atteint à l\'intersection des courbes d\'offre et de demande :',
-            '• Le prix d\'équilibre (Pe) est le prix unique pour lequel la quantité offerte par les vendeurs est exactement égale à la quantité demandée par les acheteurs (Qe).',
-            '• Si le prix est supérieur au prix d\'équilibre : Il y a un excès d\'offre (surproduction ou invendus). Les vendeurs doivent baisser leurs prix pour écouler leurs stocks.',
-            '• Si le prix est inférieur au prix d\'équilibre : Il y a un excès de demande (pénurie). Les acheteurs rivalisent pour obtenir le bien, ce qui fait monter les prix vers l\'équilibre.'
-          ]
-        }
-      ]
-    },
-    {
-      title: 'II. Les structures de marché théoriques et réelles',
-      subsections: [
-        {
-          subtitle: 'A. Le modèle de Concurrence Pure et Parfaite (CPP)',
-          content: [
-            'Modélisé par les économistes néoclassiques, ce modèle idéal repose sur le respect simultané de 5 conditions strictes :',
-            '1. Atomicité du marché : Grand nombre d\'acheteurs et de vendeurs de petite taille, de sorte qu\'aucun acteur ne peut influencer le prix à lui seul (les entreprises sont « preneuses de prix » ou price takers).',
-            '2. Homogénéité des produits : Tous les biens proposés par les concurrents sont rigoureusement identiques en qualité et caractéristiques aux yeux des consommateurs.',
-            '3. Libre entrée et sortie du marché : Aucune barrière réglementaire, financière ou technique n\'empêche une nouvelle entreprise de s\'installer ou d\'abandonner l\'activité.',
-            '4. Transparence de l\'information : Tous les acteurs disposent instantanément et gratuitement d\'une information parfaite sur les prix, la qualité et les disponibilités.',
-            '5. Mobilité parfaite des facteurs de production : Le travail et le capital peuvent se déplacer librement et immédiatement d\'un secteur à un autre.'
-          ]
-        },
-        {
-          subtitle: 'B. Les marchés de concurrence imparfaite dans la réalité',
-          content: [
-            'Dans l\'économie réelle, les conditions de la CPP sont rarement vérifiées. On rencontre principalement :'
-          ],
-          table: {
-            headers: ['Structure de marché', 'Nombre de vendeurs', 'Nombre d\'acheteurs', 'Exemples et Pouvoir de marché'],
-            rows: [
-              ['Monopole', 'Un seul vendeur unique', 'Une infinité d\'acheteurs', 'Le vendeur est « faiseur de prix » (price maker). Exemples : Senelec pour la distribution d\'électricité réseau, SDE/Sen\'Eau pour la distribution d\'eau potable.'],
-              ['Oligopole', 'Quelques vendeurs dominants', 'Une infinité d\'acheteurs', 'Chaque entreprise surveille les réactions de ses rivales. Exemples : Le marché de la téléphonie mobile au Sénégal (Orange/Sonatel, Free, Expresso) ou les cimenteries (Sococim, Dangote, Ciments du Sahel).'],
-              ['Concurrence monopolistique', 'Grand nombre de vendeurs', 'Grand nombre d\'acheteurs', 'Produits différenciés par la marque, le design ou l\'emballage (Edward Chamberlin). Exemples : Les restaurants, les salons de coiffure, les marques de vêtements.'],
-              ['Monopsone / Oligopsone', 'Une infinité de vendeurs', 'Un seul ou quelques rares acheteurs', 'Exemple : L\'État ou la SONACOS achetant la récolte d\'arachide auprès des milliers de paysans du bassin arachidier.']
-            ]
-          }
-        }
-      ]
-    }
+  summary: [
+    'La consommation répond à des déterminants économiques (revenu, prix, taux d\'intérêt) et socioculturels (effet Veblen, mimétisme social).',
+    'La première loi d\'Engel démontre que la part de l\'alimentation diminue quand le revenu augmente.',
+    'La part des dépenses de confort, d\'éducation et de loisirs s\'accroît avec le niveau de vie.',
+    'Le coefficient budgétaire mesure le pourcentage d\'une dépense par rapport au revenu total disponible.'
   ],
-  conclusion: 'La connaissance des lois du marché et de leurs défaillances est primordiale : lorsque les marchés s\'éloignent de la concurrence (monopoles, cartels d\'entreprises qui s\'entendent sur les prix), l\'État doit intervenir par des régulations, des commissions de la concurrence ou la fixation de prix plafonds sur les denrées de première nécessité pour protéger le pouvoir d\'achat des citoyens.'
+  vocabulary: [
+    { word: 'Coefficient budgétaire', definition: 'Rapport entre le montant d\'une dépense particulière et le montant total des dépenses de consommation d\'un ménage.' },
+    { word: 'Effet Veblen', definition: 'Hausse de la consommation d\'un bien causée par l\'augmentation de son prix, motivée par la recherche de prestige social.' },
+    { word: 'Loi d\'Engel', definition: 'Loi empirique montrant la baisse relative de la part de l\'alimentation dans le budget à mesure que le revenu progresse.' }
+  ],
+  exercises: [
+    {
+      question: 'Un ménage sénégalais gagne 200 000 FCFA par mois et consacre 120 000 FCFA à la nourriture. Son revenu passe à 500 000 FCFA et ses dépenses alimentaires passent à 175 000 FCFA. Vérifiez la première loi d\'Engel.',
+      correction: 'Initialement : Coefficient alimentaire = (120 000 / 200 000) × 100 = 60%. Après augmentation : Nouveau coefficient alimentaire = (175 000 / 500 000) × 100 = 35%. La part relative de l\'alimentation est passée de 60% à 35% malgré une hausse en valeur absolue (175 000 contre 120 000) : la première loi d\'Engel est rigoureusement confirmée.'
+    }
+  ]
 };
 
-export const LESSON_7_ECO_1ERE: LessonContent = {
-  id: 'eco-1ere-lecon-7',
-  number: 'Leçon 7',
-  title: 'La Monnaie et le Système Bancaire',
+export const LESSON_10_ECO_1ERE: LessonContent = {
+  id: 'eco-1ere-ch5-lecon-10',
+  number: 'Leçon 10',
+  title: 'L\'Épargne des Ménages : Formes, Motifs et Réalités Locales',
   subject: 'Économie',
   classLevel: 'Première L',
-  module: 'Module 3 : Les Marchés et la Monnaie',
+  module: 'Chapitre V : La Consommation des Ménages et l\'Épargne',
   level: 'Première (Série L)',
   readTime: '23 min',
-  description: 'Origines de la monnaie, les 3 fonctions fondamentales, les formes historiques et modernes (fiduciaire, scripturale, mobile money), le mécanisme de création monétaire et le rôle de la BCEAO dans la zone UEMOA.',
-  introduction: 'Dans les sociétés anciennes, les échanges reposaient sur le troc (échanger un mouton contre des sacs de mil), un système fastidieux qui exigeait la « double coïncidence des désirs ». L\'invention de la monnaie a révolutionné l\'histoire humaine en facilitant les transactions, la division du travail et le développement des marchés. Aujourd\'hui, avec l\'essor fulgurant des paiements mobiles (Wave, Orange Money) au Sénégal, les formes de la monnaie se transforment à grande vitesse.',
+  description: 'Définition de l\'épargne comme part non consommée du revenu disponible, formes d\'épargne (financière, liquide, thésaurisation, tontines traditionnelles), et analyse des motifs d\'épargne selon Keynes.',
+  introduction: 'L\'épargne est la partie du revenu disponible qui n\'est pas consacrée à la consommation immédiate. Loin d\'être un résidu inerte, l\'épargne est la condition indispensable pour financer les investissements productifs d\'une nation. Comment les ménages épargnent-ils ? Pourquoi met-on de l\'argent de côté ? Cette leçon analyse les formes et les déterminants de l\'épargne, avec un éclairage particulier sur les pratiques d\'épargne informelle et communautaire au Sénégal.',
   sections: [
     {
-      title: 'I. Les fonctions et formes de la monnaie',
+      title: 'I. Définition et mesure de l\'épargne',
       subsections: [
         {
-          subtitle: 'A. Les trois fonctions traditionnelles de la monnaie (Aristote)',
+          subtitle: 'A. L\'égalité comptable fondamentale',
           content: [
-            '1. Unité de compte (ou étalon de mesure de valeur) : La monnaie sert d\'étalon universel pour chiffrer la valeur de tous les biens et services, permettant d\'exprimer les prix dans une unité commune (au Sénégal, le Franc CFA).',
-            '2. Intermédiaire des échanges : Elle est acceptée par tous les agents en paiement d\'une transaction, éliminant définitivement les contraintes paralysantes du troc.',
-            '3. Réserve de valeur : Elle permet de différer une dépense dans le temps et de conserver du pouvoir d\'achat entre le moment où l\'on perçoit un revenu et le moment où on le dépense (à condition que l\'inflation ne détruise pas sa valeur).'
-          ]
-        },
-        {
-          subtitle: 'B. L\'évolution historique des formes de la monnaie',
-          content: [
-            '• La monnaie-marchandise : Sel, bétail, tissus, cauris (coquillages utilisés pendant des siècles en Afrique de l\'Ouest).',
-            '• La monnaie métallique : Pièces d\'or, d\'argent et de bronze frappées par les souverains, ayant une valeur intrinsèque.',
-            '• La monnaie fiduciaire (du latin « fiducia », la confiance) : Billets de banque et pièces de monnaie divisionnaire. Leur valeur matérielle de papier est négligeable par rapport à leur valeur faciale légale garantie par l\'État.',
-            '• La monnaie scripturale (du latin « scriptura », l\'écriture) : Monnaie immatérielle constituée par les soldes créditeurs sur les comptes bancaires. Elle circule par des instruments comme les chèques, les virements bancaires et les cartes bancaires (Visa, GIM-UEMOA). Elle représente aujourd\'hui plus de 85 % de la masse monétaire globale.',
-            '• La monnaie électronique et le Mobile Money : Très dominant au Sénégal (Orange Money, Wave, Free Money), permettant des transferts d\'argent instantanés et des paiements marchands par téléphone portable, favorisant l\'inclusion financière de millions de citoyens auparavant non bancarisés.'
+            'Le revenu disponible d\'un ménage n\'a que deux débouchés possibles : être consommé ou être épargné.',
+            'Revenu Disponible = Consommation (C) + Épargne (S)',
+            'Par conséquent : Épargne (S) = Revenu Disponible - Consommation (C).',
+            'Le Taux d\'épargne mesure l\'effort d\'épargne consenti par un ménage ou par la nation : Taux d\'épargne = (Épargne totale / Revenu disponible brut) × 100.'
           ]
         }
       ]
     },
     {
-      title: 'II. Le système bancaire et la création monétaire',
+      title: 'II. Les formes de l\'épargne',
       subsections: [
         {
-          subtitle: 'A. Comment la monnaie est-elle créée ?',
+          subtitle: 'A. Épargne financière et non financière',
           content: [
-            'Contrairement à une idée reçue, ce n\'est pas la « planche à billets » de l\'État qui crée la majorité de la monnaie. Ce sont les banques commerciales ordinaires (CBAO, SGBS/Société Générale, Ecobank, BHS, BOA, etc.) qui créent de la monnaie scripturale chaque fois qu\'elles accordent un crédit à un ménage ou à une entreprise.',
-            'C\'est l\'adage économique célèbre : « Les crédits font les dépôts » (et non l\'inverse).',
-            'Lorsqu\'une banque accorde un prêt immobilier de 20 millions FCFA à un client, elle crédite son compte bancaire d\'un simple jeu d\'écritures informatiques : de la nouvelle monnaie vient d\'être injectée dans l\'économie. Lorsque le client rembourse son crédit avec les intérêts, la monnaie créée est détruite.'
+            '1. L\'épargne financière liquide : Dépôts sur livrets d\'épargne bancaires, comptes de microfinance ou portefeuilles de monnaie électronique (Wave, Orange Money) disponibles immédiatement sans pénalité.',
+            '2. L\'épargne financière bloquée : Achat d\'actions à la BRVM (Bourse Régionale des Valeurs Mobilières d\'Abidjan), obligations d\'État, contrats d\'assurance-vie.',
+            '3. L\'épargne non financière (ou réelle) : Acquisition de biens immobiliers (maisons, terrains à bâtir à Diamniadio ou Touba) ou de bétail et bijoux en or (forme patrimoniale de réserve).'
           ]
         },
         {
-          subtitle: 'B. Le rôle régulateur de la Banque Centrale (la BCEAO)',
+          subtitle: 'B. La thésaurisation et les tontines au Sénégal',
           content: [
-            'Pour éviter qu\'une création monétaire excessive n\'engendre de l\'inflation ou qu\'une création insuffisante n\'asphyxie la croissance économique, une autorité publique supérieure supervise l\'ensemble : la Banque Centrale.',
-            'Pour le Sénégal et 7 autres pays ouest-africains (Bénin, Burkina Faso, Côte d\'Ivoire, Guinée-Bissau, Mali, Niger, Togo), cette institution est la Banque Centrale des États de l\'Afrique de l\'Ouest (BCEAO), dont le siège est situé à Dakar.',
-            'Missions fondamentales de la BCEAO :',
-            '1. Définir et conduire la politique monétaire au sein de l\'UEMOA pour garantir la stabilité des prix (maîtrise de l\'inflation autour de 2 à 3 %).',
-            '2. Émettre les billets et pièces de Franc CFA.',
-            '3. Superviser et assurer la solidité des banques commerciales et des systèmes de paiement.',
-            '4. Fixer les taux directeurs (le taux auquel les banques commerciales viennent emprunter des liquidités auprès de la BCEAO).'
+            '- La thésaurisation : Conserver des billets de banque ou des pièces de monnaie chez soi (« sous le matelas ») sans les placer dans une banque. Cette épargne improductive ne rapporte aucun intérêt et perd de sa valeur avec l\'inflation.',
+            '- Les Tontines (Natt en wolof) : Système rotatif d\'épargne et de crédit traditionnel très populaire au Sénégal, géré principalement par les femmes des marchés et des quartiers. Chaque participant verse une cotisation périodique fixe et la cagnotte globale est remise à tour de rôle à un membre.'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'III. Les motifs d\'épargne selon John Maynard Keynes',
+      subsections: [
+        {
+          subtitle: 'A. Les trois grands motifs psychologiques',
+          content: [
+            'Dans sa « Théorie générale de l\'emploi, de l\'intérêt et de la monnaie » (1936), Keynes identifie trois motivations majeures pour garder de l\'épargne :',
+            '1. Le motif de précaution : Se prémunir contre les aléas et imprévus de l\'existence (frais d\'ordonnance médicale imprévus, perte temporaire d\'emploi, panne de véhicule).',
+            '2. Le motif de transaction : Disposer de liquidités entre la date de perception du revenu mensuel et les dates quotidiennes de dépenses courantes.',
+            '3. Le motif de spéculation : Conserver de l\'argent disponible dans l\'attente d\'une opportunité d\'achat profitable ou d\'une hausse future des taux d\'intérêt.'
           ]
         }
       ]
     }
   ],
-  conclusion: 'La monnaie repose fondamentalement sur la confiance partagée des agents économiques. Maîtriser les rouages du système monétaire et bancaire permet de comprendre les grandes questions contemporaines : la gestion du Franc CFA dans l\'UEMOA, la maîtrise de l\'inflation, l\'accès au crédit des PME sénégalaises et l\'avenir des monnaies numériques en Afrique.'
+  summary: [
+    'L\'épargne est la part non consommée du revenu disponible (S = R - C).',
+    'Elle s\'exprime sous forme d\'épargne financière, réelle (immobilier, or) ou de thésaurisation improductive.',
+    'Les tontines communautaires constituent un canal d\'épargne populaire et solidaire fondamental au Sénégal.',
+    'Keynes distingue trois motifs pour détenir de la monnaie liquide : précaution, transaction et spéculation.'
+  ],
+  vocabulary: [
+    { word: 'Taux d\'épargne', definition: 'Proportion du revenu disponible consacrée à l\'épargne (Épargne / RDB × 100).' },
+    { word: 'Thésaurisation', definition: 'Conservation stérile de monnaie en dehors du circuit financier, ne rapportant aucun intérêt.' },
+    { word: 'Tontine', definition: 'Association d\'épargne collective rotative où chaque membre cotise régulièrement pour alimenter un fonds remis tour à tour aux adhérents.' }
+  ],
+  exercises: [
+    {
+      question: 'Distinguez l\'épargne financière de la thésaurisation et expliquez laquelle est la plus utile pour l\'économie sénégalaise.',
+      correction: 'L\'épargne financière est déposée dans une banque ou investie dans des titres financiers : elle est prêtée aux entreprises et à l\'État pour financer des investissements créateurs d\'emplois et de richesses. La thésaurisation consiste à conserver de l\'argent liquide chez soi sans l\'injecter dans le circuit bancaire. C\'est donc l\'épargne financière qui est la plus utile au développement économique national.'
+    }
+  ]
 };
 
-export const ECONOMIE_1ERE_PARTS = [
-  { id: 'all', label: 'Toutes les leçons (7 chapitres)', count: '7' },
-  { id: 'part-1', label: 'Partie 1 • Fondements & Acteurs (L1-L3)', count: '3' },
-  { id: 'part-2', label: 'Partie 2 • Revenus, Consommation & Épargne (L4-L5)', count: '2' },
-  { id: 'part-3', label: 'Partie 3 • Marchés & Monnaie (L6-L7)', count: '2' }
+// -------------------------------------------------------------------------
+// CHAPITRE VI : LE MARCHÉ ET LA DÉTERMINATION DES PRIX
+// -------------------------------------------------------------------------
+
+export const LESSON_11_ECO_1ERE: LessonContent = {
+  id: 'eco-1ere-ch6-lecon-11',
+  number: 'Leçon 11',
+  title: 'Le Fonctionnement du Marché : Offre, Demande et Prix d\'Équilibre',
+  subject: 'Économie',
+  classLevel: 'Première L',
+  module: 'Chapitre VI : Le Marché et la Détermination des Prix',
+  level: 'Première (Série L)',
+  readTime: '25 min',
+  description: 'Définition du marché, loi de la demande décroissante, loi de l\'offre croissante, confrontation graphique, mécanisme d\'ajustement par les prix et détermination du prix d\'équilibre.',
+  introduction: 'Dans une économie moderne, la plupart des biens et services s\'échangent sur des marchés. Qu\'il s\'agisse d\'un marché physique comme le marché Sandaga à Dakar ou d\'un marché virtuel dématérialisé, les prix ne sont pas fixés au hasard : ils résultent de la confrontation permanente entre la volonté des acheteurs et celle des vendeurs. Cette leçon étudie les lois de l\'offre et de la demande et le mécanisme d\'ajustement vers le prix d\'équilibre.',
+  sections: [
+    {
+      title: 'I. La notion économique de marché',
+      subsections: [
+        {
+          subtitle: 'A. Définition',
+          content: [
+            'En science économique, un marché est le lieu réel (physique) ou fictif (abstrait/numérique) où se rencontrent des offreurs (vendeurs) et des demandeurs (acheteurs) désireux d\'échanger des biens, des services, des capitaux ou du travail à un prix déterminé.'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'II. Les lois fondamentales de la demande et de l\'offre',
+      subsections: [
+        {
+          subtitle: 'A. La loi de la demande',
+          content: [
+            'La demande émane des acheteurs et représente la quantité d\'un bien qu\'ils sont prêts à acquérir pour un prix donné.',
+            'Loi de la demande : La quantité demandée d\'un bien est généralement une fonction décroissante de son prix (toutes choses égales par ailleurs). Lorsque le prix monte, la demande baisse ; lorsque le prix baisse, la demande augmente.',
+            'Raisons de cette relation inverse : L\'effet revenu (baisse du pouvoir d\'achat quand le prix grimpe) et l\'effet de substitution (report des achats vers d\'autres produits devenus moins chers).'
+          ]
+        },
+        {
+          subtitle: 'B. La loi de l\'offre',
+          content: [
+            'L\'offre émane des producteurs et représente la quantité d\'un bien qu\'ils sont prêts à vendre pour un prix donné.',
+            'Loi de l\'offre : La quantité offerte d\'un bien est généralement une fonction croissante de son prix. Lorsque le prix de vente monte sur le marché, la rentabilité augmente, incitant les producteurs existants à produire davantage et de nouveaux concurrents à entrer sur le marché.'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'III. L\'équilibre de marché et la fixation du prix',
+      subsections: [
+        {
+          subtitle: 'A. La rencontre de l\'offre et de la demande',
+          content: [
+            'Le Prix d\'équilibre (Pe) est le prix unique pour lequel la quantité offerte par les producteurs est rigoureusement égale à la quantité demandée par les acheteurs (Qe).',
+            'Sur un graphique cartésien où les prix sont en ordonnée et les quantités en abscisse, le point d\'équilibre correspond à l\'intersection exacte entre la courbe de demande (pente négative) et la courbe d\'offre (pente positive).'
+          ]
+        },
+        {
+          subtitle: 'B. Les déséquilibres et la régulation par les prix',
+          content: [
+            '1. Situation de Pénurie (Excès de demande) : Si le prix est inférieur au prix d\'équilibre, la demande est supérieure à l\'offre disponible. Les acheteurs se concurrencent pour obtenir les rares produits, ce qui fait monter le prix jusqu\'à rétablir l\'équilibre.',
+            '2. Situation de Surproduction (Excès d\'offre) : Si le prix est supérieur au prix d\'équilibre, l\'offre dépasse la demande. Les vendeurs accumulent des stocks invendus et doivent baisser leurs prix pour attirer la clientèle, ramenant le marché vers l\'équilibre.'
+          ]
+        }
+      ]
+    }
+  ],
+  summary: [
+    'Le marché est le lieu de rencontre entre l\'offre et la demande déterminant le prix et la quantité échangée.',
+    'La demande est fonction décroissante du prix ; l\'offre est fonction croissante du prix.',
+    'Le prix d\'équilibre égalise l\'offre et la demande.',
+    'La variation libre des prix sert de signal automatique pour résorber les pénuries ou les surproductions.'
+  ],
+  vocabulary: [
+    { word: 'Prix d\'équilibre', definition: 'Prix pour lequel la quantité offerte sur le marché est exactement égale à la quantité demandée.' },
+    { word: 'Loi de l\'offre et de la demande', definition: 'Mécanisme régulateur selon lequel les variations de prix ajustent les quantités offertes et demandées.' },
+    { word: 'Pénurie de marché', definition: 'Situation où la quantité demandée dépasse la quantité offerte en raison d\'un prix trop bas.' }
+  ],
+  exercises: [
+    {
+      question: 'Considérons sur le marché de l\'oignon les fonctions : Demande Q_d = 100 - 2P et Offre Q_o = 20 + 2P (avec P le prix en centaines de FCFA). Déterminez le prix d\'équilibre P_e et la quantité d\'équilibre Q_e.',
+      correction: 'À l\'équilibre : Q_d = Q_o => 100 - 2P = 20 + 2P => 100 - 20 = 2P + 2P => 80 = 4P => P = 80 / 4 = 20 (soit 2 000 FCFA). Quantité d\'équilibre : Q_e = 100 - 2(20) = 100 - 40 = 60 tonnes.'
+    }
+  ]
+};
+
+export const LESSON_12_ECO_1ERE: LessonContent = {
+  id: 'eco-1ere-ch6-lecon-12',
+  number: 'Leçon 12',
+  title: 'Les Structures de Marché : De la Concurrence Pure et Parfaite aux Monopoles',
+  subject: 'Économie',
+  classLevel: 'Première L',
+  module: 'Chapitre VI : Le Marché et la Détermination des Prix',
+  level: 'Première (Série L)',
+  readTime: '26 min',
+  description: 'Le modèle idéal de Concurrence Pure et Parfaite (les 5 conditions de Knight), et l\'analyse réaliste de la concurrence imparfaite : monopole (naturel, légal, d\'innovation), oligopole, cartel et concurrence monopolistique.',
+  introduction: 'Tous les marchés réels ne fonctionnent pas de la même manière : certains comptent des milliers de petits vendeurs en concurrence féroce, tandis que d\'autres sont dominés par une seule entreprise géante ou une poignée de multinationales. Les économistes ont théorisé un modèle idéal de référence, la Concurrence Pure et Parfaite, avant d\'étudier les formes réelles de concurrence imparfaite.',
+  sections: [
+    {
+      title: 'I. Le modèle théorique de Concurrence Pure et Parfaite (CPP)',
+      subsections: [
+        {
+          subtitle: 'A. Les 5 conditions fondamentales de Frank Knight (1921)',
+          content: [
+            'Pour qu\'un marché soit en situation de CPP, cinq conditions cumulatives doivent être rigoureusement réunies :',
+            '1. L\'atomicité du marché : Il existe un très grand nombre d\'acheteurs et de vendeurs de petite taille, de telle sorte qu\'aucun acteur ne peut influencer le prix par sa seule décision (les agents sont « price-takers » ou preneurs de prix).',
+            '2. L\'homogénéité du produit : Tous les produits offerts sur le marché sont strictement identiques et interchangeables en termes de qualité, sans distinction de marque.',
+            '3. La libre entrée et libre sortie du marché : Il n\'existe aucune barrière juridique, financière ou technologique empêchant une nouvelle entreprise de s\'installer ou d\'arrêter son activité.',
+            '4. La transparence du marché : L\'information sur les prix, les quantités et les caractéristiques des produits est totale, gratuite et instantanément accessible à tous.',
+            '5. La parfaite mobilité des facteurs de production : Le travail et le capital peuvent se déplacer librement et sans délai d\'une industrie à l\'autre.'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'II. Les formes réelles de concurrence imparfaite',
+      subsections: [
+        {
+          subtitle: 'A. Le Monopole : Un seul offreur face à une multitude de demandeurs',
+          content: [
+            'Dans un monopole, l\'entreprise est seule maîtresse du marché et fixe elle-même son prix : elle est « price-maker » (faiseuse de prix).',
+            'On distingue plusieurs types de monopoles :',
+            '- Monopole naturel : Dû à des coûts fixes d\'infrastructures colossaux rendant inefficace la présence de deux concurrents (réseau de distribution d\'eau de Sen\'Eau ou réseau électrique de la Senelec).',
+            '- Monopole légal ou public : Protégé par la loi pour des raisons d\'intérêt public ou stratégique (La Poste pour l\'acheminement du courrier officiel).',
+            '- Monopole d\'innovation : Conquis temporairement par une entreprise grâce à un brevet protégeant une invention technologique exclusive.'
+          ]
+        },
+        {
+          subtitle: 'B. L\'Oligopole et les ententes (cartels)',
+          content: [
+            'L\'oligopole est une structure de marché caractérisée par un petit nombre d\'offreurs face à une multitude d\'acheteurs (ex : le marché des télécommunications au Sénégal avec Sonatel/Orange, Free et Expresso).',
+            'Chaque entreprise doit tenir compte des réactions prévisibles de ses rares rivaux dans sa stratégie.',
+            'Le Cartel : Entente illicite ou officielle entre entreprises oligopolistiques pour fixer conjointement des prix élevés ou se répartir des quotas de production au détriment des consommateurs (ex : l\'OPEP pour le pétrole).'
+          ]
+        },
+        {
+          subtitle: 'C. La Concurrence monopolistique (Edward Chamberlin)',
+          content: [
+            'Situation où de nombreux producteurs vendent des produits qui satisfont le même besoin mais que chacun s\'efforce de différencier par la marque, le design, le service ou la publicité pour fidéliser sa clientèle (ex : restaurants de fast-food ou marques de vêtements à Dakar).'
+          ]
+        }
+      ]
+    }
+  ],
+  summary: [
+    'La CPP repose sur 5 hypothèses strictes : atomicité, homogénéité, libre entrée/sortie, transparence et mobilité des facteurs.',
+    'Dans la réalité économique, les marchés sont imparfaits : les entreprises cherchent à acquérir un pouvoir de marché pour fixer leurs prix.',
+    'Le monopole compte un seul vendeur (Senelec) ; l\'oligopole compte quelques vendeurs puissants (télécoms).',
+    'La concurrence monopolistique combine concurrence par le nombre et différenciation par la marque.'
+  ],
+  vocabulary: [
+    { word: 'Atomicité', definition: 'Présence d\'un si grand nombre d\'acteurs qu\'aucun ne peut peser individuellement sur le prix de marché.' },
+    { word: 'Monopole', definition: 'Structure de marché où une seule entreprise fait face à l\'ensemble des demandeurs.' },
+    { word: 'Oligopole', definition: 'Structure de marché caractérisée par un petit nombre d\'entreprises face à un grand nombre de clients.' },
+    { word: 'Cartel', definition: 'Accord formel entre firmes d\'un même secteur visant à restreindre la concurrence en fixant les prix ou en limitant la production.' }
+  ],
+  exercises: [
+    {
+      question: 'Citez les 5 conditions de la Concurrence Pure et Parfaite et indiquez pourquoi le marché des forfaits téléphoniques mobiles au Sénégal n\'est pas en CPP.',
+      correction: 'Les 5 conditions sont : atomicité, homogénéité des produits, libre entrée/sortie, transparence de l\'information et mobilité des facteurs. Le marché des télécoms au Sénégal n\'est pas en CPP car : 1) Il viole l\'atomicité (il n\'y a que 3 opérateurs : Orange, Free, Expresso - c\'est un oligopole) ; 2) Il y a de très lourdes barrières à l\'entrée financières et réglementaires (licences d\'État de dizaines de milliards de FCFA) ; 3) Les produits sont différenciés par le marketing.'
+    }
+  ]
+};
+
+// -------------------------------------------------------------------------
+// CHAPITRE VII : LA MONNAIE ET LE SYSTÈME BANCAIRE
+// -------------------------------------------------------------------------
+
+export const LESSON_13_ECO_1ERE: LessonContent = {
+  id: 'eco-1ere-ch7-lecon-13',
+  number: 'Leçon 13',
+  title: 'Les Fonctions, Formes de la Monnaie et la Monnaie Électronique',
+  subject: 'Économie',
+  classLevel: 'Première L',
+  module: 'Chapitre VII : La Monnaie et le Système Bancaire',
+  level: 'Première (Série L)',
+  readTime: '24 min',
+  description: 'Inconvénients du troc, les 3 fonctions d\'Aristote (intermédiaire des échanges, unité de compte, réserve de valeur), évolution historique (marchandise, métallique, fiduciaire, scripturale) et révolution de la monnaie électronique (Wave, Orange Money).',
+  introduction: 'Sans monnaie, l\'économie moderne ne pourrait tout simplement pas fonctionner : le commerce serait réduit au troc bilatéral inefficace. Mais qu\'est-ce que la monnaie ? D\'où tire-t-elle sa valeur ? Cette leçon analyse les trois fonctions traditionnelles de l\'instrument monétaire et retrace sa dématérialisation progressive jusqu\'à la révolution contemporaine du mobile money en Afrique de l\'Ouest.',
+  sections: [
+    {
+      title: 'I. La monnaie et ses fonctions économiques fondamentales',
+      subsections: [
+        {
+          subtitle: 'A. Le dépassement des blocages du troc',
+          content: [
+            'Le troc consiste à échanger directement un bien contre un autre bien sans recours à la monnaie.',
+            'Les deux limites majeures du troc :',
+            '1. La double coïncidence des besoins : L\'éleveur de zébu qui veut du riz doit trouver un producteur de riz qui désire précisément acquérir un zébu au même moment.',
+            '2. L\'indivisibilité des biens et l\'absence d\'étalon commun : Établir la valeur d\'un taureau par rapport à des poissons ou des tomates exige de calculer une infinité de prix relatifs.'
+          ]
+        },
+        {
+          subtitle: 'B. Les trois fonctions d\'Aristote',
+          content: [
+            '1. Intermédiaire des échanges : La monnaie est acceptée par tous les membres d\'une communauté pour régler les transactions et éteindre immédiatement les dettes.',
+            '2. Unité de compte (ou étalon de valeur) : Elle sert de langage commun permettant d\'exprimer les prix de tous les biens et services dans une seule référence numérique (le Franc CFA en zone UEMOA).',
+            '3. Réserve de valeur : Elle permet de différer une dépense dans le temps en conservant du pouvoir d\'achat d\'une période à l\'autre (sous réserve que l\'inflation ne détruise pas sa valeur).'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'II. L\'évolution historique des formes de la monnaie',
+      subsections: [
+        {
+          subtitle: 'A. De la monnaie-marchandise à la monnaie fiduciaire',
+          content: [
+            '1. La monnaie-marchandise : Utilisation de biens précieux ou symboliques (sel, cauris en Afrique de l\'Ouest, bétail, tissus de soie).',
+            '2. La monnaie métallique : Pièces frappées en métaux précieux (or et argent), possédant une valeur intrinsèque liée au poids de métal.',
+            '3. La monnaie fiduciaire (du latin « fiducia », la confiance) : Billets de banque en papier et pièces métalliques de monnaie divisionnaire. La valeur faciale inscrite sur le billet est très supérieure à son coût matériel de fabrication ; elle ne repose que sur la confiance collective garantie par l\'État et la Banque Centrale.'
+          ]
+        },
+        {
+          subtitle: 'B. La monnaie scripturale et la monnaie électronique',
+          content: [
+            '4. La monnaie scripturale : Monnaie inscrite sous forme de simples écritures comptables dans les registres des banques commerciales (soldes des comptes à vue). Elle circule par des instruments comme les chèques, les virements bancaires et les cartes de crédit.',
+            '5. La monnaie électronique et le Mobile Money : Valeur monétaire stockée électroniquement sur un support numérique ou téléphonique (Wave, Orange Money, Free Money). Au Sénégal, le mobile money a permis une inclusion financière spectaculaire en bancarisant de facto des millions de citoyens qui n\'avaient pas accès aux agences bancaires classiques.'
+          ]
+        }
+      ]
+    }
+  ],
+  summary: [
+    'La monnaie élimine la double contrainte du troc.',
+    'Elle assure trois fonctions : intermédiaire des échanges, unité de compte et réserve de valeur.',
+    'L\'histoire monétaire est marquée par une dématérialisation croissante : des cauris aux billets, puis aux écritures scripturales.',
+    'Le Mobile Money (Wave, Orange Money) a révolutionné le système des paiements au Sénégal en accélérant l\'inclusion financière.'
+  ],
+  vocabulary: [
+    { word: 'Troc', definition: 'Échange direct d\'un bien ou service contre un autre bien ou service sans intervention de monnaie.' },
+    { word: 'Monnaie fiduciaire', definition: 'Billets et pièces dont la valeur repose exclusivement sur la confiance du public envers l\'institution émettrice.' },
+    { word: 'Monnaie scripturale', definition: 'Monnaie créée par les banques sous forme d\'écritures sur des comptes bancaires.' },
+    { word: 'Mobile Money', definition: 'Service financier permettant de stocker, transférer et payer de la monnaie électronique via un numéro de téléphone portable.' }
+  ],
+  exercises: [
+    {
+      question: 'Expliquez pourquoi le succès foudroyant de Wave et Orange Money au Sénégal illustre la fonction d\'intermédiaire des échanges de la monnaie.',
+      correction: 'Le Mobile Money simplifie radicalement les transactions quotidiennes en permettant le transfert instantané et sécurisé d\'argent d\'un individu à un autre, même à des centaines de kilomètres de distance (ex : de Dakar vers un village du Fouta). En réduisant drastiquement les coûts de transaction et en étant accepté par tous les commerçants, il accomplit parfaitement la fonction d\'intermédiaire des échanges.'
+    }
+  ]
+};
+
+export const LESSON_14_ECO_1ERE: LessonContent = {
+  id: 'eco-1ere-ch7-lecon-14',
+  number: 'Leçon 14',
+  title: 'La Création Monétaire Bancaire et le Rôle Régulateur de la BCEAO',
+  subject: 'Économie',
+  classLevel: 'Première L',
+  module: 'Chapitre VII : La Monnaie et le Système Bancaire',
+  level: 'Première (Série L)',
+  readTime: '25 min',
+  description: 'Le mécanisme bancaire : « les crédits font les dépôts », limites à la création monétaire, et missions de la Banque Centrale des États de l\'Afrique de l\'Ouest (BCEAO) : stabilité des prix, taux directeurs et réserves obligatoires.',
+  introduction: 'Contrairement à une idée reçue, ce ne sont pas les presses de la Banque Centrale qui créent la majorité de la monnaie en circulation : ce sont les banques commerciales ordinaires chaque fois qu\'elles accordent un crédit à un ménage ou à une entreprise. Mais comment ce pouvoir de création monétaire fonctionne-t-il ? Pourquoi ne peut-on pas imprimer de l\'argent à l\'infini ? Cette leçon explicite la création monétaire et le rôle protecteur de la BCEAO.',
+  sections: [
+    {
+      title: 'I. Le mécanisme de la création monétaire',
+      subsections: [
+        {
+          subtitle: 'A. « Les crédits font les dépôts »',
+          content: [
+            'Dans le sens commun, on imagine qu\'une banque doit d\'abord collecter des dépôts d\'épargne pour pouvoir ensuite prêter de l\'argent. La réalité bancaire est inverse : « Loans create deposits » (les crédits créent les dépôts).',
+            'Lorsqu\'une banque commerciale (ex : CBAO ou Société Générale Sénégal) accorde un prêt de 10 millions de FCFA à un entrepreneur pour bâtir un entrepôt, elle ne prend pas l\'argent d\'un autre client : elle crédite le compte de l\'entrepreneur d\'un simple jeu d\'écritures informatiques. De la nouvelle monnaie scripturale vient d\'être créée « ex nihilo » (à partir de rien).',
+            'Destruction monétaire : À chaque fois que l\'emprunteur rembourse une fraction du capital de sa dette, la monnaie correspondante est détruite et disparaît de la circulation.'
+          ]
+        },
+        {
+          subtitle: 'B. Les limites à la création monétaire des banques',
+          content: [
+            'Une banque ne peut pas créer de la monnaie de façon infinie pour trois raisons impérieuses :',
+            '1. La fuite en billets : Les clients retirent une partie de leurs crédits en espèces fiduciaires au distributeur automatique.',
+            '2. La fuite interbancaire : Lorsque l\'emprunteur paie ses fournisseurs chez d\'autres banques, la banque émettrice doit régler des soldes de compensation en monnaie centrale.',
+            '3. L\'obligation de réserves imposée par la Banque Centrale.'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'II. La Banque Centrale : La BCEAO et ses instruments',
+      subsections: [
+        {
+          subtitle: 'A. Statut et mission de la BCEAO',
+          content: [
+            'La Banque Centrale des États de l\'Afrique de l\'Ouest (BCEAO), dont le siège est situé à Dakar sur l\'Avenue Abdoulaye Fadiga, est l\'institut d\'émission commun aux 8 États membres de l\'UEMOA.',
+            'Sa mission primordiale : Assurer la stabilité des prix dans l\'Union (maintenir l\'inflation autour de l\'objectif cible de 1% à 3%).'
+          ]
+        },
+        {
+          subtitle: 'B. Les instruments de la politique monétaire',
+          content: [
+            '1. Les Taux Directeurs : Taux d\'intérêt auxquels la BCEAO prête des liquidités aux banques commerciales lors des opérations de refinancement hebdomadaires. Si la BCEAO augmente son taux directeur, les crédits bancaires deviennent plus chers pour les ménages, ce qui freine la création monétaire et combat l\'inflation.',
+            '2. Le ratio de réserves obligatoires : Pourcentage minimum des dépôts de leurs clients que les banques doivent obligatoirement geler sur un compte non rémunéré à la BCEAO.',
+            '3. Les opérations d\'Open Market : Achat ou vente de bons et obligations du Trésor sur le marché monétaire pour injecter ou absorber des liquidités.'
+          ]
+        }
+      ]
+    }
+  ],
+  summary: [
+    'Les banques commerciales créent de la monnaie scripturale lorsqu\'elles accordent des crédits (« les crédits font les dépôts »).',
+    'La monnaie est détruite au fur et à mesure du remboursement des crédits.',
+    'La création monétaire est régulée par la BCEAO pour préserver la valeur du Franc CFA et maîtriser l\'inflation.',
+    'Les trois instruments directeurs de la BCEAO sont : les taux directeurs de refinancement, les réserves obligatoires et les opérations d\'open market.'
+  ],
+  vocabulary: [
+    { word: 'Création monétaire', definition: 'Opération par laquelle le volume total de monnaie en circulation au sein de l\'économie s\'accroît.' },
+    { word: 'BCEAO', definition: 'Banque Centrale des États de l\'Afrique de l\'Ouest, institut d\'émission monétaire commun aux 8 pays de l\'UEMOA.' },
+    { word: 'Taux directeur', definition: 'Taux d\'intérêt fixé par la Banque Centrale régulant le coût auquel les banques commerciales se refinancent en monnaie centrale.' },
+    { word: 'Réserves obligatoires', definition: 'Fonds bloqués imposés aux banques commerciales auprès de la Banque Centrale pour limiter l\'octroi de crédits excessifs.' }
+  ],
+  exercises: [
+    {
+      question: 'Expliquez l\'adage économique : « Les crédits font les dépôts et les remboursements font la destruction monétaire ».',
+      correction: 'Lorsqu\'une banque accorde un prêt, elle crédite le compte du client par simple écriture comptable sans prélever sur un autre compte : elle injecte donc un nouveau pouvoir d\'achat dans l\'économie (création monétaire). À l\'inverse, lorsque l\'emprunteur rembourse sa dette, la monnaie qui avait été créée est annulée des registres bancaires : il y a destruction monétaire nette.'
+    }
+  ]
+};
+
+// =========================================================================
+// TABLEAU DES CHAPITRES OFFICIELS DE PREMIÈRE L
+// =========================================================================
+
+export const ECONOMIE_1ERE_CHAPTERS = [
+  { id: 'all', label: 'Tous les chapitres (7 chapitres)', count: '14 leçons' },
+  { id: 'chap-1', label: 'Chapitre I • Les Fondements de l\'Économie', count: '2 leçons' },
+  { id: 'chap-2', label: 'Chapitre II • Les Agents & le Circuit Économique', count: '2 leçons' },
+  { id: 'chap-3', label: 'Chapitre III • La Production & les Facteurs', count: '2 leçons' },
+  { id: 'chap-4', label: 'Chapitre IV • Répartition des Revenus & Inégalités', count: '2 leçons' },
+  { id: 'chap-5', label: 'Chapitre V • Consommation des Ménages & Épargne', count: '2 leçons' },
+  { id: 'chap-6', label: 'Chapitre VI • Le Marché & Fixation des Prix', count: '2 leçons' },
+  { id: 'chap-7', label: 'Chapitre VII • Monnaie & Système Bancaire', count: '2 leçons' }
 ];
 
+// Compatibilité pour l'ancien filtre
+export const ECONOMIE_1ERE_PARTS = ECONOMIE_1ERE_CHAPTERS;
+
 export const COURSES_ECONOMIE_1ERE: ContentData[] = [
+  // Chapitre 1
   {
     id: 'eco-1ere-cours-1',
-    title: 'LEÇON 1 : OBJET, MÉTHODE ET NOTIONS FONDAMENTALES DE LA SCIENCE ÉCONOMIQUE',
+    title: 'CHAPITRE I • LEÇON 1 : OBJET, MÉTHODE ET NOTIONS FONDAMENTALES',
     type: 'cours',
-    badge: 'Partie 1 • Fondements & Acteurs',
-    description: 'Sens étymologique, le problème central de la rareté des ressources face aux besoins illimités, typologie des besoins (Maslow), biens libres vs économiques, microéconomie et macroéconomie.',
+    badge: 'Chapitre I • Fondements',
+    description: 'Sens étymologique, problème universel de la rareté des ressources, coût d\'opportunité, microéconomie versus macroéconomie, et approches positive et normative.',
     lessonData: LESSON_1_ECO_1ERE
   },
   {
     id: 'eco-1ere-cours-2',
-    title: 'LEÇON 2 : LES AGENTS ÉCONOMIQUES ET LE CIRCUIT ÉCONOMIQUE NATIONAL',
+    title: 'CHAPITRE I • LEÇON 2 : LES BESOINS HUMAINS ET LES BIENS ÉCONOMIQUES',
     type: 'cours',
-    badge: 'Partie 1 • Fondements & Acteurs',
-    description: 'Les 5 secteurs institutionnels (Ménages, Entreprises, Banques, Administrations publiques, Reste du monde), flux réels vs flux monétaires, et équilibre macroéconomique Emplois = Ressources.',
+    badge: 'Chapitre I • Fondements',
+    description: 'Analyse et propriétés des besoins, pyramide d\'Abraham Maslow, biens libres versus biens économiques, consommations intermédiaires, biens substituables et complémentaires.',
     lessonData: LESSON_2_ECO_1ERE
   },
+  // Chapitre 2
   {
     id: 'eco-1ere-cours-3',
-    title: 'LEÇON 3 : LA PRODUCTION ET LES FACTEURS DE PRODUCTION',
+    title: 'CHAPITRE II • LEÇON 3 : LES SECTEURS INSTITUTIONNELS ET LEURS FONCTIONS',
     type: 'cours',
-    badge: 'Partie 1 • Fondements & Acteurs',
-    description: 'Production marchande et non marchande, les facteurs travail, capital fixe/circulant et ressources naturelles, combinaison productive, productivité et rendements d\'échelle.',
+    badge: 'Chapitre II • Circuit Économique',
+    description: 'Les 5 secteurs institutionnels résidents (Ménages, SNF, SF/Banques, APU, ISBLSM) et le Reste du Monde : fonctions économiques, ressources et statut du secteur informel sénégalais.',
     lessonData: LESSON_3_ECO_1ERE
   },
   {
     id: 'eco-1ere-cours-4',
-    title: 'LEÇON 4 : LA FORMATION ET LA RÉPARTITION DES REVENUS',
+    title: 'CHAPITRE II • LEÇON 4 : LES FLUX ÉCONOMIQUES ET L\'ÉQUILIBRE RESSOURCES = EMPLOIS',
     type: 'cours',
-    badge: 'Partie 2 • Revenus & Consommation',
-    description: 'Revenus primaires du travail et du capital, revenus mixtes, mécanismes de redistribution publique par l\'État, revenu disponible, mesure des inégalités (Courbe de Lorenz, Coefficient de Gini).',
+    badge: 'Chapitre II • Circuit Économique',
+    description: 'Flux réels versus flux monétaires, interdépendance des marchés, et équation fondamentale de la comptabilité nationale : PIB + M = C + FBCF + ΔS + X.',
     lessonData: LESSON_4_ECO_1ERE
   },
+  // Chapitre 3
   {
     id: 'eco-1ere-cours-5',
-    title: 'LEÇON 5 : LA CONSOMMATION DES MÉNAGES ET L\'ÉPARGNE',
+    title: 'CHAPITRE III • LEÇON 5 : LA NATURE DE LA PRODUCTION ET LA VALEUR AJOUTÉE',
     type: 'cours',
-    badge: 'Partie 2 • Revenus & Consommation',
-    description: 'Déterminants économiques et sociologiques de la consommation (Veblen, Keynes), les 3 lois d\'Engel sur les budgets familiaux, formes de l\'épargne (financière, tontines) et motifs keynésiens.',
+    badge: 'Chapitre III • Production',
+    description: 'Production marchande et non marchande, frontière officielle de la production, calcul et signification de la Valeur Ajoutée (VA = CA - CI) pour éviter le double compte.',
     lessonData: LESSON_5_ECO_1ERE
   },
   {
     id: 'eco-1ere-cours-6',
-    title: 'LEÇON 6 : LES MÉCANISMES DU MARCHÉ ET LA FIXATION DES PRIX',
+    title: 'CHAPITRE III • LEÇON 6 : LES FACTEURS DE PRODUCTION ET LA PRODUCTIVITÉ',
     type: 'cours',
-    badge: 'Partie 3 • Marchés & Monnaie',
-    description: 'Loi de l\'offre et de la demande, détermination du prix d\'équilibre, modèle de Concurrence Pure et Parfaite (les 5 conditions), et concurrence imparfaite (monopole, oligopole, cartel).',
+    badge: 'Chapitre III • Production',
+    description: 'Facteur travail et capital humain, capital fixe et circulant, ressources naturelles, substituabilité/complémentarité et calcul de la productivité du travail.',
     lessonData: LESSON_6_ECO_1ERE
   },
+  // Chapitre 4
   {
     id: 'eco-1ere-cours-7',
-    title: 'LEÇON 7 : LA MONNAIE ET LE SYSTÈME BANCAIRE',
+    title: 'CHAPITRE IV • LEÇON 7 : LA FORMATION DES REVENUS PRIMAIRES',
     type: 'cours',
-    badge: 'Partie 3 • Marchés & Monnaie',
-    description: 'Les 3 fonctions de la monnaie, évolution historique (fiduciaire, scripturale, mobile money Wave/Orange Money), création monétaire par les banques (« les crédits font les dépôts ») et rôle de la BCEAO.',
+    badge: 'Chapitre IV • Revenus',
+    description: 'Revenus primaires du travail (salaire brut, salaire net, cotisations), revenus du capital et du patrimoine (dividendes, intérêts, rentes foncières) et revenus mixtes des indépendants.',
     lessonData: LESSON_7_ECO_1ERE
+  },
+  {
+    id: 'eco-1ere-cours-8',
+    title: 'CHAPITRE IV • LEÇON 8 : LA REDISTRIBUTION DES REVENUS ET LES INÉGALITÉS',
+    type: 'cours',
+    badge: 'Chapitre IV • Revenus',
+    description: 'Redistribution verticale et horizontale, formule du Revenu Disponible Brut, déciles, tracé de la Courbe de Lorenz et interprétation du Coefficient de Gini.',
+    lessonData: LESSON_8_ECO_1ERE
+  },
+  // Chapitre 5
+  {
+    id: 'eco-1ere-cours-9',
+    title: 'CHAPITRE V • LEÇON 9 : LA CONSOMMATION DES MÉNAGES ET LES LOIS D\'ENGEL',
+    type: 'cours',
+    badge: 'Chapitre V • Consommation & Épargne',
+    description: 'Consommation individuelle et collective, déterminants économiques et sociologiques (effets Veblen et mimétisme), et les 3 lois empiriques d\'Ernst Engel sur les budgets.',
+    lessonData: LESSON_9_ECO_1ERE
+  },
+  {
+    id: 'eco-1ere-cours-10',
+    title: 'CHAPITRE V • LEÇON 10 : L\'ÉPARGNE DES MÉNAGES ET LES PRATIQUES LOCALES',
+    type: 'cours',
+    badge: 'Chapitre V • Consommation & Épargne',
+    description: 'Épargne comme part non consommée (S = R - C), formes financières et réelles, thésaurisation, tontines communautaires sénégalaises, et les 3 motifs keynésiens (précaution, transaction, spéculation).',
+    lessonData: LESSON_10_ECO_1ERE
+  },
+  // Chapitre 6
+  {
+    id: 'eco-1ere-cours-11',
+    title: 'CHAPITRE VI • LEÇON 11 : LE MARCHÉ : OFFRE, DEMANDE ET PRIX D\'ÉQUILIBRE',
+    type: 'cours',
+    badge: 'Chapitre VI • Marché & Prix',
+    description: 'Définition du marché, loi de la demande décroissante, loi de l\'offre croissante, détermination du prix et des quantités d\'équilibre, et résorption des pénuries et surproductions.',
+    lessonData: LESSON_11_ECO_1ERE
+  },
+  {
+    id: 'eco-1ere-cours-12',
+    title: 'CHAPITRE VI • LEÇON 12 : LES STRUCTURES DE MARCHÉ : CPP, MONOPOLES ET OLIGOPOLES',
+    type: 'cours',
+    badge: 'Chapitre VI • Marché & Prix',
+    description: 'Les 5 conditions de la Concurrence Pure et Parfaite (CPP), réalités de la concurrence imparfaite : monopole naturel/légal/d\'innovation, oligopole, cartels et concurrence monopolistique.',
+    lessonData: LESSON_12_ECO_1ERE
+  },
+  // Chapitre 7
+  {
+    id: 'eco-1ere-cours-13',
+    title: 'CHAPITRE VII • LEÇON 13 : LES FONCTIONS ET FORMES DE LA MONNAIE',
+    type: 'cours',
+    badge: 'Chapitre VII • Monnaie & Banque',
+    description: 'Limites du troc, les 3 fonctions d\'Aristote, dématérialisation historique (marchandise, métallique, fiduciaire, scripturale) et impact socio-économique du Mobile Money (Wave, Orange Money) au Sénégal.',
+    lessonData: LESSON_13_ECO_1ERE
+  },
+  {
+    id: 'eco-1ere-cours-14',
+    title: 'CHAPITRE VII • LEÇON 14 : LA CRÉATION MONÉTAIRE ET LE RÔLE DE LA BCEAO',
+    type: 'cours',
+    badge: 'Chapitre VII • Monnaie & Banque',
+    description: 'Mécanisme « les crédits font les dépôts », destruction monétaire, limites prudentielles, rôle régulateur de la BCEAO à Dakar, taux directeurs, réserves obligatoires et politique monétaire.',
+    lessonData: LESSON_14_ECO_1ERE
   }
 ];

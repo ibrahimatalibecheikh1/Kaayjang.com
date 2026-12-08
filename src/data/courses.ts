@@ -73,6 +73,15 @@ export interface LessonContent {
     highlightedFeatures?: string[];
   };
   pdfUrl?: string;
+  summary?: string[];
+  vocabulary?: {
+    word: string;
+    definition: string;
+  }[];
+  exercises?: {
+    question: string;
+    correction: string;
+  }[];
 }
 
 export interface ContentData {
