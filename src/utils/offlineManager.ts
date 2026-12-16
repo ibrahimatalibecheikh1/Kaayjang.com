@@ -231,6 +231,7 @@ async function warmAppShellCache(): Promise<void> {
       '/apple-touch-icon.png',
       '/favicon.ico',
       '/assets/aistudio/Screenshot_2026_1208_011921_f6dacd1b.png',
+      '/assets/aistudio/images_6f0af628.jpeg',
     ];
     await Promise.allSettled(
       urls.map(async (url) => {

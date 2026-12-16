@@ -1091,7 +1091,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                 <span>Cours</span>
               </button>
 
-              {(lesson.diagram || lesson.image) && (
+              {(lesson.diagram || lesson.image || lesson.sections.some(s => Boolean(s.image))) && (
                 <button
                   type="button"
                   role="tab"
@@ -1273,7 +1273,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                 </div>
               </div>
             </div>
-          ) : lessonTab === 'diagram' && (lesson.diagram || lesson.image) ? (
+          ) : lessonTab === 'diagram' && (lesson.diagram || lesson.image || lesson.sections.some(s => Boolean(s.image))) ? (
             /* Diagramme & Schéma Tab */
             <div className="space-y-6">
               {lesson.image && (
@@ -1300,7 +1300,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                     <img
                       src={lesson.image.url}
                       alt={lesson.image.alt || lesson.title}
-                      className="w-full max-h-96 object-contain p-2 mx-auto"
+                      className="w-full max-h-[420px] object-contain p-2 mx-auto"
                     />
                   )}
                   {lesson.image.caption && (
@@ -1310,6 +1310,41 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                   )}
                 </div>
               )}
+
+              {lesson.sections
+                .filter(s => Boolean(s.image))
+                .map((sec, idx) => (
+                  <div
+                    key={`sec-fig-${idx}`}
+                    className="p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm"
+                  >
+                    <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white mb-3 text-center">
+                      {sec.title}
+                    </h3>
+                    {sec.image!.svgContent ? (
+                      <div
+                        className="w-full flex justify-center items-center overflow-x-auto text-slate-800 dark:text-slate-100 p-2"
+                        dangerouslySetInnerHTML={{ __html: sec.image!.svgContent }}
+                      />
+                    ) : typeof sec.image!.url === 'string' && sec.image!.url.trim().startsWith('<svg') ? (
+                      <div
+                        className="w-full flex justify-center items-center overflow-x-auto text-slate-800 dark:text-slate-100 p-2"
+                        dangerouslySetInnerHTML={{ __html: sec.image!.url }}
+                      />
+                    ) : (
+                      <img
+                        src={sec.image!.url}
+                        alt={sec.image!.alt || sec.title}
+                        className="w-full max-h-[460px] object-contain mx-auto rounded-lg"
+                      />
+                    )}
+                    {sec.image!.caption && (
+                      <p className="mt-3 text-xs sm:text-sm text-center font-semibold text-slate-600 dark:text-slate-300">
+                        {sec.image!.caption}
+                      </p>
+                    )}
+                  </div>
+                ))}
 
               {lesson.diagram && (
                 <div className="p-4 sm:p-6 rounded-xl border-2 border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20">
@@ -1502,7 +1537,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                     <img
                       src={lesson.image.url}
                       alt={lesson.image.alt || lesson.title}
-                      className={`w-full ${lesson.image.url?.includes('data:image/svg') || lesson.image.url?.endsWith('.svg') ? 'max-h-96 object-contain p-3 sm:p-5' : 'max-h-80 object-cover'} object-center mx-auto`}
+                      className="w-full max-h-[420px] object-contain p-2 sm:p-3 object-center mx-auto"
                       referrerPolicy="no-referrer"
                     />
                   )}
@@ -1554,7 +1589,7 @@ export const FullscreenLessonViewer: React.FC<FullscreenLessonViewerProps> = ({
                           <img
                             src={section.image.url}
                             alt={section.image.alt || section.title}
-                            className={`w-full ${section.image.url?.includes('data:image/svg') || section.image.url?.endsWith('.svg') ? 'max-h-96 object-contain p-3 sm:p-5' : 'max-h-80 object-cover'} object-center`}
+                            className="w-full max-h-[440px] object-contain p-2 sm:p-3 object-center mx-auto"
                             referrerPolicy="no-referrer"
                           />
                         )}

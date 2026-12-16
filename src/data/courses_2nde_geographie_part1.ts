@@ -114,7 +114,12 @@ La Terre est une planète rocheuse dynamique dont la configuration spatiale et l
       content: [
         "La Terre décrit une orbite elliptique de 940 millions de km autour du Soleil en 365 jours 6 heures. L'axe de rotation terrestre est incliné de 23°27' par rapport à la perpendiculaire au plan de l'écliptique et conserve une direction fixe dans l'espace.",
         "Cette inclinaison combinée à la révolution produit les équinoxes (mars et septembre, jour égal à la nuit partout sur Terre) et les solstices (juin et décembre, inégalité maximale du jour et de la nuit). Elle engendre trois zones thermiques mondiales : intertropicale chaude, tempérées boréale et australe, et polaires froides."
-      ]
+      ],
+      image: {
+        url: '/assets/aistudio/images_6f0af628.jpeg',
+        alt: "Schéma du mouvement de révolution de la Terre autour du Soleil : équinoxe de printemps (21 mars), solstice d'été (21 juin), équinoxe d'automne (21 septembre), solstice d'hiver (21 décembre) et cycle des saisons",
+        caption: "2ᵉ mouvement de la Terre (révolution autour du Soleil) : équinoxes des 21 mars / 21 septembre, solstices des 21 juin / 21 décembre et succession des saisons."
+      }
     }
   ],
   conclusion: `La Terre est une planète rocheuse dynamique dont la configuration spatiale et les mouvements astronomiques commandent l'ensemble de la machine climatique, biologique et physique. La connaissance de la forme du géoïde, des coordonnées géodésiques, de la rotation génératrice de l'alternance diurne et de la force de Coriolis, ainsi que de la révolution orbitale inclinée génératrice des saisons, constitue le socle indispensable pour comprendre le climat, l'érosion, les milieux naturels et l'occupation humaine de l'espace.`
