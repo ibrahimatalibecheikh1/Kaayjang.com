@@ -1346,7 +1346,7 @@ export default function App() {
               value={classSearchQuery}
               onChange={(e) => setClassSearchQuery(e.target.value)}
               placeholder="Rechercher rapidement une classe (ex: 3ème, Terminale S, 1ère S2, 6ème, 2nde L...)"
-              className="w-full pl-10 sm:pl-11 pr-10 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-blue-600 transition"
+              className="w-full pl-10 sm:pl-11 pr-10 py-2.5 text-base rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-blue-600 transition"
             />
             {classSearchQuery && (
               <button
@@ -2308,7 +2308,7 @@ export default function App() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Rechercher une leçon, un chapitre..."
-          className="w-full pl-10 pr-10 py-2.5 min-h-[44px] rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 text-sm text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400 shadow-xs transition-colors"
+          className="w-full pl-10 pr-10 py-2.5 min-h-[44px] rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 text-base text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400 shadow-xs transition-colors"
         />
         {searchQuery && (
           <button

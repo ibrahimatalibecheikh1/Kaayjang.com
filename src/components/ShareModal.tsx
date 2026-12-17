@@ -135,7 +135,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                 type="text"
                 readOnly
                 value={currentUrl}
-                className="w-full bg-transparent text-xs font-mono text-gray-700 dark:text-slate-200 outline-none select-all overflow-hidden text-ellipsis"
+                className="w-full bg-transparent text-base font-mono text-gray-700 dark:text-slate-200 outline-none select-all overflow-hidden text-ellipsis"
               />
               <button
                 onClick={handleCopyLink}
