@@ -12,7 +12,8 @@ import {
   School,
   ExternalLink,
   Sun,
-  Moon
+  Moon,
+  Star
 } from 'lucide-react';
 import {
   getNotificationStatus,
@@ -34,6 +35,9 @@ interface SettingsModalProps {
   onChangeLanguage: (lang: string) => void;
   isDarkMode?: boolean;
   onToggleDarkMode?: (isDark: boolean) => void;
+  onOpenReviews?: (tab?: 'donner' | 'avis' | 'admin') => void;
+  isAdmin?: boolean;
+  pendingAdminReviews?: number;
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
@@ -48,6 +52,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onChangeLanguage,
   isDarkMode: propDarkMode,
   onToggleDarkMode,
+  onOpenReviews,
+  isAdmin,
+  pendingAdminReviews = 0,
 }) => {
   // Temporary states for class selection inside modal
   const [tempCategory, setTempCategory] = useState<'Collège' | 'Lycée'>(selectedCategory);
@@ -497,6 +504,59 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </div>
             </div>
           </div>
+
+          {/* SECTION 6 : AVIS, NOTES & SUGGESTIONS */}
+          {onOpenReviews && (
+            <div className="pt-4 border-t border-gray-100 dark:border-slate-800">
+              <div className="flex items-center gap-2 text-sm font-extrabold text-gray-900 dark:text-white mb-2">
+                <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
+                <span>Noter l’application &amp; Avis</span>
+              </div>
+              <p className="text-xs text-gray-600 dark:text-slate-400 mb-3">
+                Donnez une note, partagez votre avis ou signalez ce qu’on doit ajuster. Vous recevrez notre réponse directement dans l’application.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenReviews('donner');
+                  }}
+                  className="py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold text-xs transition cursor-pointer flex items-center gap-1.5"
+                >
+                  <Star className="w-3.5 h-3.5 fill-white text-white" />
+                  <span>Donner mon avis</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenReviews('avis');
+                  }}
+                  className="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl font-bold text-xs transition cursor-pointer"
+                >
+                  Voir les avis
+                </button>
+                {isAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenReviews('admin');
+                    }}
+                    className="py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs transition cursor-pointer flex items-center gap-1.5"
+                  >
+                    <span>Gérer les avis (Admin)</span>
+                    {pendingAdminReviews > 0 && (
+                      <span className="px-1.5 py-0.5 text-[10px] rounded-md bg-white text-indigo-700 font-black tabular-nums">
+                        {pendingAdminReviews}
+                      </span>
+                    )}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Toast feedback */}

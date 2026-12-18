@@ -1,0 +1,169 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'ibrahimakane2582447@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // 3. Validation Blueprint for Review (called on both create and update)
+    function isValidReview(data) {
+      return data.keys().hasAll([
+        'authorUid',
+        'authorName',
+        'rating',
+        'category',
+        'classLevel',
+        'comment',
+        'adjustments',
+        'status',
+        'isPublic',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'authorUid',
+        'authorName',
+        'rating',
+        'category',
+        'classLevel',
+        'comment',
+        'adjustments',
+        'status',
+        'isPublic',
+        'adminReply',
+        'adminRepliedAt',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.authorUid is string
+      && isValidId(data.authorUid)
+      && data.authorName is string
+      && data.authorName.size() >= 1
+      && data.authorName.size() <= 60
+      && data.rating is int
+      && data.rating >= 1
+      && data.rating <= 5
+      && data.category in ['avis', 'ajustement', 'suggestion', 'bug']
+      && data.classLevel in ['6ème', '5ème', '4ème', '3ème', 'Seconde', 'Première', 'Terminale', 'Parent / Prof', 'Autre']
+      && data.comment is string
+      && data.comment.size() >= 3
+      && data.comment.size() <= 1000
+      && data.adjustments is string
+      && data.adjustments.size() <= 600
+      && data.status in ['nouveau', 'lu', 'resolu']
+      && data.isPublic is bool
+      && (!('adminReply' in data) || (data.adminReply is string && data.adminReply.size() <= 1000))
+      && (!('adminRepliedAt' in data) || data.adminRepliedAt is timestamp)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    // 4. Protected Admin Role Marker Collection (no client writes)
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && isValidId(adminUid) && request.auth.uid == adminUid;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // 5. Public Reviews & Suggestions Collection (zero PII stored)
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (
+        existing().isPublic == true ||
+        (isSignedIn() && existing().authorUid == request.auth.uid) ||
+        isAdmin()
+      );
+
+      allow list: if resource.data.isPublic == true
+        || (isSignedIn() && resource.data.authorUid == request.auth.uid)
+        || isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(reviewId)
+        && isValidReview(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().status == 'nouveau'
+        && incoming().isPublic == true
+        && !('adminReply' in incoming())
+        && !('adminRepliedAt' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(reviewId)
+        && isValidReview(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Admin reply, status update & moderation
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'adminReply',
+              'adminRepliedAt',
+              'status',
+              'isPublic',
+              'updatedAt'
+            ])
+            && (
+              !('adminRepliedAt' in incoming()) ||
+              incoming().adminRepliedAt == request.time ||
+              (('adminRepliedAt' in existing()) && incoming().adminRepliedAt == existing().adminRepliedAt)
+            )
+          ) ||
+          // Action 2: Owner edits own review before admin replies
+          (
+            isOwner(existing().authorUid)
+            && existing().status == 'nouveau'
+            && !('adminReply' in existing())
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'authorName',
+              'rating',
+              'category',
+              'classLevel',
+              'comment',
+              'adjustments',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(reviewId)
+        && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+  }
+}

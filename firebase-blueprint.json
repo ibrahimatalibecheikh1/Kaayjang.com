@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "Review": {
+      "title": "Review",
+      "description": "Note, avis, suggestion d'amélioration et réponse administrative pour l'application Kaay Jang (aucune donnée personnelle sensible stockée).",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "description": "Identifiant Firebase Auth de l'utilisateur ayant publié l'avis.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Nom affiché ou pseudonyme public choisi par l'élève (sans email).",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "rating": {
+          "type": "number",
+          "description": "Note globale attribuée à l'application entre 1 et 5 étoiles.",
+          "enum": [1, 2, 3, 4, 5]
+        },
+        "category": {
+          "type": "string",
+          "description": "Catégorie du retour utilisateur.",
+          "enum": ["avis", "ajustement", "suggestion", "bug"]
+        },
+        "classLevel": {
+          "type": "string",
+          "description": "Classe scolaire sélectionnée par l'élève.",
+          "enum": ["6ème", "5ème", "4ème", "3ème", "Seconde", "Première", "Terminale", "Parent / Prof", "Autre"]
+        },
+        "comment": {
+          "type": "string",
+          "description": "Message principal ou avis de l'utilisateur.",
+          "minLength": 3,
+          "maxLength": 1000
+        },
+        "adjustments": {
+          "type": "string",
+          "description": "Ce qui doit être ajusté ou amélioré dans l'application (optionnel).",
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "description": "Statut de traitement administratif de l'avis.",
+          "enum": ["nouveau", "lu", "resolu"]
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Indique si l'avis est visible publiquement par les autres élèves."
+        },
+        "adminReply": {
+          "type": "string",
+          "description": "Réponse officielle de l'administrateur Kaay Jang.",
+          "maxLength": 1000
+        },
+        "adminRepliedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de la réponse administrative."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création de l'avis."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de dernière mise à jour."
+        }
+      },
+      "required": [
+        "authorUid",
+        "authorName",
+        "rating",
+        "category",
+        "classLevel",
+        "comment",
+        "adjustments",
+        "status",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Marqueur d'autorisation administrateur géré côté console Firebase.",
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "boolean",
+          "description": "Active ou désactive les droits d'administration."
+        }
+      },
+      "required": ["active"]
+    }
+  },
+  "firestore": {
+    "/reviews/{reviewId}": {
+      "schema": {
+        "$ref": "#/entities/Review"
+      },
+      "description": "Collection des notes, avis, suggestions d'ajustement et réponses administratives (sans email ni numéro de téléphone)."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminRole"
+      },
+      "description": "Liste protégée des administrateurs autorisés à répondre aux avis et modérer le contenu."
+    }
+  }
+}

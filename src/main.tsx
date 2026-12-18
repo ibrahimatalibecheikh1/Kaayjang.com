@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import './index.css';
 
 // 1. DÉSACTIVATION DE LA COPIE DE TEXTE SUR L'INTERFACE (sans bloquer le défilement tactile à un doigt)
@@ -117,6 +118,8 @@ if (typeof window !== 'undefined' && window.visualViewport) {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
   </StrictMode>,
 );

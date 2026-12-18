@@ -34,17 +34,22 @@ import {
   Moon,
   TrendingUp,
   X,
-  WifiOff
+  WifiOff,
+  Star
 } from 'lucide-react';
+import { onAuthStateChanged, type User } from 'firebase/auth';
+import { auth } from './firebase';
 import { PWAInstallButton } from './PWAInstallButton';
 import { OfflineIndicator } from './OfflineIndicator';
 import { SupportModal } from './components/SupportModal';
 import { SettingsModal } from './components/SettingsModal';
 import { InstallAppModal } from './components/InstallAppModal';
 import { ShareModal } from './components/ShareModal';
+import { ReviewsModal } from './components/ReviewsModal';
 import { AppIcon } from './components/AppIcon';
 import { FullscreenLessonViewer } from './components/FullscreenLessonViewer';
 import { SenegalMap } from './components/SenegalMap';
+import { checkIsAdmin, listAllReviewsForAdmin } from './services/reviewsService';
 import {
   getNotificationStatus,
   requestNotificationPermission,
@@ -164,6 +169,41 @@ export default function App() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isInstallModalOpen, setIsInstallModalOpen] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [isReviewsModalOpen, setIsReviewsModalOpen] = useState(false);
+  const [reviewsInitialTab, setReviewsInitialTab] = useState<'donner' | 'avis' | 'mes-avis' | 'admin'>('avis');
+  const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
+  const [isAdminUser, setIsAdminUser] = useState(false);
+  const [pendingAdminReviews, setPendingAdminReviews] = useState(0);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
+      setFirebaseUser(nextUser);
+      if (nextUser) {
+        const admin = await checkIsAdmin(nextUser);
+        setIsAdminUser(admin);
+        if (admin) {
+          try {
+            const all = await listAllReviewsForAdmin(100);
+            const pending = all.filter((r) => r.status === 'nouveau' || !r.adminReply).length;
+            setPendingAdminReviews(pending);
+          } catch {
+            // Silently ignore initial badge fetch error
+          }
+        } else {
+          setPendingAdminReviews(0);
+        }
+      } else {
+        setIsAdminUser(false);
+        setPendingAdminReviews(0);
+      }
+    });
+    return unsubscribe;
+  }, []);
+
+  const openReviewsModal = (tab: 'donner' | 'avis' | 'mes-avis' | 'admin' = 'avis') => {
+    setReviewsInitialTab(tab);
+    setIsReviewsModalOpen(true);
+  };
   const [lyceeSeriesFilter, setLyceeSeriesFilter] = useState<'all' | 'sciences' | 'lettres'>('all');
   const [lyceeLevelFilter, setLyceeLevelFilter] = useState<'all' | '2nde' | '1ere' | 'tle'>('all');
   const [classSearchQuery, setClassSearchQuery] = useState('');
@@ -7762,6 +7802,21 @@ export default function App() {
 
             <button
               type="button"
+              onClick={() => openReviewsModal(isAdminUser && pendingAdminReviews > 0 ? 'admin' : 'avis')}
+              className="relative min-h-[44px] px-2.5 sm:px-3 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors text-slate-600 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-400"
+              title="Noter l’application, donner un avis et voir les réponses"
+            >
+              <Star className="w-4 h-4 shrink-0 text-amber-500" />
+              <span>Avis</span>
+              {isAdminUser && pendingAdminReviews > 0 && (
+                <span className="text-[10px] px-1.5 py-0.5 rounded-md font-extrabold tabular-nums bg-rose-600 text-white">
+                  {pendingAdminReviews}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={() => setIsInstallModalOpen(true)}
               className={`min-h-[36px] my-1 px-2.5 sm:px-3 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-colors ml-auto border ${
                 offlineState.allDownloaded || offlineState.classes.includes(selectedClass)
@@ -7874,6 +7929,9 @@ export default function App() {
         onChangeLanguage={handleChangeLanguage}
         isDarkMode={isDarkMode}
         onToggleDarkMode={handleToggleDarkMode}
+        onOpenReviews={openReviewsModal}
+        isAdmin={isAdminUser}
+        pendingAdminReviews={pendingAdminReviews}
       />
 
       <InstallAppModal
@@ -7892,6 +7950,17 @@ export default function App() {
         isOpen={isShareModalOpen}
         onClose={() => setIsShareModalOpen(false)}
         onShowToast={showToast}
+      />
+
+      <ReviewsModal
+        isOpen={isReviewsModalOpen}
+        onClose={() => setIsReviewsModalOpen(false)}
+        user={firebaseUser}
+        isAdmin={isAdminUser}
+        defaultClassLevel={selectedClass}
+        initialTab={reviewsInitialTab}
+        onShowToast={showToast}
+        onPendingAdminCountChange={setPendingAdminReviews}
       />
 
       {/* Notification Toast */}
